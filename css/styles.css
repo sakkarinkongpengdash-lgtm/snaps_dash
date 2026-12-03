@@ -202,6 +202,7 @@ button {
   height: var(--header-h);
   display: flex;
   align-items: center;
+  background: linear-gradient(180deg, rgba(8, 8, 10, 0.72) 0%, rgba(8, 8, 10, 0) 100%);
   transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease),
     backdrop-filter 0.35s var(--ease);
   border-bottom: 1px solid transparent;
@@ -2058,88 +2059,288 @@ button {
 }
 
 @media (max-width: 820px) {
+  :root {
+    --header-h: 64px;
+  }
+  .container {
+    width: min(100% - 32px, var(--container));
+  }
   .nav-links,
   .header-actions .btn-gold {
     display: none;
   }
   .menu-toggle {
     display: inline-flex;
+    width: 38px;
+    height: 38px;
+    background: rgba(8, 8, 10, 0.48);
+    backdrop-filter: blur(12px);
+    border-color: rgba(255, 255, 255, 0.2);
   }
-  .section {
-    padding: 72px 0;
+  .logo-main,
+  .logo-sub {
+    font-size: 1.48rem;
   }
-  .section-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 28px;
-  }
-  .works-grid {
-    grid-template-columns: 1fr;
-  }
-  .work-card.col-3,
-  .work-card.col-4,
-  .work-card.col-7,
-  .work-card.col-5,
-  .work-card.col-6,
-  .work-card.col-12 {
-    grid-column: span 1;
-  }
-  .work-card.aspect-cinema .work-media {
-    aspect-ratio: 16 / 9;
-  }
-  .work-card.aspect-portrait .work-media {
-    aspect-ratio: 3 / 4;
-  }
-  .work-card.aspect-reel .work-media {
-    aspect-ratio: 4 / 5;
-  }
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
+
+  /* =========================================================================
+     MOBILE EDITORIAL CINEMA HERO (Clean Photo Top + High-Contrast Bottom)
+     ========================================================================= */
   .hero {
-    min-height: auto;
-    padding: calc(var(--header-h) + 28px) 0 68px;
+    min-height: 100svh;
+    align-items: flex-end;
+    padding: calc(var(--header-h) + 16px) 0 calc(38px + env(safe-area-inset-bottom));
   }
-  .hero-slide-hud {
-    left: 20px;
-    right: 20px;
-    bottom: 18px;
-    align-items: flex-start;
+  .hero-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(8, 8, 10, 0.56) 0%,
+        rgba(8, 8, 10, 0.04) 22%,
+        rgba(8, 8, 10, 0.14) 44%,
+        rgba(8, 8, 10, 0.86) 66%,
+        rgba(8, 8, 10, 0.98) 88%,
+        #08080a 100%
+      );
+  }
+  .hero-content {
+    width: 100%;
+    padding-top: 30vh;
   }
   .hero-badge {
-    gap: 6px;
-    margin-bottom: 18px;
+    gap: 7px;
+    padding: 5px 12px;
+    font-size: 0.74rem;
+    margin-bottom: 12px;
+    background: rgba(8, 8, 10, 0.62);
+    border-color: rgba(255, 255, 255, 0.14);
   }
   .hero-badge .badge-divider,
   .hero-badge #heroLocation {
     display: none;
   }
-  .hero-cta-row {
-    flex-direction: column;
-    align-items: stretch;
-    margin-bottom: 28px;
+  .hero-eyebrow {
+    display: none;
   }
-  .hero-disciplines {
-    padding-top: 20px;
+  .hero-title {
+    font-size: clamp(1.52rem, 6.4vw, 2.15rem);
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  }
+  .hero-subtitle {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: rgba(244, 242, 237, 0.84);
+    margin-bottom: 20px;
+    max-width: 34ch;
+  }
+  .hero-cta-row {
+    display: grid;
+    grid-template-columns: 1.28fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
   }
   .hero-cta-row .btn {
     width: 100%;
+    padding: 12px 12px;
+    font-size: 0.84rem;
+    gap: 6px;
   }
-  .floating-dock {
+  .hero-cta-row .btn svg {
+    display: none;
+  }
+  .hero-cta-row .btn-ghost {
+    display: none;
+  }
+  .hero-disciplines {
+    display: none;
+  }
+  .hero-slide-hud {
     left: 16px;
     right: 16px;
-    bottom: 16px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hero-slide-caption {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    opacity: 0.68;
+  }
+  .hero-slide-bar {
+    width: 22px;
+  }
+
+  /* =========================================================================
+     MOBILE HORIZONTAL SWIPE FILTERS & 2-COLUMN PRO PHOTO GRID
+     ========================================================================= */
+  .section {
+    padding: 58px 0;
+  }
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-size: 1.6rem;
+  }
+  .section-desc {
+    font-size: 0.88rem;
+  }
+  .filters-stack {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: calc(100% + 32px);
+    max-width: none;
+    margin-inline: -16px;
+    padding: 6px 16px;
+    border-radius: 0;
+    border-inline: none;
+    background: rgba(15, 16, 21, 0.85);
+  }
+  .filter-bar::-webkit-scrollbar,
+  .subfilter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-tab {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+  }
+  .subfilter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: calc(100% + 32px);
+    margin-inline: -16px;
+    padding: 2px 16px;
+    gap: 7px;
+  }
+  .subfilter-label {
+    display: none;
+  }
+  .subfilter-pill {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+
+  /* Sleek 2-column gallery on mobile (portrait & reels side by side!) */
+  .works-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .work-card {
+    border-radius: 14px;
+  }
+  .work-card.col-3,
+  .work-card.col-4,
+  .work-card.col-6 {
+    grid-column: span 1;
+  }
+  .work-card.col-5,
+  .work-card.col-7,
+  .work-card.col-12 {
+    grid-column: span 2;
+  }
+  .work-card.aspect-portrait .work-media {
+    aspect-ratio: 3 / 4;
+  }
+  .work-card.aspect-reel .work-media {
+    aspect-ratio: 9 / 14;
+  }
+  .work-card.aspect-landscape .work-media {
+    aspect-ratio: 16 / 10;
+  }
+  .work-bottom-tag {
+    left: 8px;
+    bottom: 8px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+  }
+  .work-gallery-count {
+    top: 8px;
+    right: 8px;
+    padding: 3px 8px;
+    font-size: 0.64rem;
+  }
+  .video-sound-btn {
+    right: 8px;
+    bottom: 8px;
+    width: 30px;
+    height: 30px;
+    font-size: 0.76rem;
+  }
+  .video-play-indicator {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Services, About, Booking & Contact Mobile Polish */
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .service-card {
+    padding: 24px 20px;
+    gap: 20px;
+  }
+  .service-title {
+    font-size: 1.25rem;
+  }
+  .stat-card {
+    padding: 18px 20px;
+    gap: 16px;
+  }
+  .stat-value {
+    font-size: 1.9rem;
+    min-width: 68px;
+  }
+  .booking-card {
+    padding: 28px 22px;
+    border-radius: 20px;
+    gap: 22px;
+  }
+  .booking-actions {
+    width: 100%;
+  }
+  .booking-actions .btn {
+    width: 100%;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .contact-card {
+    padding: 18px;
+    gap: 14px;
+    border-radius: 18px;
+  }
+  .floating-dock {
+    left: 14px;
+    right: 14px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    padding: 5px;
     justify-content: space-between;
   }
   .dock-btn {
     flex: 1;
     justify-content: center;
+    padding: 10px 12px;
+    font-size: 0.82rem;
   }
   .modal-backdrop {
-    padding: 12px;
+    padding: 10px;
   }
 }
