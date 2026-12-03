@@ -775,18 +775,20 @@
 
     // Mobile nav drawer
     if (menuToggle && mobileNav) {
-      menuToggle.addEventListener("click", () => {
-        const isOpen = mobileNav.classList.toggle("open");
+      const setMenuOpen = (isOpen) => {
+        mobileNav.classList.toggle("open", isOpen);
+        document.body.classList.toggle("menu-open", isOpen);
+        document.body.style.overflow = isOpen ? "hidden" : "";
         menuToggle.setAttribute("aria-expanded", String(isOpen));
         mobileNav.setAttribute("aria-hidden", String(!isOpen));
+      };
+
+      menuToggle.addEventListener("click", () => {
+        setMenuOpen(!mobileNav.classList.contains("open"));
       });
 
       mobileNav.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          mobileNav.classList.remove("open");
-          menuToggle.setAttribute("aria-expanded", "false");
-          mobileNav.setAttribute("aria-hidden", "true");
-        });
+        link.addEventListener("click", () => setMenuOpen(false));
       });
     }
 
