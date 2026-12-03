@@ -55,11 +55,11 @@ window.PORTFOLIO_CONFIG = {
     aboutTitle: "มุมมองของคนถือกล้อง ผสานวิธีคิดของคนสร้างระบบ",
     aboutParagraphs: [
       "สวัสดีครับผมชื่อ แด็ส — ถ่ายภาพภายใต้แบรนด์ snaps_dash & thatlove_frame, งานวิดีโอและตัดต่อ ง่าย ง่าย (@ngai_stu) รวมถึงรับออกแบบและพัฒนาระบบ/เว็บไซต์สำหรับช่างภาพและธุรกิจ ครบจบที่นี่เลย",
-      "โฟกัสการเล่าเรื่องที่จริงใจ เก็บจังหวะอารมณ์ที่เป็นธรรมชาติ คุมโทนแสงสีระดับซีนีม่า พร้อมทำงานได้ทั้งแบบ Solo และทีมโปรดักชันในงานสเกลใหญ่ ตั้งแต่วันถ่ายจนถึงระบบจองคิวและส่งมอบงาน"
+      "เราเน้นถ่ายภาพโมเม้นต์จริง Candid ทุกโมเม้นต์ เหตุการณ์สำคัญของวันสำคัญของคุณจะถูกบันทึกไว้ทั้งหมด เต็มที่กับทุกงาน เราคิดเสมอว่าลูกค้ากลับมามองรูปไม่ว่ากี่ปีก็จะยิ้มและมีความสุขกับรูปที่เราบันทึกไว้ทุกโมเม้นต์"
     ],
     stats: [
       { value: "91K+", label: "ยอดไลก์ไวรัลสูงสุด", detail: "Reel อัมราภิไพร์ • ง่าย ง่าย (@ngai_stu)" },
-      { value: "23+", label: "ผลงานคัดสรรบนหน้าเว็บ", detail: "ภาพคู่ • รับปริญญา • พอร์ตเทรต • Reels" },
+      { value: "40+", label: "ภาพและคลิปในอัลบั้ม", detail: "รับปริญญา • รับหมวก • รูปคู่ • ครอบครัว" },
       { value: "LIVE", label: "ระบบจองคิวออนไลน์", detail: "เช็กคิวว่างได้ทันที 24 ชม." }
     ]
   },
@@ -172,9 +172,9 @@ window.PORTFOLIO_CONFIG = {
     { id: "family", label: "ครอบครัว" }
   ],
 
-  // 5. รายการผลงานจริงทั้งหมด (การ์ดโชว์ภาพ/วิดีโอเต็มตา + ป้ายหมวดสั้นคลีน)
+  // 5. รายการผลงานจริงทั้งหมด (คลิกเข้าอัลบั้มเพื่อเลื่อนดูได้ทุกรูป — 37 ภาพจริง + 4 คลิป Autoplay)
   projects: [
-    // --- รูปคู่ ---
+    // --- รูปคู่ (4 อัลบั้ม • 13 ภาพจริง) ---
     {
       id: "snaps-train-story",
       category: "photo",
@@ -183,21 +183,17 @@ window.PORTFOLIO_CONFIG = {
       title: "รูปคู่",
       subtitle: "snaps_dash",
       year: "2026",
-      client: "snaps_dash",
-      role: "snaps_dash",
-      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 25%",
       cover: "assets/images/real/snaps-train-window.png",
       gallery: [
         "assets/images/real/snaps-train-window.png",
+        "assets/images/real/couple-train-2.png",
         "assets/images/real/snaps-silhouette.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DbnM7d8kf_o/",
       externalLabel: "ดูโพสต์บน IG",
-      story: "ผลงานถ่ายภาพคู่โดย snaps_dash",
-      highlights: [],
       ctaType: "booking",
       ctaLabel: "จองคิวถ่ายรูปคู่"
     },
@@ -209,9 +205,6 @@ window.PORTFOLIO_CONFIG = {
       title: "รูปคู่",
       subtitle: "thatlove_frame",
       year: "2026",
-      client: "thatlove_frame",
-      role: "thatlove_frame",
-      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 20%",
@@ -223,8 +216,6 @@ window.PORTFOLIO_CONFIG = {
       ],
       externalUrl: "https://www.instagram.com/thatlove_frame/",
       externalLabel: "ดูเพิ่ม @thatlove_frame",
-      story: "ผลงานถ่ายภาพคู่โดย thatlove_frame",
-      highlights: [],
       ctaType: "booking",
       ctaLabel: "จองคิวถ่ายรูปคู่"
     },
@@ -236,22 +227,19 @@ window.PORTFOLIO_CONFIG = {
       title: "รูปคู่",
       subtitle: "thatlove_frame",
       year: "2026",
-      client: "thatlove_frame",
-      role: "thatlove_frame",
-      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center center",
       cover: "assets/images/real/thatlove-red-arch.png",
       gallery: [
         "assets/images/real/thatlove-red-arch.png",
+        "assets/images/real/couple-night-2.png",
+        "assets/images/real/couple-night-3.png",
         "assets/images/real/thatlove-night-red.png",
         "assets/images/real/snaps-night-couple.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DdyQvNkGTCP/",
       externalLabel: "ดูโพสต์บน IG",
-      story: "ผลงานถ่ายภาพคู่กลางคืนโดย thatlove_frame",
-      highlights: [],
       ctaType: "booking",
       ctaLabel: "จองคิวถ่ายรูปคู่"
     },
@@ -261,11 +249,8 @@ window.PORTFOLIO_CONFIG = {
       subCategory: "couple",
       categoryLabel: "รูปคู่",
       title: "รูปคู่",
-      subtitle: "snaps_dash / thatlove_frame",
+      subtitle: "snaps_dash",
       year: "2026",
-      client: "snaps_dash",
-      role: "snaps_dash",
-      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 22%",
@@ -276,13 +261,11 @@ window.PORTFOLIO_CONFIG = {
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DZDCNtdGfw3/",
       externalLabel: "ดูโพสต์บน IG",
-      story: "ผลงานถ่ายภาพคู่โดย snaps_dash",
-      highlights: [],
       ctaType: "booking",
       ctaLabel: "จองคิวถ่ายรูปคู่"
     },
 
-    // --- รับปริญญา ---
+    // --- รับปริญญา (2 อัลบั้ม • 7 ภาพจริง) ---
     {
       id: "snaps-grad-steps",
       category: "photo",
@@ -291,20 +274,18 @@ window.PORTFOLIO_CONFIG = {
       title: "รับปริญญา",
       subtitle: "snaps_dash",
       year: "2026",
-      client: "snaps_dash",
-      role: "snaps_dash",
-      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 28%",
       cover: "assets/images/real/snaps-grad-steps.png",
       gallery: [
-        "assets/images/real/snaps-grad-steps.png"
+        "assets/images/real/snaps-grad-steps.png",
+        "assets/images/real/grad-steps-2.png",
+        "assets/images/real/grad-steps-3.png",
+        "assets/images/real/grad-steps-4.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DgFDU0TkUAU/",
       externalLabel: "ดูโพสต์บน IG",
-      story: "ผลงานถ่ายภาพรับปริญญาโดย snaps_dash",
-      highlights: [],
       ctaType: "booking",
       ctaLabel: "จองคิวรับปริญญา"
     },
@@ -316,78 +297,47 @@ window.PORTFOLIO_CONFIG = {
       title: "รับปริญญา",
       subtitle: "snaps_dash",
       year: "2026",
-      client: "snaps_dash",
-      role: "snaps_dash",
-      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 22%",
       cover: "assets/images/real/snaps-grad-motion.png",
       gallery: [
-        "assets/images/real/snaps-grad-motion.png"
+        "assets/images/real/snaps-grad-motion.png",
+        "assets/images/real/grad-motion-2.png",
+        "assets/images/real/grad-motion-3.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DfrJF-emXb3/",
       externalLabel: "ดูโพสต์บน IG",
-      story: "ผลงานถ่ายภาพรับปริญญาโดย snaps_dash",
-      highlights: [],
       ctaType: "booking",
       ctaLabel: "จองคิวรับปริญญา"
     },
 
-    // --- รับหมวก ---
+    // --- รับหมวก (1 อัลบั้ม • 4 ภาพจริง) ---
     {
       id: "snaps-bcn-songkhla",
       category: "photo",
       subCategory: "cap",
       categoryLabel: "รับหมวก",
       title: "รับหมวก",
-      subtitle: "BCN Songkhla • snaps_dash",
+      subtitle: "snaps_dash",
       year: "2026",
-      client: "BCN Songkhla",
-      role: "snaps_dash",
-      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 18%",
       cover: "assets/images/real/snaps-bcn-songkhla.png",
       gallery: [
         "assets/images/real/snaps-bcn-songkhla.png",
-        "assets/images/real/snaps-grad-bouquet.png"
+        "assets/images/real/cap-bcn-2.png",
+        "assets/images/real/snaps-grad-bouquet.png",
+        "assets/images/real/thatlove-grass-couple.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DcqG8SsESj_/",
       externalLabel: "ดูโพสต์บน IG",
-      story: "ผลงานถ่ายภาพรับหมวกพยาบาลโดย snaps_dash",
-      highlights: [],
-      ctaType: "booking",
-      ctaLabel: "จองคิวถ่ายรับหมวก"
-    },
-    {
-      id: "thatlove-cap-grass",
-      category: "photo",
-      subCategory: "cap",
-      categoryLabel: "รับหมวก",
-      title: "รับหมวก",
-      subtitle: "snaps_dash / thatlove_frame",
-      year: "2026",
-      client: "snaps_dash",
-      role: "snaps_dash",
-      gearOrStack: "Photography",
-      layoutSpan: "col-4",
-      aspect: "aspect-portrait",
-      objectPosition: "center 25%",
-      cover: "assets/images/real/thatlove-grass-couple.png",
-      gallery: [
-        "assets/images/real/thatlove-grass-couple.png"
-      ],
-      externalUrl: "https://www.instagram.com/snaps_dash/p/Def8GuFmVBj/",
-      externalLabel: "ดูโพสต์บน IG",
-      story: "ผลงานถ่ายภาพรับหมวกโดย snaps_dash",
-      highlights: [],
       ctaType: "booking",
       ctaLabel: "จองคิวถ่ายรับหมวก"
     },
 
-    // --- Candid ---
+    // --- Candid (2 อัลบั้ม • 4 ภาพจริง) ---
     {
       id: "snaps-grad-candid",
       category: "photo",
@@ -396,21 +346,17 @@ window.PORTFOLIO_CONFIG = {
       title: "Candid",
       subtitle: "snaps_dash",
       year: "2026",
-      client: "snaps_dash",
-      role: "snaps_dash",
-      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 20%",
       cover: "assets/images/real/snaps-grad-candid.png",
       gallery: [
         "assets/images/real/snaps-grad-candid.png",
+        "assets/images/real/candid-plaza-2.png",
         "assets/images/real/snaps-grad-bouquet.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DgAkTJpGNJE/",
       externalLabel: "ดูโพสต์บน IG",
-      story: "Candid ทุกโมเมนต์โดย snaps_dash",
-      highlights: [],
       ctaType: "booking",
       ctaLabel: "จองคิวถ่าย Candid"
     },
@@ -422,9 +368,6 @@ window.PORTFOLIO_CONFIG = {
       title: "Candid",
       subtitle: "snaps_dash",
       year: "2026",
-      client: "snaps_dash",
-      role: "snaps_dash",
-      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 25%",
@@ -434,13 +377,11 @@ window.PORTFOLIO_CONFIG = {
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/Dfy1hPmCcl7/",
       externalLabel: "ดูโพสต์บน IG",
-      story: "ผลงานภาพ Candid โดย snaps_dash",
-      highlights: [],
       ctaType: "booking",
       ctaLabel: "จองคิวถ่าย Candid"
     },
 
-    // --- นอกรอบรับกาวน์ ---
+    // --- นอกรอบรับกาวน์ (1 อัลบั้ม • 3 ภาพจริง) ---
     {
       id: "snaps-corridor-portrait",
       category: "photo",
@@ -449,25 +390,22 @@ window.PORTFOLIO_CONFIG = {
       title: "นอกรอบรับกาวน์",
       subtitle: "snaps_dash",
       year: "2026",
-      client: "snaps_dash",
-      role: "snaps_dash",
-      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 18%",
       cover: "assets/images/real/snaps-corridor-portrait.png",
       gallery: [
-        "assets/images/real/snaps-corridor-portrait.png"
+        "assets/images/real/snaps-corridor-portrait.png",
+        "assets/images/real/gown-hall-2.png",
+        "assets/images/real/gown-lake-2.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/Df0-cq6Gd5A/",
       externalLabel: "ดูโพสต์บน IG",
-      story: "ผลงานถ่ายภาพนอกรอบรับกาวน์โดย snaps_dash",
-      highlights: [],
       ctaType: "booking",
       ctaLabel: "จองคิวนอกรอบรับกาวน์"
     },
 
-    // --- Portfolio ---
+    // --- Portfolio (1 อัลบั้ม • 3 ภาพจริง) ---
     {
       id: "snaps-solo-bokeh",
       category: "photo",
@@ -476,22 +414,44 @@ window.PORTFOLIO_CONFIG = {
       title: "Portfolio",
       subtitle: "snaps_dash",
       year: "2025",
-      client: "snaps_dash",
-      role: "snaps_dash",
-      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 18%",
       cover: "assets/images/real/snaps-solo-bokeh.png",
       gallery: [
-        "assets/images/real/snaps-solo-bokeh.png"
+        "assets/images/real/snaps-solo-bokeh.png",
+        "assets/images/real/portfolio-bokeh-2.png",
+        "assets/images/real/portfolio-bokeh-3.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DOVSGjAEQ_O/",
       externalLabel: "ดูโพสต์บน IG",
-      story: "ผลงานถ่ายภาพ Portfolio โดย snaps_dash",
-      highlights: [],
       ctaType: "booking",
       ctaLabel: "จองคิวถ่าย Portfolio"
+    },
+
+    // --- ครอบครัว (1 อัลบั้ม • 4 ภาพจริงสุดอบอุ่น!) ---
+    {
+      id: "snaps-family-moments",
+      category: "photo",
+      subCategory: "family",
+      categoryLabel: "ครอบครัว",
+      title: "ครอบครัว",
+      subtitle: "snaps_dash",
+      year: "2026",
+      layoutSpan: "col-4",
+      aspect: "aspect-portrait",
+      objectPosition: "center 20%",
+      cover: "assets/images/real/family-vet-3.png",
+      gallery: [
+        "assets/images/real/family-vet-3.png",
+        "assets/images/real/family-hug-1.png",
+        "assets/images/real/family-shoes-2.png",
+        "assets/images/real/family-parents-4.png"
+      ],
+      externalUrl: "https://www.instagram.com/snaps_dash/p/DgAkTJpGNJE/",
+      externalLabel: "ดูโพสต์บน IG",
+      ctaType: "booking",
+      ctaLabel: "จองคิวถ่ายครอบครัว"
     },
 
     // --- วิดีโอ ง่าย ง่าย (@ngai_stu) ครบทั้ง 4 Reels (Autoplay) ---

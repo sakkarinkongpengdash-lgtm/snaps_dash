@@ -563,22 +563,10 @@
     currentImageIdx = 0;
 
     setText("modalCategory", project.categoryLabel);
-    setText("modalYear", project.year);
-    setText("modalTitle", project.title);
-    setText("modalSubtitle", project.subtitle);
-    setText("modalRole", project.role);
-    setText("modalClient", project.client);
-    setText("modalGear", project.gearOrStack);
-    setText("modalStory", project.story);
+    setText("modalTitle", project.subtitle || project.title);
+    setText("modalSubtitle", project.story || "");
 
-    const highlightsEl = document.getElementById("modalHighlights");
-    if (highlightsEl) {
-      highlightsEl.innerHTML = (project.highlights || [])
-        .map((h) => `<li>${escapeHtml(h)}</li>`)
-        .join("");
-    }
-
-    // Context-aware CTA buttons inside modal
+    // Context-aware CTA buttons inside album footer
     const actionsEl = document.getElementById("modalActions");
     if (actionsEl) {
       const buttons = [];
@@ -610,17 +598,8 @@
       if (project.externalUrl) {
         buttons.push(`
           <a href="${escapeHtml(project.externalUrl)}" class="btn btn-glass btn-sm" target="_blank" rel="noopener noreferrer">
-            <span>${escapeHtml(project.externalLabel || "ดูโพสต์จริงบน IG")}</span>
+            <span>${escapeHtml(project.externalLabel || "ดูโพสต์บน IG")}</span>
             <span aria-hidden="true">↗</span>
-          </a>
-        `);
-      }
-
-      const igMain = cfg.contacts.find((c) => c.id === "snaps_dash") || cfg.contacts[0];
-      if (igMain && !project.externalUrl) {
-        buttons.push(`
-          <a href="${escapeHtml(igMain.url)}" class="btn btn-glass btn-sm" target="_blank" rel="noopener noreferrer">
-            <span>ทัก DM สอบถาม</span>
           </a>
         `);
       }
@@ -641,14 +620,17 @@
   function renderModalMedia() {
     if (!currentProject) return;
     const frame = document.getElementById("modalMediaFrame");
-    const controls = document.getElementById("modalGalleryControls");
-    const dots = document.getElementById("galleryDots");
+    const filmstrip = document.getElementById("albumFilmstrip");
+    const counter = document.getElementById("modalCounter");
 
     if (currentProject.videoEmbedUrl) {
       const sep = currentProject.videoEmbedUrl.includes("?") ? "&" : "?";
       const embedSrc = `${currentProject.videoEmbedUrl}${sep}autoplay=1&mute=1&playsinline=1`;
       frame.innerHTML = `<iframe src="${escapeHtml(embedSrc)}" title="${escapeHtml(currentProject.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-      controls.classList.add("hidden");
+      if (filmstrip) filmstrip.classList.add("hidden");
+      if (counter) counter.classList.add("hidden");
+      if (galleryPrev) galleryPrev.classList.add("hidden");
+      if (galleryNext) galleryNext.classList.add("hidden");
       return;
     }
 
@@ -664,7 +646,10 @@
           modalVid.play().catch(() => {});
         });
       }
-      controls.classList.add("hidden");
+      if (filmstrip) filmstrip.classList.add("hidden");
+      if (counter) counter.classList.add("hidden");
+      if (galleryPrev) galleryPrev.classList.add("hidden");
+      if (galleryNext) galleryNext.classList.add("hidden");
       return;
     }
 
@@ -673,26 +658,66 @@
         ? currentProject.gallery
         : [currentProject.cover];
 
-    frame.innerHTML = `<img src="${escapeHtml(images[currentImageIdx])}" alt="${escapeHtml(currentProject.title)}" />`;
+    frame.innerHTML = `<img src="${escapeHtml(images[currentImageIdx])}" alt="${escapeHtml(currentProject.categoryLabel)}" />`;
 
-    if (images.length > 1) {
-      controls.classList.remove("hidden");
-      dots.innerHTML = images
-        .map(
-          (_, idx) =>
-            `<button type="button" class="gallery-dot ${idx === currentImageIdx ? "active" : ""}" data-idx="${idx}" aria-label="ดูภาพที่ ${idx + 1}"></button>`
-        )
-        .join("");
+    const hasMultiple = images.length > 1;
+    if (galleryPrev) galleryPrev.classList.toggle("hidden", !hasMultiple);
+    if (galleryNext) galleryNext.classList.toggle("hidden", !hasMultiple);
 
-      dots.querySelectorAll(".gallery-dot").forEach((dot) => {
-        dot.addEventListener("click", () => {
-          currentImageIdx = Number(dot.dataset.idx);
-          renderModalMedia();
-        });
-      });
-    } else {
-      controls.classList.add("hidden");
+    if (counter) {
+      counter.classList.toggle("hidden", !hasMultiple);
+      counter.textContent = `${currentImageIdx + 1} / ${images.length}`;
     }
+
+    if (filmstrip) {
+      filmstrip.classList.toggle("hidden", !hasMultiple);
+      if (hasMultiple) {
+        filmstrip.innerHTML = images
+          .map(
+            (src, idx) => `
+              <button type="button" class="filmstrip-thumb ${idx === currentImageIdx ? "active" : ""}" data-idx="${idx}" aria-label="ดูภาพที่ ${idx + 1}">
+                <img src="${escapeHtml(src)}" alt="" loading="lazy" />
+              </button>
+            `
+          )
+          .join("");
+
+        filmstrip.querySelectorAll(".filmstrip-thumb").forEach((thumb) => {
+          thumb.addEventListener("click", () => {
+            currentImageIdx = Number(thumb.dataset.idx);
+            renderModalMedia();
+          });
+        });
+
+        const activeThumb = filmstrip.querySelector(".filmstrip-thumb.active");
+        if (activeThumb) {
+          activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      }
+    }
+  }
+
+  // Touch swipe inside Album Lightbox (mobile left/right swipe)
+  let touchStartX = 0;
+  const stageEl = document.querySelector(".album-stage-wrap");
+  if (stageEl) {
+    stageEl.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true }
+    );
+    stageEl.addEventListener(
+      "touchend",
+      (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 42) {
+          stepGallery(diff < 0 ? 1 : -1);
+        }
+      },
+      { passive: true }
+    );
   }
 
   function stepGallery(delta) {

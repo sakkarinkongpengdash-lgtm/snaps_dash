@@ -305,61 +305,34 @@
     </a>
   </div>
 
-  <!-- Interactive Project Lightbox & Case Study Modal -->
+  <!-- Interactive Album Lightbox Modal -->
   <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
-    <div class="modal-shell">
-      <button type="button" class="modal-close" id="modalClose" aria-label="ปิดหน้าต่าง">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-
-      <div class="modal-body">
-        <!-- Left / Top Media Stage -->
-        <div class="modal-media-stage">
-          <div class="modal-media-frame" id="modalMediaFrame"></div>
-          <div class="modal-gallery-controls" id="modalGalleryControls">
-            <button type="button" class="gallery-nav-btn" id="galleryPrev" aria-label="ภาพก่อนหน้า">←</button>
-            <div class="gallery-dots" id="galleryDots"></div>
-            <button type="button" class="gallery-nav-btn" id="galleryNext" aria-label="ภาพถัดไป">→</button>
-          </div>
+    <div class="modal-shell album-modal-shell">
+      <div class="album-modal-header">
+        <div class="album-modal-heading">
+          <span class="album-cat-badge" id="modalCategory"></span>
+          <h3 class="album-modal-title" id="modalTitle"></h3>
+          <span class="album-counter mono" id="modalCounter"></span>
         </div>
+        <button type="button" class="modal-close album-close-btn" id="modalClose" aria-label="ปิดหน้าต่าง">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
 
-        <!-- Right / Bottom Case Study Info -->
-        <div class="modal-info">
-          <div class="modal-meta-top mono">
-            <span id="modalCategory"></span>
-            <span id="modalYear"></span>
-          </div>
+      <div class="album-stage-wrap">
+        <button type="button" class="album-arrow album-arrow-prev" id="galleryPrev" aria-label="ภาพก่อนหน้า">‹</button>
+        <div class="modal-media-frame album-media-frame" id="modalMediaFrame"></div>
+        <button type="button" class="album-arrow album-arrow-next" id="galleryNext" aria-label="ภาพถัดไป">›</button>
+      </div>
 
-          <h3 class="modal-title" id="modalTitle"></h3>
-          <p class="modal-subtitle" id="modalSubtitle"></p>
+      <!-- Thumbnail Filmstrip for Multi-Photo Albums -->
+      <div class="album-filmstrip" id="albumFilmstrip" aria-label="เลือกภาพในอัลบั้ม"></div>
 
-          <div class="modal-specs">
-            <div class="spec-item">
-              <span class="spec-label mono">ROLE</span>
-              <span class="spec-value" id="modalRole"></span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label mono">CLIENT</span>
-              <span class="spec-value" id="modalClient"></span>
-            </div>
-            <div class="spec-item spec-full">
-              <span class="spec-label mono">GEAR / STACK</span>
-              <span class="spec-value mono" id="modalGear"></span>
-            </div>
-          </div>
-
-          <div class="modal-story">
-            <h4 class="mono">PROJECT NOTES</h4>
-            <p id="modalStory"></p>
-          </div>
-
-          <ul class="modal-highlights" id="modalHighlights"></ul>
-
-          <div class="modal-actions" id="modalActions"></div>
-        </div>
+      <div class="album-modal-footer">
+        <div class="modal-actions" id="modalActions"></div>
       </div>
     </div>
   </div>
