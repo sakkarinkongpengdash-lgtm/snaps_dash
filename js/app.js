@@ -407,10 +407,14 @@
       const video = card.querySelector(".work-video");
       const soundBtn = card.querySelector(".video-sound-btn");
       if (video) {
-        video.addEventListener("loadeddata", () => {
+        const markVideoReady = () => {
           card.classList.add("video-ready");
           video.play().catch(() => {});
-        });
+        };
+        if (video.readyState >= 2) markVideoReady();
+        video.addEventListener("loadeddata", markVideoReady);
+        video.addEventListener("canplay", markVideoReady);
+        video.addEventListener("playing", () => card.classList.add("video-ready"));
         video.addEventListener("error", () => {
           video.remove();
           if (soundBtn) soundBtn.remove();
