@@ -162,29 +162,30 @@ window.PORTFOLIO_CONFIG = {
 
   // 4.1 หมวดหมู่ย่อยสำหรับภาพนิ่ง (แสดงอัตโนมัติในหน้าผลงาน)
   photoSubCategories: [
-    { id: "all", label: "ภาพนิ่งทั้งหมด" },
-    { id: "couple", label: "ภาพคู่ & Love Story" },
-    { id: "graduation", label: "รับปริญญา & นอกรอบ" },
-    { id: "portrait", label: "พอร์ตเทรตเดี่ยว" },
-    { id: "candid", label: "แคนดิด & ไลฟ์สไตล์" }
+    { id: "all", label: "ทั้งหมด" },
+    { id: "graduation", label: "รับปริญญา" },
+    { id: "cap", label: "รับหมวก" },
+    { id: "couple", label: "รูปคู่" },
+    { id: "candid", label: "Candid" },
+    { id: "gown", label: "นอกรอบรับกาวน์" },
+    { id: "portfolio", label: "Portfolio" },
+    { id: "family", label: "ครอบครัว" }
   ],
 
-  // 5. รายการผลงานจริงทั้งหมด (18 การ์ด • 23 ไฟล์จริงจาก 3 IG + ดีไซน์ & เว็บจองคิวจริง)
+  // 5. รายการผลงานจริงทั้งหมด (การ์ดโชว์ภาพ/วิดีโอเต็มตา + ป้ายหมวดสั้นคลีน)
   projects: [
-    // =========================================================================
-    // A. PHOTOGRAPHY — ภาพคู่ & LOVE STORY (4 ซีรีส์ • 11 ภาพจริง)
-    // =========================================================================
+    // --- รูปคู่ ---
     {
       id: "snaps-train-story",
       category: "photo",
       subCategory: "couple",
-      categoryLabel: "ภาพคู่ • snaps_dash",
-      title: "Train Window & Golden Silhouette",
-      subtitle: "เซ็ตภาพคู่โทนฟิล์มเล่าเรื่องที่เป็นธรรมชาติ ยอดไลก์เกือบ 1,000+ บน @snaps_dash",
+      categoryLabel: "รูปคู่",
+      title: "รูปคู่",
+      subtitle: "snaps_dash",
       year: "2026",
-      client: "snaps_dash Couple Session",
-      role: "Photographer & Colorist (snaps_dash)",
-      gearOrStack: "Candid Storytelling • Warm Film Tone • 996+ Likes",
+      client: "snaps_dash",
+      role: "snaps_dash",
+      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 25%",
@@ -194,28 +195,23 @@ window.PORTFOLIO_CONFIG = {
         "assets/images/real/snaps-silhouette.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DbnM7d8kf_o/",
-      externalLabel: "ดูโพสต์จริงบน IG",
-      story:
-        "เก็บโมเมนต์รอยยิ้มและแววตาจริงระหว่างคู่รักบนขบวนรถไฟและริมน้ำช่วงแสงเย็น คุมโทนสีฟิล์มอบอุ่นที่ให้ฟีลเหมือนฉากหนึ่งในภาพยนตร์",
-      highlights: [
-        "ถ่ายทอดอารมณ์ Candid เป็นธรรมชาติ ไม่เกร็งหน้ากล้อง",
-        "มี 2 ช็อตเด่นในแกลเลอรี (กดลูกศรซ้าย-ขวาเลื่อนดูได้)",
-        "ทักสอบถามรายละเอียดและเรทราคาก่อนตัดสินใจได้ตลอด"
-      ],
+      externalLabel: "ดูโพสต์บน IG",
+      story: "ผลงานถ่ายภาพคู่โดย snaps_dash",
+      highlights: [],
       ctaType: "booking",
-      ctaLabel: "จองคิวถ่ายภาพคู่"
+      ctaLabel: "จองคิวถ่ายรูปคู่"
     },
     {
       id: "thatlove-story-wu",
       category: "photo",
       subCategory: "couple",
-      categoryLabel: "ภาพคู่ • thatlove_frame",
-      title: "ThatLove — Backlit, Sunset & WU Bloom",
-      subtitle: "เซ็ตภาพคู่ซิกเนเจอร์จาก @thatlove_frame เล่นกับแสงย้อนและแสงอาทิตย์ตกที่ ม.วลัยลักษณ์",
+      categoryLabel: "รูปคู่",
+      title: "รูปคู่",
+      subtitle: "thatlove_frame",
       year: "2026",
-      client: "thatlove_frame • Walailak University",
-      role: "Photographer & Art Direction",
-      gearOrStack: "Backlit Cinema Rim-Light • Golden Hour • 317+ Likes",
+      client: "thatlove_frame",
+      role: "thatlove_frame",
+      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 20%",
@@ -226,28 +222,23 @@ window.PORTFOLIO_CONFIG = {
         "assets/images/real/thatlove-wu-flowers.png"
       ],
       externalUrl: "https://www.instagram.com/thatlove_frame/",
-      externalLabel: "ดูอัลบั้มเต็ม @thatlove_frame",
-      story:
-        "รวม 3 โทนเด่นของ thatlove_frame — ทั้งช็อตย้อนแสงในอาคารที่ดูดราม่าแบบซีนีม่า, ช็อตเต้นรำใต้ต้นไม้ใหญ่ริมน้ำยามเย็น และช็อตท่ามกลางซุ้มดอกเฟื่องฟ้าที่ ม.วลัยลักษณ์",
-      highlights: [
-        "จัดองค์ประกอบและใช้แสงธรรมชาติสร้างอารมณ์โรแมนติกแบบหนังรัก",
-        "รวมครบ 3 ภาพในแกลเลอรี กดเลื่อนชมได้ทันที",
-        "รับถ่ายภาพคู่ พรีเวดดิ้ง และงานแต่ง นครศรีธรรมราช & ทั่วไทย"
-      ],
+      externalLabel: "ดูเพิ่ม @thatlove_frame",
+      story: "ผลงานถ่ายภาพคู่โดย thatlove_frame",
+      highlights: [],
       ctaType: "booking",
-      ctaLabel: "เช็กคิวว่าง thatlove_frame"
+      ctaLabel: "จองคิวถ่ายรูปคู่"
     },
     {
       id: "thatlove-midnight-paifang",
       category: "photo",
       subCategory: "couple",
-      categoryLabel: "ภาพคู่กลางคืน • thatlove_frame",
-      title: "Midnight Paifang — Night Film Romance",
-      subtitle: "ภาพคู่กลางคืนโทนฟิล์ม CineStill แสงแดง-เขียวฮาเลชัน ใต้ซุ้มประตูจีนและสถาปัตยกรรมยามค่ำ",
+      categoryLabel: "รูปคู่",
+      title: "รูปคู่",
+      subtitle: "thatlove_frame",
       year: "2026",
-      client: "thatlove_frame Night Series",
-      role: "Photographer & Film Colorist",
-      gearOrStack: "Night Street Cinema • Halation Glow • 257+ Likes",
+      client: "thatlove_frame",
+      role: "thatlove_frame",
+      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center center",
@@ -258,64 +249,51 @@ window.PORTFOLIO_CONFIG = {
         "assets/images/real/snaps-night-couple.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DdyQvNkGTCP/",
-      externalLabel: "ดูโพสต์จริงบน IG",
-      story:
-        "เปลี่ยนถนนและตึกยามค่ำคืนให้กลายเป็นฉากหนังรักสไตล์ Wong Kar-wai ใช้แสงไฟถนนและโทนฮาเลชันขับอารมณ์อบอุ่นโรแมนติกในความมืด (รวม 3 เซ็ตกลางคืนในแกลเลอรี)",
-      highlights: [
-        "ถ่ายกลางคืนคุมแสง-สีสไตล์ฟิล์ม CineStill ได้คมชัดและมีมู้ด",
-        "มี 3 ภาพกลางคืนให้เลื่อนชมในแกลเลอรี",
-        "เหมาะสำหรับคู่รักที่อยากได้ภาพสไตล์แปลกใหม่ไม่ซ้ำใคร"
-      ],
+      externalLabel: "ดูโพสต์บน IG",
+      story: "ผลงานถ่ายภาพคู่กลางคืนโดย thatlove_frame",
+      highlights: [],
       ctaType: "booking",
-      ctaLabel: "จองคิวถ่ายเซ็ตกลางคืน"
+      ctaLabel: "จองคิวถ่ายรูปคู่"
     },
     {
       id: "snaps-colonial-meadow",
       category: "photo",
       subCategory: "couple",
-      categoryLabel: "ภาพคู่ • snaps_dash / thatlove",
-      title: "Sunlit Pillars & Meadow Stories",
-      subtitle: "ภาพคู่โทนละมุนท่ามกลางแสงแดดอ่อน เสาอาคารคลาสสิก สนามหญ้าเขียว และแสงเย็นริมแคมปัส",
+      categoryLabel: "รูปคู่",
+      title: "รูปคู่",
+      subtitle: "snaps_dash / thatlove_frame",
       year: "2026",
-      client: "Couple & Campus Storytelling",
-      role: "Photographer (snaps_dash / thatlove_frame)",
-      gearOrStack: "Natural Daylight • Editorial Framing • 3-Photo Set",
+      client: "snaps_dash",
+      role: "snaps_dash",
+      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 22%",
       cover: "assets/images/real/snaps-colonial-couple.png",
       gallery: [
         "assets/images/real/snaps-colonial-couple.png",
-        "assets/images/real/thatlove-grass-couple.png",
         "assets/images/real/thatlove-golden-hug.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DZDCNtdGfw3/",
-      externalLabel: "ดูโพสต์จริงบน IG",
-      story:
-        "รวม 3 เซ็ตโมเมนต์สดใสที่เป็นกันเอง ทั้งภาพคู่กับช่อดอกไม้สีขาวระหว่างเสาอาคาร, มุมท็อปบนสนามหญ้า และช็อตขี่หลังย้อนแสงเย็นในมหาวิทยาลัย",
-      highlights: [
-        "คุมโทนสว่างละมุน เก็บรายละเอียดสีผิวและบรรยากาศเป็นธรรมชาติ",
-        "ช่วยคิดมุมกล้องและไกด์ท่าให้สนุก ไม่เขินกล้อง",
-        "รวม 3 เซ็ตภาพคู่ให้เลื่อนชมได้ในหน้าต่างนี้"
-      ],
+      externalLabel: "ดูโพสต์บน IG",
+      story: "ผลงานถ่ายภาพคู่โดย snaps_dash",
+      highlights: [],
       ctaType: "booking",
-      ctaLabel: "จองคิวถ่ายภาพคู่"
+      ctaLabel: "จองคิวถ่ายรูปคู่"
     },
 
-    // =========================================================================
-    // B. PHOTOGRAPHY — รับปริญญา & นอกรอบ (4 ซีรีส์จริง)
-    // =========================================================================
+    // --- รับปริญญา ---
     {
       id: "snaps-grad-steps",
       category: "photo",
       subCategory: "graduation",
-      categoryLabel: "รับปริญญา • snaps_dash",
-      title: "Vintage Steps — Graduation Editorial",
-      subtitle: "ภาพรับปริญญานอกรอบสไตล์ Editorial หน้าอาคารไม้คลาสสิก โทนอบอุ่นสุขุมและดูแพง",
+      categoryLabel: "รับปริญญา",
+      title: "รับปริญญา",
+      subtitle: "snaps_dash",
       year: "2026",
-      client: "Graduation Session",
-      role: "Photographer & Retoucher (snaps_dash)",
-      gearOrStack: "Editorial Graduation • Architectural Mood",
+      client: "snaps_dash",
+      role: "snaps_dash",
+      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 28%",
@@ -324,28 +302,23 @@ window.PORTFOLIO_CONFIG = {
         "assets/images/real/snaps-grad-steps.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DgFDU0TkUAU/",
-      externalLabel: "ดูโพสต์จริงบน IG",
-      story:
-        "ฉีกกรอบภาพรับปริญญาแบบเดิม ๆ ด้วยโลเคชันบ้านไม้และบันไดปูนเก่า ขับชุดครุยและเดรสลูกไม้สีขาวให้โดดเด่นด้วยมู้ดโทนเข้มคลาสสิก",
-      highlights: [
-        "ช่วยเลือกโลเคชันและจัดท่าเดินให้ดูเป็นธรรมชาติเหมือนภาพนิตยสาร",
-        "โทนสีละมุน คลาสสิก เก็บไว้ดูอีกกี่ปีก็ยังสวย",
-        "รับถ่ายรับปริญญานอกรอบ วันซ้อม และวันจริง"
-      ],
+      externalLabel: "ดูโพสต์บน IG",
+      story: "ผลงานถ่ายภาพรับปริญญาโดย snaps_dash",
+      highlights: [],
       ctaType: "booking",
-      ctaLabel: "จองคิวถ่ายรับปริญญา"
+      ctaLabel: "จองคิวรับปริญญา"
     },
     {
       id: "snaps-grad-motion",
       category: "photo",
       subCategory: "graduation",
-      categoryLabel: "รับปริญญา • snaps_dash",
-      title: "Motion & Grace — Academic Gown",
-      subtitle: "รับปริญญาแนวศิลปะ Motion Blur ชวนฝัน เพิ่มมิติการเคลื่อนไหวให้ชุดครุยดูมีชีวิตชีวา",
+      categoryLabel: "รับปริญญา",
+      title: "รับปริญญา",
+      subtitle: "snaps_dash",
       year: "2026",
-      client: "Graduation Portrait",
-      role: "Photographer (snaps_dash)",
-      gearOrStack: "Creative Slow Shutter • Editorial Graduation",
+      client: "snaps_dash",
+      role: "snaps_dash",
+      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 22%",
@@ -354,156 +327,104 @@ window.PORTFOLIO_CONFIG = {
         "assets/images/real/snaps-grad-motion.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DfrJF-emXb3/",
-      externalLabel: "ดูโพสต์จริงบน IG",
-      story:
-        "ใช้เทคนิคสปีดชัตเตอร์สร้างความฟุ้งและการเคลื่อนไหวขณะบัณฑิตเดินถือแฟ้มปริญญาและช่อดอกไม้ ทำให้ได้ภาพรับปริญญาที่มีเอกลักษณ์ไม่ซ้ำใคร",
-      highlights: [
-        "ผสมผสานช็อตมาตรฐานกับช็อต Creative ที่ดูแปลกใหม่",
-        "ไกด์จังหวะการเดินและอารมณ์หน้ากล้องแบบใกล้ชิด",
-        "เหมาะสำหรับบัณฑิตที่อยากได้อัลบั้มสไตล์แฟชั่น-ฟิล์ม"
-      ],
+      externalLabel: "ดูโพสต์บน IG",
+      story: "ผลงานถ่ายภาพรับปริญญาโดย snaps_dash",
+      highlights: [],
       ctaType: "booking",
-      ctaLabel: "เช็กคิวถ่ายวันรับปริญญา"
+      ctaLabel: "จองคิวรับปริญญา"
     },
+
+    // --- รับหมวก ---
     {
       id: "snaps-bcn-songkhla",
       category: "photo",
-      subCategory: "graduation",
-      categoryLabel: "นอกรอบ • BCN Songkhla",
-      title: "BCN Songkhla — Nursing Portrait",
-      subtitle: "พอร์ตเทรตนอกรอบนักศึกษาพยาบาล BCN สงขลา โทนสว่างใส ละมุนตา เก็บผิวและรอยยิ้มอย่างเป็นธรรมชาติ",
+      subCategory: "cap",
+      categoryLabel: "รับหมวก",
+      title: "รับหมวก",
+      subtitle: "BCN Songkhla • snaps_dash",
       year: "2026",
       client: "BCN Songkhla",
-      role: "Photographer & Retoucher (snaps_dash)",
-      gearOrStack: "Bright Airy Portrait • Natural Light • Songkhla",
+      role: "snaps_dash",
+      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 18%",
       cover: "assets/images/real/snaps-bcn-songkhla.png",
       gallery: [
-        "assets/images/real/snaps-bcn-songkhla.png"
+        "assets/images/real/snaps-bcn-songkhla.png",
+        "assets/images/real/snaps-grad-bouquet.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DcqG8SsESj_/",
-      externalLabel: "ดูโพสต์จริงบน IG",
-      story:
-        "ถ่ายภาพพอร์ตเทรตนักศึกษาพยาบาล BCN สงขลา ด้วยโทนสีสว่าง สะอาดตา ละลายฉากหลังนุ่มนวล และช่วยไกด์ท่าโพสให้ดูมั่นใจเป็นธรรมชาติ",
-      highlights: [
-        "โทนภาพสะอาด สว่าง สบายตา เหมาะกับงานนอกรอบและรับหมวก/รับปริญญา",
-        "รับงานนอกสถานที่ทั่วภาคใต้ (นครศรีธรรมราช สงขลา และจังหวัดใกล้เคียง)",
-        "ส่งงานเป็นระเบียบ โหลดไฟล์ความละเอียดสูงได้ทันที"
-      ],
+      externalLabel: "ดูโพสต์บน IG",
+      story: "ผลงานถ่ายภาพรับหมวกพยาบาลโดย snaps_dash",
+      highlights: [],
       ctaType: "booking",
-      ctaLabel: "จองคิวถ่ายนอกรอบ"
+      ctaLabel: "จองคิวถ่ายรับหมวก"
     },
+    {
+      id: "thatlove-cap-grass",
+      category: "photo",
+      subCategory: "cap",
+      categoryLabel: "รับหมวก",
+      title: "รับหมวก",
+      subtitle: "snaps_dash / thatlove_frame",
+      year: "2026",
+      client: "snaps_dash",
+      role: "snaps_dash",
+      gearOrStack: "Photography",
+      layoutSpan: "col-4",
+      aspect: "aspect-portrait",
+      objectPosition: "center 25%",
+      cover: "assets/images/real/thatlove-grass-couple.png",
+      gallery: [
+        "assets/images/real/thatlove-grass-couple.png"
+      ],
+      externalUrl: "https://www.instagram.com/snaps_dash/p/Def8GuFmVBj/",
+      externalLabel: "ดูโพสต์บน IG",
+      story: "ผลงานถ่ายภาพรับหมวกโดย snaps_dash",
+      highlights: [],
+      ctaType: "booking",
+      ctaLabel: "จองคิวถ่ายรับหมวก"
+    },
+
+    // --- Candid ---
     {
       id: "snaps-grad-candid",
       category: "photo",
-      subCategory: "graduation",
-      categoryLabel: "รับปริญญา • Candid Day",
-      title: "Candid Day — ทุกช่วงเวลาสำคัญ",
-      subtitle: "“Candid ทุกโมเม้น ทุกช่วงเวลาสำคัญของคุณจะโดนบันทึกโดยผม” — เก็บความสุขวันแสดงความยินดีแบบเรียล ๆ",
+      subCategory: "candid",
+      categoryLabel: "Candid",
+      title: "Candid",
+      subtitle: "snaps_dash",
       year: "2026",
-      client: "Graduation & Congratulation Day",
-      role: "Candid Photographer (snaps_dash)",
-      gearOrStack: "Candid Storytelling • Crowd & Celebration • 176+ Likes",
+      client: "snaps_dash",
+      role: "snaps_dash",
+      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 20%",
       cover: "assets/images/real/snaps-grad-candid.png",
       gallery: [
-        "assets/images/real/snaps-grad-candid.png"
+        "assets/images/real/snaps-grad-candid.png",
+        "assets/images/real/snaps-grad-bouquet.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DgAkTJpGNJE/",
-      externalLabel: "ดูโพสต์จริงบน IG",
-      story:
-        "วันสำคัญที่มีเพื่อน ครอบครัว และช่อดอกไม้เต็มมือ ช็อตที่สวยที่สุดคือจังหวะที่ไม่ได้มองกล้อง — โฟกัสเก็บทุกเสียงหัวเราะและบรรยากาศจริงรอบตัว",
-      highlights: [
-        "เก็บโมเมนต์เผลอ ๆ กับเพื่อนและครอบครัวได้ครบทุกอารมณ์",
-        "พร้อมเดินตามเก็บช็อตตลอดวันแบบไม่ขัดจังหวะความสุข",
-        "ส่งภาพไฮไลต์ด่วนสำหรับลงโซเชียลหลังจบงาน"
-      ],
+      externalLabel: "ดูโพสต์บน IG",
+      story: "Candid ทุกโมเมนต์โดย snaps_dash",
+      highlights: [],
       ctaType: "booking",
-      ctaLabel: "จองคิวช่างภาพวันจริง"
+      ctaLabel: "จองคิวถ่าย Candid"
     },
-
-    // =========================================================================
-    // C. PHOTOGRAPHY — พอร์ตเทรตเดี่ยว (2 ซีรีส์จริง)
-    // =========================================================================
-    {
-      id: "snaps-corridor-portrait",
-      category: "photo",
-      subCategory: "portrait",
-      categoryLabel: "พอร์ตเทรตเดี่ยว • snaps_dash",
-      title: "Gold Columns — Architectural Portrait",
-      subtitle: "พอร์ตเทรตเดี่ยวเต็มตัวท่ามกลางแนวเสาสีทองและพื้นหินอ่อนสะท้อนแสง ขับบุคลิกให้สง่างาม",
-      year: "2026",
-      client: "Personal Portrait Session",
-      role: "Photographer & Retoucher (snaps_dash)",
-      gearOrStack: "Architectural Symmetry • Flash & Ambient • 169+ Likes",
-      layoutSpan: "col-4",
-      aspect: "aspect-portrait",
-      objectPosition: "center 18%",
-      cover: "assets/images/real/snaps-corridor-portrait.png",
-      gallery: [
-        "assets/images/real/snaps-corridor-portrait.png"
-      ],
-      externalUrl: "https://www.instagram.com/snaps_dash/p/Df0-cq6Gd5A/",
-      externalLabel: "ดูโพสต์จริงบน IG",
-      story:
-        "ใช้เส้นนำสายตาของแนวเสาสีทองและเงาสะท้อนบนพื้นหินอ่อนสร้างมิติให้พอร์ตเทรตเต็มตัวดูโดดเด่น สะอาดตา และได้รอยยิ้มที่มั่นใจ",
-      highlights: [
-        "ถนัดการดึงเส้นสายสถาปัตยกรรมมาช่วยขับตัวแบบให้โดดเด่น",
-        "ผิวเนียนใสเป็นธรรมชาติ ไม่แต่งจนหลอกตา",
-        "เหมาะสำหรับถ่ายโปรไฟล์ นอกรอบ หรือถ่ายเก็บความทรงจำเดี่ยว"
-      ],
-      ctaType: "booking",
-      ctaLabel: "จองคิวถ่ายพอร์ตเทรต"
-    },
-    {
-      id: "snaps-solo-bokeh",
-      category: "photo",
-      subCategory: "portrait",
-      categoryLabel: "พอร์ตเทรตเดี่ยว • snaps_dash",
-      title: "Creamy Bokeh — Natural Solo Portrait",
-      subtitle: "พอร์ตเทรตเอาต์ดอร์ละลายหลังนุ่ม ๆ เน้นแววตาและรอยยิ้มเป็นกันเองในแสงธรรมชาติ",
-      year: "2025",
-      client: "Outdoor Solo Portrait",
-      role: "Photographer (snaps_dash)",
-      gearOrStack: "Wide-Aperture Prime • Natural Daylight • Soft Bokeh",
-      layoutSpan: "col-4",
-      aspect: "aspect-portrait",
-      objectPosition: "center 18%",
-      cover: "assets/images/real/snaps-solo-bokeh.png",
-      gallery: [
-        "assets/images/real/snaps-solo-bokeh.png"
-      ],
-      externalUrl: "https://www.instagram.com/snaps_dash/p/DOVSGjAEQ_O/",
-      externalLabel: "ดูโพสต์จริงบน IG",
-      story:
-        "เก็บจังหวะหันมายิ้มและเสยผมอย่างเป็นธรรมชาติท่ามกลางแสงแดดอ่อน ใช้เลนส์รูรับแสงกว้างละลายฉากหลังให้ตัวแบบเด่นที่สุดในเฟรม",
-      highlights: [
-        "บรรยากาศการถ่ายเป็นกันเอง ไม่เคยถ่ายแบบมาก่อนก็โพสได้สบาย",
-        "โทนสีละมุนสบายตา พร้อมใช้เป็นภาพโปรไฟล์ได้ทันที",
-        "เลือกโลเคชันถ่ายได้ทั้งคาเฟ่ สวนสาธารณะ หรือในมหาวิทยาลัย"
-      ],
-      ctaType: "booking",
-      ctaLabel: "จองคิวถ่ายพอร์ตเทรตเดี่ยว"
-    },
-
-    // =========================================================================
-    // D. PHOTOGRAPHY — แคนดิด & ไลฟ์สไตล์ (2 ซีรีส์จริง)
-    // =========================================================================
     {
       id: "snaps-escalator-home",
       category: "photo",
       subCategory: "candid",
-      categoryLabel: "แคนดิด • snaps_dash",
-      title: "Home — Escalator Candid Story",
-      subtitle: "ภาพแคนดิดไลฟ์สไตล์เก็บจังหวะเสียงหัวเราะและโมเมนต์กลุ่มเพื่อน/คู่รักในพื้นที่ชีวิตประจำวัน",
+      categoryLabel: "Candid",
+      title: "Candid",
+      subtitle: "snaps_dash",
       year: "2026",
-      client: "Lifestyle Candid Session",
-      role: "Photographer (snaps_dash)",
-      gearOrStack: "Urban Candid • Architectural Lines • 132+ Likes",
+      client: "snaps_dash",
+      role: "snaps_dash",
+      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 25%",
@@ -512,61 +433,78 @@ window.PORTFOLIO_CONFIG = {
         "assets/images/real/snaps-escalator-home.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/Dfy1hPmCcl7/",
-      externalLabel: "ดูโพสต์จริงบน IG",
-      story:
-        "เซ็ต “Home” ที่จับจังหวะความสนุกและรอยยิ้มจริงระหว่างกลุ่มเพื่อนบนบันไดเลื่อน ใช้เส้นนำสายตาของอาคารทำให้ภาพแคนดิดธรรมดากลายเป็นเรื่องราวที่น่าจดจำ",
-      highlights: [
-        "จับจังหวะอารมณ์จริงไว ไม่พลาดช็อตธรรมชาติ",
-        "ถ่ายได้ทั้งแบบเดี่ยว คู่รัก และแก๊งเพื่อนสนิท",
-        "เหมาะกับงานไลฟ์สไตล์ เที่ยวคาเฟ่ และเก็บความทรงจำกับเพื่อน"
-      ],
+      externalLabel: "ดูโพสต์บน IG",
+      story: "ผลงานภาพ Candid โดย snaps_dash",
+      highlights: [],
       ctaType: "booking",
-      ctaLabel: "จองคิวถ่ายไลฟ์สไตล์ / กลุ่มเพื่อน"
+      ctaLabel: "จองคิวถ่าย Candid"
     },
+
+    // --- นอกรอบรับกาวน์ ---
     {
-      id: "snaps-candid-bouquet",
+      id: "snaps-corridor-portrait",
       category: "photo",
-      subCategory: "candid",
-      categoryLabel: "แคนดิด • Candid Moments",
-      title: "Candid Moments — Campus Celebration",
-      subtitle: "โมเมนต์รอยยิ้มสดใสท่ามกลางช่อดอกไม้และวันแห่งความภูมิใจ เก็บรายละเอียดอารมณ์ครบทุกวินาที",
+      subCategory: "gown",
+      categoryLabel: "นอกรอบรับกาวน์",
+      title: "นอกรอบรับกาวน์",
+      subtitle: "snaps_dash",
       year: "2026",
-      client: "Campus Celebration",
-      role: "Photographer (snaps_dash)",
-      gearOrStack: "Candid Portrait • Warm Skin Tone • 104+ Likes",
+      client: "snaps_dash",
+      role: "snaps_dash",
+      gearOrStack: "Photography",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 18%",
-      cover: "assets/images/real/snaps-grad-bouquet.png",
+      cover: "assets/images/real/snaps-corridor-portrait.png",
       gallery: [
-        "assets/images/real/snaps-grad-bouquet.png"
+        "assets/images/real/snaps-corridor-portrait.png"
       ],
-      externalUrl: "https://www.instagram.com/snaps_dash/p/DfwqDKEmOzW/",
-      externalLabel: "ดูโพสต์จริงบน IG",
-      story:
-        "เก็บโมเมนต์ความสุขและรอยยิ้มจริงในวันแสดงความยินดี ท่ามกลางบรรยากาศที่เต็มไปด้วยดอกไม้และคนรักรอบตัว โทนภาพอบอุ่นละมุนตา",
-      highlights: [
-        "โฟกัสการเก็บสีหน้าและอารมณ์จริงที่ย้อนดูเมื่อไรก็ยิ้มตาม",
-        "คุมแสงและโทนสีให้สม่ำเสมอทั้งอัลบั้ม",
-        "พร้อมรับงานอีเวนต์ งานพิธี และวันสำคัญทุกประเภท"
-      ],
+      externalUrl: "https://www.instagram.com/snaps_dash/p/Df0-cq6Gd5A/",
+      externalLabel: "ดูโพสต์บน IG",
+      story: "ผลงานถ่ายภาพนอกรอบรับกาวน์โดย snaps_dash",
+      highlights: [],
       ctaType: "booking",
-      ctaLabel: "จองคิวช่างภาพงานสำคัญ"
+      ctaLabel: "จองคิวนอกรอบรับกาวน์"
     },
 
-    // =========================================================================
-    // E. VIDEO / REELS — ง่าย ง่าย (@ngai_stu) ครบทั้ง 4 REELS จริง (แถว 4 คอลัมน์!)
-    // =========================================================================
+    // --- Portfolio ---
+    {
+      id: "snaps-solo-bokeh",
+      category: "photo",
+      subCategory: "portfolio",
+      categoryLabel: "Portfolio",
+      title: "Portfolio",
+      subtitle: "snaps_dash",
+      year: "2025",
+      client: "snaps_dash",
+      role: "snaps_dash",
+      gearOrStack: "Photography",
+      layoutSpan: "col-4",
+      aspect: "aspect-portrait",
+      objectPosition: "center 18%",
+      cover: "assets/images/real/snaps-solo-bokeh.png",
+      gallery: [
+        "assets/images/real/snaps-solo-bokeh.png"
+      ],
+      externalUrl: "https://www.instagram.com/snaps_dash/p/DOVSGjAEQ_O/",
+      externalLabel: "ดูโพสต์บน IG",
+      story: "ผลงานถ่ายภาพ Portfolio โดย snaps_dash",
+      highlights: [],
+      ctaType: "booking",
+      ctaLabel: "จองคิวถ่าย Portfolio"
+    },
+
+    // --- วิดีโอ ง่าย ง่าย (@ngai_stu) ครบทั้ง 4 Reels (Autoplay) ---
     {
       id: "ngai-amarapiprai",
       category: "video",
-      categoryLabel: "ง่าย ง่าย • 91K Likes",
-      title: "อัมราภิไพร์ — Performance Reel",
-      subtitle: "คลิปการแสดงคทากรสุดไวรัลจาก @ngai_stu ยอดไลก์ทะลุ 91,000+ บน Instagram Reels",
+      categoryLabel: "ง่าย ง่าย",
+      title: "อัมราภิไพร์",
+      subtitle: "ง่าย ง่าย (@ngai_stu)",
       year: "2026",
-      client: "amarapiprai_kathakorn × ง่าย ง่าย",
-      role: "Videographer & Production",
-      gearOrStack: "9:16 Reel • Live Night Performance • 91K Likes",
+      client: "ง่าย ง่าย",
+      role: "ง่าย ง่าย",
+      gearOrStack: "9:16 Video • 91K Likes",
       layoutSpan: "col-3",
       aspect: "aspect-reel",
       objectPosition: "center top",
@@ -576,27 +514,22 @@ window.PORTFOLIO_CONFIG = {
         "assets/images/real/ngai-amarapiprai.png"
       ],
       externalUrl: "https://www.instagram.com/ngai_stu/reel/DgLzC2uuX22/",
-      externalLabel: "ดูคลิปเต็ม 91K ไลก์บน IG Reel",
-      story:
-        "บันทึกการแสดงสดช่วงกลางคืนในสนามกีฬา ม.วลัยลักษณ์ โดยทีม ง่าย ง่าย โปรดักชั่น วางมุมกล้องและการตัดต่อจังหวะดึงอารมณ์จนเกิดกระแสไวรัลกว่า 91,000 ไลก์",
-      highlights: [
-        "ยอดไลก์กว่า 91,000+ บน Instagram Reels",
-        "ถ่ายทำในสภาพแสงสนามกลางคืนพร้อมคุมจังหวะการเคลื่อนไหวคมชัด",
-        "รับถ่าย Reel โปรโมต อีเวนต์ การแสดงสด และงานไฮไลต์พร้อมทีมงาน"
-      ],
+      externalLabel: "ดูบน IG Reel",
+      story: "ผลงานวิดีโอโดย ง่าย ง่าย (@ngai_stu)",
+      highlights: [],
       ctaType: "booking",
-      ctaLabel: "จองคิวถ่ายวิดีโอ ง่าย ง่าย"
+      ctaLabel: "จองคิวถ่ายวิดีโอ"
     },
     {
       id: "ngai-kritsana",
       category: "video",
-      categoryLabel: "ง่าย ง่าย • 1.9K Likes",
-      title: "กฤษณสมุทรบดินทร์ — Stage Reel",
-      subtitle: "วิดีโอไฮไลต์การแสดงโทนเข้มทรงพลัง ยอดไลก์เกือบ 2,000+ บน @ngai_stu",
+      categoryLabel: "ง่าย ง่าย",
+      title: "กฤษณสมุทรบดินทร์",
+      subtitle: "ง่าย ง่าย (@ngai_stu)",
       year: "2026",
-      client: "Walailak University Performance",
-      role: "Videographer & Editor",
-      gearOrStack: "Live Stage Cinematography • 9:16 Reel • 1,995 Likes",
+      client: "ง่าย ง่าย",
+      role: "ง่าย ง่าย",
+      gearOrStack: "9:16 Video",
       layoutSpan: "col-3",
       aspect: "aspect-reel",
       objectPosition: "center 18%",
@@ -606,27 +539,22 @@ window.PORTFOLIO_CONFIG = {
         "assets/images/real/ngai-kritsana.png"
       ],
       externalUrl: "https://www.instagram.com/ngai_stu/reel/DgOliUGOH-y/",
-      externalLabel: "ดูคลิปเต็มบน IG Reel",
-      story:
-        "เก็บไลน์เต้น จังหวะไม้คทา และอารมณ์ของการแสดงชุดสีดำ-ทองท่ามกลางสนามกลางคืน เกรดสีขับคอนทราสต์ให้โดดเด่นและเข้ากับเพลงประกอบอย่างลงตัว",
-      highlights: [
-        "คุมมู้ดแสงกลางคืนและคอนทราสต์โทนเข้มได้อย่างชัดเจน",
-        "ตัดต่อเข้าจังหวะดนตรี เหมาะสำหรับลง Reels / TikTok",
-        "กดปุ่มด้านล่างเพื่อเปิดชมคลิปเต็มบน @ngai_stu ได้ทันที"
-      ],
+      externalLabel: "ดูบน IG Reel",
+      story: "ผลงานวิดีโอโดย ง่าย ง่าย (@ngai_stu)",
+      highlights: [],
       ctaType: "booking",
-      ctaLabel: "จองคิวถ่ายงานอีเวนต์"
+      ctaLabel: "จองคิวถ่ายวิดีโอ"
     },
     {
       id: "ngai-sinrak",
       category: "video",
-      categoryLabel: "ง่าย ง่าย • 546 Likes",
-      title: "Walailak Night Show — Team Reel",
-      subtitle: "ไฮไลต์การแสดงรวมทีมชุดดำ-ทอง บรรยากาศสนามจริงเต็มอารมณ์จาก @ngai_stu",
+      categoryLabel: "ง่าย ง่าย",
+      title: "ง่าย ง่าย",
+      subtitle: "ง่าย ง่าย (@ngai_stu)",
       year: "2026",
-      client: "Walailak University Event",
-      role: "Camera & Production Team",
-      gearOrStack: "Multi-Angle Live Coverage • 9:16 Reel • 546 Likes",
+      client: "ง่าย ง่าย",
+      role: "ง่าย ง่าย",
+      gearOrStack: "9:16 Video",
       layoutSpan: "col-3",
       aspect: "aspect-reel",
       objectPosition: "center 36%",
@@ -636,27 +564,22 @@ window.PORTFOLIO_CONFIG = {
         "assets/images/real/ngai-sinrak.png"
       ],
       externalUrl: "https://www.instagram.com/ngai_stu/reel/DgSBJz_P0Mv/",
-      externalLabel: "ดูคลิปเต็มบน IG Reel",
-      story:
-        "ทำงานร่วมกับทีม ง่าย ง่าย โปรดักชั่น เก็บภาพมุมกว้างและมุมเจาะอารมณ์ของนักแสดงครบทุกจังหวะ พร้อมส่งคลิปตัดต่อลงโซเชียลได้ไวทันกระแสงาน",
-      highlights: [
-        "ทำงานเป็นทีมโปรดักชัน รองรับงานสเกลใหญ่และงานกลางคืน",
-        "ได้ทั้งภาพบรรยากาศรวมและช็อตเจาะอารมณ์นักแสดง",
-        "ส่งมอบงานไว พร้อมลงโซเชียลทันทีหลังจบอีเวนต์"
-      ],
+      externalLabel: "ดูบน IG Reel",
+      story: "ผลงานวิดีโอโดย ง่าย ง่าย (@ngai_stu)",
+      highlights: [],
       ctaType: "booking",
-      ctaLabel: "ติดต่อทีม ง่าย ง่าย"
+      ctaLabel: "จองคิวถ่ายวิดีโอ"
     },
     {
       id: "ngai-suriyan",
       category: "video",
-      categoryLabel: "ง่าย ง่าย • 461 Likes",
-      title: "สุริยันพรมแสงอัคนี — Show Reel",
-      subtitle: "วิดีโอการแสดงชุด สุริยันพรมแสงอัคนี โทนดาร์กไฟแดงสุดดุดันจาก @ngai_stu",
+      categoryLabel: "ง่าย ง่าย",
+      title: "สุริยันพรมแสงอัคนี",
+      subtitle: "ง่าย ง่าย (@ngai_stu)",
       year: "2026",
-      client: "Walailak University Show",
-      role: "Videographer & Production",
-      gearOrStack: "Dark Stage Lighting • Title Graphics • 461 Likes",
+      client: "ง่าย ง่าย",
+      role: "ง่าย ง่าย",
+      gearOrStack: "9:16 Video",
       layoutSpan: "col-3",
       aspect: "aspect-reel",
       objectPosition: "center 30%",
@@ -666,57 +589,45 @@ window.PORTFOLIO_CONFIG = {
         "assets/images/real/ngai-suriyan.png"
       ],
       externalUrl: "https://www.instagram.com/ngai_stu/reel/DgKUoi_t5lD/",
-      externalLabel: "ดูคลิปเต็มบน IG Reel",
-      story:
-        "งานถ่ายทำและตัดต่อ Reel การแสดงช่วงกลางคืนที่เน้นจังหวะดุดัน การออกแบบปก/กราฟิกหัวข้อคลิป และมุมกล้องที่สร้างความอลังการบนหน้าจอมือถือ",
-      highlights: [
-        "ออกแบบปกคลิปและจังหวะเปิดตัวให้ดึงดูดสายตาตั้งแต่วินาทีแรก",
-        "เก็บรายละเอียดแสงและจังหวะการแสดงสดได้คมชัด",
-        "รับผลิตวิดีโอแนวตั้งสำหรับงานอีเวนต์และโปรโมตแบรนด์"
-      ],
+      externalLabel: "ดูบน IG Reel",
+      story: "ผลงานวิดีโอโดย ง่าย ง่าย (@ngai_stu)",
+      highlights: [],
       ctaType: "booking",
-      ctaLabel: "จองคิวถ่าย Reel / อีเวนต์"
+      ctaLabel: "จองคิวถ่ายวิดีโอ"
     },
 
-    // =========================================================================
-    // F. DESIGN & WEB / SYSTEMS (2 การ์ดหลัก)
-    // =========================================================================
+    // --- ดีไซน์ & เว็บ/ระบบ ---
     {
       id: "dash-visual-design",
       category: "design",
-      categoryLabel: "ดีไซน์ • Brand & Key Visual",
-      title: "Visual Identity & Key Visual Design",
-      subtitle: "ออกแบบกราฟิก โปสเตอร์ และภาพลักษณ์แบรนด์ให้ดูพรีเมียม สะอาดตา และจดจำได้ทันที",
+      categoryLabel: "ดีไซน์",
+      title: "ดีไซน์",
+      subtitle: "Brand & Graphic Design",
       year: "2026",
-      client: "Creative Brand & Client Work",
-      role: "Graphic Designer & Art Director",
-      gearOrStack: "Visual Identity • Poster • Social Media Kit",
+      client: "SakkarinDash",
+      role: "Designer",
+      gearOrStack: "Visual Identity • Poster • Graphic",
       layoutSpan: "col-5",
       aspect: "aspect-landscape",
       cover: "assets/images/design-brand.svg",
       gallery: [
         "assets/images/design-brand.svg"
       ],
-      story:
-        "วางระบบภาพลักษณ์ตั้งแต่โทนสี ฟอนต์ เลย์เอาต์สื่อออนไลน์ ไปจนถึง Key Visual โปรโมตงาน เพื่อให้แบรนด์สื่อสารชัดและดูโปรขึ้นทันที",
-      highlights: [
-        "ออกแบบโปสเตอร์ แบนเนอร์ และชุดสื่อโซเชียลคุมโทนแบรนด์",
-        "ผสานมุมมองช่างภาพเข้ากับงานกราฟิกให้ภาพและตัวหนังสือไปด้วยกัน",
-        "ส่งไฟล์พร้อมใช้งานจริงครบทุกขนาด"
-      ],
+      story: "ออกแบบกราฟิก โปสเตอร์ และภาพลักษณ์แบรนด์",
+      highlights: [],
       ctaType: "contact",
       ctaLabel: "ปรึกษางานออกแบบ"
     },
     {
       id: "snaps-dash-booking-system",
       category: "web",
-      categoryLabel: "เว็บ & ระบบ • Live Web App",
-      title: "snaps_dash Calendar — ระบบเช็กคิวและจองคิวออนไลน์",
-      subtitle: "เว็บแอปจองคิวที่พัฒนาขึ้นใช้งานจริง ลดเวลาตอบแชทซ้ำซ้อนและให้ลูกค้าเช็กคิวว่างได้ทันที",
+      categoryLabel: "เว็บ & ระบบ",
+      title: "ระบบจองคิว snaps_dash",
+      subtitle: "snaps-dash.vercel.app/calendar",
       year: "2026",
-      client: "snaps_dash (In-House Live Product)",
-      role: "Product Designer & Web Builder",
-      gearOrStack: "Web App • Vercel • Real-Time Availability Calendar",
+      client: "snaps_dash",
+      role: "Web Builder",
+      gearOrStack: "Web App • Vercel",
       layoutSpan: "col-7",
       aspect: "aspect-landscape",
       cover: "assets/images/web-system.svg",
@@ -724,16 +635,11 @@ window.PORTFOLIO_CONFIG = {
         "assets/images/web-system.svg"
       ],
       liveUrl: "https://snaps-dash.vercel.app/calendar",
-      liveLabel: "เปิดดูเว็บจองคิวจริง",
-      story:
-        "พัฒนาขึ้นจากปัญหาจริงของช่างภาพ — ให้ลูกค้ากดเช็กคิวว่างและวางแผนวันถ่ายได้เองบนเว็บ ใช้งานลื่นบนมือถือ และรับพัฒนาเว็บไซต์พอร์ตโฟลิโอหรือระบบจองคิวเฉพาะทางให้ช่างภาพและธุรกิจอื่นด้วย",
-      highlights: [
-        "ใช้งานจริงแล้วที่ snaps-dash.vercel.app/calendar",
-        "ออกแบบ UX/UI โหลดไว ใช้งานง่ายบนมือถือและคอมพิวเตอร์",
-        "รับทำเว็บพอร์ตโฟลิโอ เว็บขายบริการ และระบบจองคิวตามโจทย์"
-      ],
+      liveLabel: "เปิดดูเว็บจริง",
+      story: "ระบบปฏิทินเช็กคิวและจองคิวถ่ายภาพออนไลน์",
+      highlights: [],
       ctaType: "contact",
-      ctaLabel: "สนใจทำเว็บ / ระบบกับ Dash"
+      ctaLabel: "สนใจทำเว็บ / ระบบ"
     }
   ],
 

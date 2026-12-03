@@ -727,7 +727,7 @@ button {
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: var(--surface);
+  background: #0b0b0e;
   border: 1px solid var(--border);
   cursor: pointer;
   display: flex;
@@ -735,6 +735,81 @@ button {
   transition: transform 0.45s var(--ease), border-color 0.35s var(--ease),
     box-shadow 0.45s var(--ease);
   animation: cardFadeIn 0.48s var(--ease) both;
+}
+
+.work-card .work-media {
+  flex: 1;
+}
+
+.work-bottom-tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 3;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 8, 10, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.work-card:hover .work-bottom-tag {
+  background: rgba(212, 175, 106, 0.92);
+  border-color: transparent;
+  color: #09090b;
+}
+
+.work-gallery-count {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 8, 10, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--gold-bright);
+}
+
+.empty-category-card {
+  grid-column: 1 / -1;
+  padding: 52px 32px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px dashed var(--border-gold);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.empty-category-card h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.empty-category-card p {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  max-width: 460px;
+}
+
+.empty-category-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
 }
 
 @keyframes cardFadeIn {

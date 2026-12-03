@@ -252,7 +252,6 @@
           sub.id === "all"
             ? photoProjects.length
             : photoProjects.filter((p) => p.subCategory === sub.id).length;
-        if (sub.id !== "all" && count === 0) return "";
         const isActive =
           sub.id === "all"
             ? activeCategory === "photo" && activeSubCategory === "all"
@@ -266,7 +265,7 @@
             data-sub="${escapeHtml(sub.id)}"
           >
             <span>${escapeHtml(sub.label)}</span>
-            <span class="subfilter-count">${count}</span>
+            ${count > 0 ? `<span class="subfilter-count">${count}</span>` : ""}
           </button>
         `;
       })
@@ -297,7 +296,19 @@
     }
 
     if (!filtered.length) {
-      grid.innerHTML = `<p style="grid-column: 1 / -1; color: var(--text-muted); padding: 40px 0;">ยังไม่มีผลงานในหมวดนี้</p>`;
+      const subObj = (cfg.photoSubCategories || []).find((s) => s.id === activeSubCategory);
+      const catName = subObj ? subObj.label : "หมวดนี้";
+      const line = cfg.contacts.find((c) => c.id === "line");
+      grid.innerHTML = `
+        <div class="empty-category-card">
+          <h3>เปิดรับคิวถ่ายภาพแนว “${escapeHtml(catName)}”</h3>
+          <p>กำลังอัปเดตภาพตัวอย่างเพิ่มเติมบนหน้าเว็บ สามารถทักขอดูตัวอย่างงานหรือเช็กคิวว่างได้ทันทีครับ</p>
+          <div class="empty-category-actions">
+            <a href="${escapeHtml(cfg.booking.url)}" class="btn btn-gold btn-sm" target="_blank" rel="noopener noreferrer">เช็กคิวว่าง / จองคิว ↗</a>
+            ${line ? `<a href="${escapeHtml(line.url)}" class="btn btn-glass btn-sm" target="_blank" rel="noopener noreferrer">ทัก Line ขอดูตัวอย่าง</a>` : ""}
+          </div>
+        </div>
+      `;
       return;
     }
 
@@ -306,7 +317,7 @@
         // In 'all' view preserve editorial rhythm; in filtered view use clean balanced columns
         let spanClass = project.layoutSpan || "col-4";
         if (activeCategory !== "all") {
-          if (filtered.length === 1) spanClass = "col-12";
+          if (filtered.length === 1) spanClass = "col-6";
           else if (filtered.length === 2) spanClass = "col-6";
           else if (filtered.length === 4 && activeCategory === "video") spanClass = "col-3";
           else if (filtered.length === 4 && activeCategory === "photo" && activeSubCategory !== "all") spanClass = "col-6";
@@ -314,7 +325,7 @@
         }
 
         const aspectClass =
-          activeCategory !== "all" && filtered.length === 1 && project.category !== "video"
+          activeCategory !== "all" && filtered.length === 1 && project.category !== "photo" && project.category !== "video"
             ? "aspect-landscape"
             : project.aspect || "aspect-landscape";
 
@@ -327,6 +338,11 @@
             ? `<div class="video-play-indicator" aria-hidden="true">
                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
                </div>`
+            : "";
+
+        const galleryCount =
+          project.gallery && project.gallery.length > 1
+            ? `<span class="work-gallery-count">${project.gallery.length} ภาพ</span>`
             : "";
 
         const videoLayer = project.videoSrc
@@ -355,32 +371,16 @@
             data-project-id="${escapeHtml(project.id)}"
             tabindex="0"
             role="button"
-            aria-label="ดูรายละเอียดผลงาน ${escapeHtml(project.title)}"
-            style="animation-delay: ${idx * 65}ms"
+            aria-label="${escapeHtml(project.categoryLabel)}"
+            style="animation-delay: ${idx * 45}ms"
           >
             <div class="work-media">
-              <img src="${escapeHtml(project.cover)}" alt="${escapeHtml(project.title)}" loading="lazy" ${imgPosStyle} />
+              <img src="${escapeHtml(project.cover)}" alt="${escapeHtml(project.categoryLabel)}" loading="lazy" ${imgPosStyle} />
               ${videoLayer}
               <div class="work-media-overlay"></div>
-              <div class="work-top-badges">
-                <span class="work-cat-pill">${escapeHtml(project.categoryLabel)}</span>
-                <span class="work-year-pill">${escapeHtml(project.year)}</span>
-              </div>
+              ${galleryCount}
+              <span class="work-bottom-tag">${escapeHtml(project.categoryLabel)}</span>
               ${playBadge}
-            </div>
-
-            <div class="work-info">
-              <div>
-                <div class="work-title-row">
-                  <h3 class="work-title">${escapeHtml(project.title)}</h3>
-                  <span class="work-open-icon" aria-hidden="true">↗</span>
-                </div>
-                <p class="work-subtitle">${escapeHtml(project.subtitle)}</p>
-              </div>
-              <div class="work-footer-meta mono">
-                <span>${escapeHtml(project.role)}</span>
-                <span>ดูรายละเอียด</span>
-              </div>
             </div>
           </article>
         `;
