@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="deskGlow" cx="55%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#292116"/>
+      <stop offset="50%" stop-color="#111217"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </radialGradient>
+    <linearGradient id="goldBtn" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E5C482"/>
+      <stop offset="100%" stop-color="#C89B4F"/>
+    </linearGradient>
+    <linearGradient id="thumb1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B2A1A"/>
+      <stop offset="100%" stop-color="#141218"/>
+    </linearGradient>
+    <linearGradient id="thumb2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1C2C3A"/>
+      <stop offset="100%" stop-color="#0E1118"/>
+    </linearGradient>
+    <filter id="appShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="32" stdDeviation="28" flood-color="#000000" flood-opacity="0.72"/>
+    </filter>
+  </defs>
+
+  <rect width="1400" height="900" fill="url(#deskGlow)"/>
+
+  <!-- Sleek Dark-Mode Web Application Window -->
+  <g filter="url(#appShadow)" transform="translate(100, 72)">
+    <!-- Outer App Chrome -->
+    <rect width="1200" height="756" rx="16" fill="#0D0E12" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+    <!-- Top Window Bar -->
+    <rect width="1200" height="48" rx="16" fill="#14161D"/>
+    <rect y="32" width="1200" height="16" fill="#14161D"/>
+    <line x1="0" y1="48" x2="1200" y2="48" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <circle cx="28" cy="24" r="6" fill="#3A3D49"/>
+    <circle cx="50" cy="24" r="6" fill="#3A3D49"/>
+    <circle cx="72" cy="24" r="6" fill="#3A3D49"/>
+    <rect x="440" y="12" width="320" height="24" rx="12" fill="#0B0C10" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="600" y="28" text-anchor="middle" font-family="monospace" font-size="11" fill="#8C8B94">app.snapflow.studio / booking-portal</text>
+
+    <!-- Left Sidebar -->
+    <rect x="0" y="48" width="228" height="708" fill="#101217"/>
+    <line x1="228" y1="48" x2="228" y2="756" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="28" y="96" font-family="sans-serif" font-weight="700" font-size="18" fill="#F4F2ED" letter-spacing="2">SNAP<tspan fill="#D4AF6A">FLOW</tspan></text>
+    <text x="28" y="116" font-family="monospace" font-size="10" fill="#77767E" letter-spacing="1.5">STUDIO OS v2.4</text>
+
+    <!-- Sidebar Nav Items -->
+    <rect x="18" y="144" width="192" height="40" rx="8" fill="#D4AF6A" fill-opacity="0.14" stroke="#D4AF6A" stroke-opacity="0.35"/>
+    <text x="36" y="169" font-family="sans-serif" font-size="13" font-weight="600" fill="#F4D89E">Booking Queue</text>
+    <text x="36" y="214" font-family="sans-serif" font-size="13" fill="#8C8B94">Client Galleries</text>
+    <text x="36" y="254" font-family="sans-serif" font-size="13" fill="#8C8B94">Packages &amp; Quotes</text>
+    <text x="36" y="294" font-family="sans-serif" font-size="13" fill="#8C8B94">Team Assignments</text>
+    <text x="36" y="334" font-family="sans-serif" font-size="13" fill="#8C8B94">Analytics</text>
+
+    <!-- Main Dashboard Area -->
+    <text x="266" y="100" font-family="sans-serif" font-size="22" font-weight="600" fill="#F4F2ED">Booking &amp; Delivery Dashboard</text>
+    <text x="266" y="124" font-family="sans-serif" font-size="13" fill="#8C8B94">Real-time shoot calendar, deposit tracking, and instant gallery links</text>
+
+    <!-- Primary Gold Button -->
+    <rect x="984" y="80" width="180" height="40" rx="20" fill="url(#goldBtn)"/>
+    <text x="1074" y="105" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0B0B0E">+ New Booking</text>
+
+    <!-- 3 KPI Stat Cards -->
+    <g transform="translate(266, 152)">
+      <rect width="286" height="106" rx="12" fill="#15171F" stroke="#FFFFFF" stroke-opacity="0.08"/>
+      <text x="22" y="34" font-family="monospace" font-size="11" fill="#8C8B94">CONFIRMED SHOOTS</text>
+      <text x="22" y="76" font-family="sans-serif" font-size="32" font-weight="700" fill="#F4F2ED">18</text>
+      <rect x="190" y="54" width="74" height="24" rx="12" fill="#06C755" fill-opacity="0.16"/>
+      <text x="227" y="70" text-anchor="middle" font-family="monospace" font-size="11" fill="#4AE38A">+24%</text>
+    </g>
+    <g transform="translate(572, 152)">
+      <rect width="286" height="106" rx="12" fill="#15171F" stroke="#FFFFFF" stroke-opacity="0.08"/>
+      <text x="22" y="34" font-family="monospace" font-size="11" fill="#8C8B94">GALLERIES DELIVERED</text>
+      <text x="22" y="76" font-family="sans-serif" font-size="32" font-weight="700" fill="#D4AF6A">42</text>
+      <text x="196" y="72" font-family="monospace" font-size="11" fill="#9A9893">Avg 24h</text>
+    </g>
+    <g transform="translate(878, 152)">
+      <rect width="286" height="106" rx="12" fill="#15171F" stroke="#FFFFFF" stroke-opacity="0.08"/>
+      <text x="22" y="34" font-family="monospace" font-size="11" fill="#8C8B94">SYSTEM STATUS</text>
+      <text x="22" y="76" font-family="sans-serif" font-size="24" font-weight="600" fill="#F4F2ED">Online</text>
+      <circle cx="248" cy="66" r="6" fill="#4AE38A"/>
+    </g>
+
+    <!-- Upcoming Queue List (Bottom Left) -->
+    <g transform="translate(266, 282)">
+      <rect width="540" height="432" rx="14" fill="#14161D" stroke="#FFFFFF" stroke-opacity="0.08"/>
+      <text x="24" y="38" font-family="sans-serif" font-size="15" font-weight="600" fill="#F4F2ED">Upcoming Schedule</text>
+      <line x1="24" y1="56" x2="516" y2="56" stroke="#FFFFFF" stroke-opacity="0.07"/>
+
+      <!-- Row 1 -->
+      <rect x="24" y="76" width="492" height="72" rx="10" fill="#1A1D26"/>
+      <rect x="38" y="92" width="46" height="40" rx="8" fill="#D4AF6A" fill-opacity="0.18"/>
+      <text x="61" y="117" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#E8C684">14</text>
+      <text x="102" y="108" font-family="sans-serif" font-size="14" font-weight="600" fill="#F4F2ED">Wedding Full Day — Phuket</text>
+      <text x="102" y="128" font-family="monospace" font-size="11" fill="#8C8B94">Photo + Cinema Team (3 Shooters)</text>
+      <rect x="414" y="98" width="84" height="26" rx="13" fill="#06C755" fill-opacity="0.16"/>
+      <text x="456" y="115" text-anchor="middle" font-family="monospace" font-size="11" fill="#4AE38A">LOCKED</text>
+
+      <!-- Row 2 -->
+      <rect x="24" y="164" width="492" height="72" rx="10" fill="#1A1D26"/>
+      <rect x="38" y="180" width="46" height="40" rx="8" fill="#FFFFFF" fill-opacity="0.06"/>
+      <text x="61" y="205" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#F4F2ED">19</text>
+      <text x="102" y="196" font-family="sans-serif" font-size="14" font-weight="600" fill="#F4F2ED">Graduation Portrait — Walailak</text>
+      <text x="102" y="216" font-family="monospace" font-size="11" fill="#8C8B94">Half-Day Editorial • Golden Hour</text>
+      <rect x="414" y="186" width="84" height="26" rx="13" fill="#D4AF6A" fill-opacity="0.2"/>
+      <text x="456" y="203" text-anchor="middle" font-family="monospace" font-size="11" fill="#E8C684">DEPOSIT</text>
+
+      <!-- Row 3 -->
+      <rect x="24" y="252" width="492" height="72" rx="10" fill="#1A1D26"/>
+      <rect x="38" y="268" width="46" height="40" rx="8" fill="#FFFFFF" fill-opacity="0.06"/>
+      <text x="61" y="293" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#F4F2ED">24</text>
+      <text x="102" y="284" font-family="sans-serif" font-size="14" font-weight="600" fill="#F4F2ED">Brand Web Launch — Cafe Studio</text>
+      <text x="102" y="304" font-family="monospace" font-size="11" fill="#8C8B94">UI Design + Custom Booking Site</text>
+      <rect x="414" y="274" width="84" height="26" rx="13" fill="#38BDF8" fill-opacity="0.16"/>
+      <text x="456" y="291" text-anchor="middle" font-family="monospace" font-size="11" fill="#7DD3FC">IN DEV</text>
+
+      <!-- Mini progress bar -->
+      <text x="24" y="366" font-family="monospace" font-size="11" fill="#8C8B94">MONTHLY CAPACITY</text>
+      <text x="516" y="366" text-anchor="end" font-family="monospace" font-size="11" fill="#D4AF6A">82% BOOKED</text>
+      <rect x="24" y="382" width="492" height="8" rx="4" fill="#232632"/>
+      <rect x="24" y="382" width="402" height="8" rx="4" fill="url(#goldBtn)"/>
+    </g>
+
+    <!-- Client Delivery Preview Card (Bottom Right) -->
+    <g transform="translate(828, 282)">
+      <rect width="336" height="432" rx="14" fill="#14161D" stroke="#FFFFFF" stroke-opacity="0.08"/>
+      <text x="22" y="38" font-family="sans-serif" font-size="15" font-weight="600" fill="#F4F2ED">Live Client Gallery</text>
+      <line x1="22" y1="56" x2="314" y2="56" stroke="#FFFFFF" stroke-opacity="0.07"/>
+      <rect x="22" y="76" width="292" height="142" rx="10" fill="url(#thumb1)" stroke="#D4AF6A" stroke-opacity="0.3"/>
+      <circle cx="168" cy="147" r="36" fill="#D4AF6A" fill-opacity="0.22"/>
+      <text x="168" y="152" text-anchor="middle" font-family="monospace" font-size="11" fill="#F4D89E">PREVIEW READY</text>
+
+      <rect x="22" y="232" width="138" height="92" rx="8" fill="url(#thumb2)"/>
+      <rect x="176" y="232" width="138" height="92" rx="8" fill="#1D1F28"/>
+      <text x="22" y="356" font-family="sans-serif" font-size="13" font-weight="600" fill="#F4F2ED">Auto-Delivery Link</text>
+      <rect x="22" y="370" width="292" height="38" rx="8" fill="#0B0C10" stroke="#D4AF6A" stroke-opacity="0.4"/>
+      <text x="36" y="394" font-family="monospace" font-size="11" fill="#D4AF6A">gallery.snapsdash.com/k-m-2026</text>
+    </g>
+  </g>
+</svg>

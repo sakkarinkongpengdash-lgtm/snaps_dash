@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wallBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171618"/>
+      <stop offset="55%" stop-color="#0E0E11"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </linearGradient>
+    <linearGradient id="sunSlice" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#FFF0CE" stop-opacity="0.72"/>
+      <stop offset="38%" stop-color="#DFB165" stop-opacity="0.34"/>
+      <stop offset="82%" stop-color="#8A5D26" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0E0E11" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="keyLight" cx="42%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#FCE3B0" stop-opacity="0.36"/>
+      <stop offset="60%" stop-color="#B9823A" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0A0A0D" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="beamBlur" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="softBlur" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="44"/></filter>
+    <filter id="grainP">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 0.08"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="1500" fill="url(#wallBase)"/>
+  <circle cx="520" cy="640" r="520" fill="url(#keyLight)" filter="url(#softBlur)"/>
+
+  <!-- Architectural Golden Hour Window Light Beams (Chiaroscuro) -->
+  <g filter="url(#beamBlur)">
+    <polygon points="0,120 960,520 840,760 0,360" fill="url(#sunSlice)"/>
+    <polygon points="0,440 1120,890 1010,1110 0,660" fill="url(#sunSlice)" opacity="0.82"/>
+    <polygon points="140,0 1200,440 1200,590 0,100" fill="url(#sunSlice)" opacity="0.45"/>
+    <polygon points="0,780 940,1160 850,1340 0,960" fill="url(#sunSlice)" opacity="0.48"/>
+  </g>
+
+  <!-- Crisp architectural mullion shadow accents -->
+  <line x1="0" y1="395" x2="1200" y2="880" stroke="#070709" stroke-opacity="0.55" stroke-width="26" filter="url(#beamBlur)"/>
+  <line x1="0" y1="715" x2="1200" y2="1200" stroke="#070709" stroke-opacity="0.55" stroke-width="22" filter="url(#beamBlur)"/>
+
+  <!-- Subtle camera focus brackets & rule of thirds -->
+  <g stroke="#F4F2ED" stroke-opacity="0.14" stroke-width="1" fill="none">
+    <line x1="400" y1="80" x2="400" y2="1420" stroke-dasharray="4 10"/>
+    <line x1="800" y1="80" x2="800" y2="1420" stroke-dasharray="4 10"/>
+    <rect x="520" y="610" width="160" height="160" stroke-opacity="0.24"/>
+    <line x1="600" y1="670" x2="600" y2="710" stroke="#D4AF6A" stroke-opacity="0.6"/>
+    <line x1="580" y1="690" x2="620" y2="690" stroke="#D4AF6A" stroke-opacity="0.6"/>
+  </g>
+
+  <g font-family="monospace" font-size="16" fill="#F4F2ED" fill-opacity="0.48" letter-spacing="4">
+    <text x="58" y="84">STUDIO LIGHT STUDY • 50MM</text>
+    <text x="1142" y="84" text-anchor="end">ISO 400</text>
+  </g>
+  <rect x="40" y="40" width="1120" height="1420" fill="none" stroke="#F4F2ED" stroke-opacity="0.09" stroke-width="1"/>
+  <rect width="1200" height="1500" filter="url(#grainP)"/>
+</svg>
