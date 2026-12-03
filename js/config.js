@@ -59,7 +59,7 @@ window.PORTFOLIO_CONFIG = {
     ],
     stats: [
       { value: "91K+", label: "ยอดไลก์ไวรัลสูงสุด", detail: "Reel อัมราภิไพร์ • ง่าย ง่าย (@ngai_stu)" },
-      { value: "40+", label: "ภาพและคลิปในอัลบั้ม", detail: "รับปริญญา • รับหมวก • รูปคู่ • ครอบครัว" },
+      { value: "49+", label: "ภาพและคลิปในอัลบั้ม", detail: "รับปริญญา • รับหมวก • รูปคู่ • ครอบครัว" },
       { value: "LIVE", label: "ระบบจองคิวออนไลน์", detail: "เช็กคิวว่างได้ทันที 24 ชม." }
     ]
   },
@@ -257,7 +257,10 @@ window.PORTFOLIO_CONFIG = {
       cover: "assets/images/real/snaps-colonial-couple.png",
       gallery: [
         "assets/images/real/snaps-colonial-couple.png",
-        "assets/images/real/thatlove-golden-hug.png"
+        "assets/images/real/thatlove-golden-hug.png",
+        "assets/images/real/thatlove-grass-couple.png",
+        "assets/images/real/thatlove-wu-flowers.png",
+        "assets/images/real/snaps-silhouette.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DZDCNtdGfw3/",
       externalLabel: "ดูโพสต์บน IG",
@@ -282,7 +285,9 @@ window.PORTFOLIO_CONFIG = {
         "assets/images/real/snaps-grad-steps.png",
         "assets/images/real/grad-steps-2.png",
         "assets/images/real/grad-steps-3.png",
-        "assets/images/real/grad-steps-4.png"
+        "assets/images/real/grad-steps-4.png",
+        "assets/images/real/grad-motion-2.png",
+        "assets/images/real/grad-motion-3.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DgFDU0TkUAU/",
       externalLabel: "ดูโพสต์บน IG",
@@ -304,7 +309,9 @@ window.PORTFOLIO_CONFIG = {
       gallery: [
         "assets/images/real/snaps-grad-motion.png",
         "assets/images/real/grad-motion-2.png",
-        "assets/images/real/grad-motion-3.png"
+        "assets/images/real/grad-motion-3.png",
+        "assets/images/real/snaps-grad-steps.png",
+        "assets/images/real/grad-steps-4.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DfrJF-emXb3/",
       externalLabel: "ดูโพสต์บน IG",
@@ -312,7 +319,7 @@ window.PORTFOLIO_CONFIG = {
       ctaLabel: "จองคิวรับปริญญา"
     },
 
-    // --- รับหมวก (1 อัลบั้ม • 4 ภาพจริง) ---
+    // --- รับหมวก (1 อัลบั้ม • 5 ภาพจริง) ---
     {
       id: "snaps-bcn-songkhla",
       category: "photo",
@@ -328,6 +335,7 @@ window.PORTFOLIO_CONFIG = {
       gallery: [
         "assets/images/real/snaps-bcn-songkhla.png",
         "assets/images/real/cap-bcn-2.png",
+        "assets/images/real/cap-bcn-3.png",
         "assets/images/real/snaps-grad-bouquet.png",
         "assets/images/real/thatlove-grass-couple.png"
       ],
@@ -337,7 +345,7 @@ window.PORTFOLIO_CONFIG = {
       ctaLabel: "จองคิวถ่ายรับหมวก"
     },
 
-    // --- Candid (2 อัลบั้ม • 4 ภาพจริง) ---
+    // --- Candid (2 อัลบั้ม • 6 ภาพจริง) ---
     {
       id: "snaps-grad-candid",
       category: "photo",
@@ -353,6 +361,8 @@ window.PORTFOLIO_CONFIG = {
       gallery: [
         "assets/images/real/snaps-grad-candid.png",
         "assets/images/real/candid-plaza-2.png",
+        "assets/images/real/candid-laugh-3.png",
+        "assets/images/real/candid-stairs-4.png",
         "assets/images/real/snaps-grad-bouquet.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DgAkTJpGNJE/",
@@ -373,7 +383,11 @@ window.PORTFOLIO_CONFIG = {
       objectPosition: "center 25%",
       cover: "assets/images/real/snaps-escalator-home.png",
       gallery: [
-        "assets/images/real/snaps-escalator-home.png"
+        "assets/images/real/snaps-escalator-home.png",
+        "assets/images/real/candid-laugh-3.png",
+        "assets/images/real/candid-plaza-2.png",
+        "assets/images/real/candid-stairs-4.png",
+        "assets/images/real/snaps-train-window.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/Dfy1hPmCcl7/",
       externalLabel: "ดูโพสต์บน IG",
@@ -381,7 +395,7 @@ window.PORTFOLIO_CONFIG = {
       ctaLabel: "จองคิวถ่าย Candid"
     },
 
-    // --- นอกรอบรับกาวน์ (1 อัลบั้ม • 3 ภาพจริง) ---
+    // --- นอกรอบรับกาวน์ (1 อัลบั้ม • 4 ภาพจริง) ---
     {
       id: "snaps-corridor-portrait",
       category: "photo",
@@ -397,6 +411,7 @@ window.PORTFOLIO_CONFIG = {
       gallery: [
         "assets/images/real/snaps-corridor-portrait.png",
         "assets/images/real/gown-hall-2.png",
+        "assets/images/real/gown-side-3.png",
         "assets/images/real/gown-lake-2.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/Df0-cq6Gd5A/",
@@ -405,7 +420,7 @@ window.PORTFOLIO_CONFIG = {
       ctaLabel: "จองคิวนอกรอบรับกาวน์"
     },
 
-    // --- Portfolio (1 อัลบั้ม • 3 ภาพจริง) ---
+    // --- Portfolio (1 อัลบั้ม • 6 ภาพจริง) ---
     {
       id: "snaps-solo-bokeh",
       category: "photo",
@@ -421,7 +436,10 @@ window.PORTFOLIO_CONFIG = {
       gallery: [
         "assets/images/real/snaps-solo-bokeh.png",
         "assets/images/real/portfolio-bokeh-2.png",
-        "assets/images/real/portfolio-bokeh-3.png"
+        "assets/images/real/portfolio-bokeh-3.png",
+        "assets/images/real/portfolio-green-4.png",
+        "assets/images/real/portfolio-wall-5.png",
+        "assets/images/real/portfolio-shoulder-6.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DOVSGjAEQ_O/",
       externalLabel: "ดูโพสต์บน IG",
@@ -429,7 +447,7 @@ window.PORTFOLIO_CONFIG = {
       ctaLabel: "จองคิวถ่าย Portfolio"
     },
 
-    // --- ครอบครัว (1 อัลบั้ม • 4 ภาพจริงสุดอบอุ่น!) ---
+    // --- ครอบครัว (1 อัลบั้ม • 5 ภาพจริงสุดอบอุ่น!) ---
     {
       id: "snaps-family-moments",
       category: "photo",
@@ -446,7 +464,8 @@ window.PORTFOLIO_CONFIG = {
         "assets/images/real/family-vet-3.png",
         "assets/images/real/family-hug-1.png",
         "assets/images/real/family-shoes-2.png",
-        "assets/images/real/family-parents-4.png"
+        "assets/images/real/family-parents-4.png",
+        "assets/images/real/family-home-5.png"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/DgAkTJpGNJE/",
       externalLabel: "ดูโพสต์บน IG",
