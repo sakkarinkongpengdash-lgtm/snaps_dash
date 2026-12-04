@@ -878,11 +878,119 @@
       .replaceAll("'", "&#39;");
   }
 
+  // =========================================================================
+  // 7. PRICING PAGE RENDERER (pricing.html)
+  // =========================================================================
+  let activePricingCat = "all";
+
+  function renderPricingPage() {
+    const grid = document.getElementById("pricingGrid");
+    if (!grid || !cfg.pricing) return;
+
+    const { pricing } = cfg;
+    setText("pricingEyebrow", pricing.eyebrow);
+    setText("pricingTitle", pricing.title);
+    setText("pricingSubtitle", pricing.subtitle);
+
+    const line = cfg.contacts.find((c) => c.id === "line");
+    const lineCta = document.getElementById("pricingLineCta");
+    if (lineCta && line) {
+      lineCta.href = line.url;
+    }
+
+    // Filter tabs
+    const filterBar = document.getElementById("pricingFilterBar");
+    if (filterBar) {
+      filterBar.innerHTML = pricing.categories
+        .map((cat) => {
+          const isActive = cat.id === activePricingCat;
+          return `
+            <button
+              type="button"
+              class="filter-tab ${isActive ? "active" : ""}"
+              role="tab"
+              aria-selected="${isActive}"
+              data-pcat="${escapeHtml(cat.id)}"
+            >
+              <span>${escapeHtml(cat.label)}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      filterBar.querySelectorAll(".filter-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePricingCat = btn.dataset.pcat;
+          renderPricingPage();
+        });
+      });
+    }
+
+    const list =
+      activePricingCat === "all"
+        ? pricing.packages
+        : pricing.packages.filter((p) => p.category === activePricingCat);
+
+    const lineUrl = line ? line.url : "index.html#contact";
+
+    grid.innerHTML = list
+      .map((pkg) => {
+        const tiersHtml = (pkg.tiers || [])
+          .map(
+            (t) => `
+              <div class="price-tier-row">
+                <span>${escapeHtml(t.label)}</span>
+                <strong>${escapeHtml(t.price)}</strong>
+              </div>
+            `
+          )
+          .join("");
+
+        const includesHtml = (pkg.includes || [])
+          .map((inc) => `<li>${escapeHtml(inc)}</li>`)
+          .join("");
+
+        return `
+          <article class="price-card ${pkg.featured ? "featured" : ""}">
+            <div>
+              <div class="price-card-top">
+                <span class="price-badge">${escapeHtml(pkg.badge)}</span>
+                <span class="price-location-tag">${escapeHtml(pkg.locationTag || "")}</span>
+              </div>
+              <h2 class="price-name">${escapeHtml(pkg.name)}</h2>
+              <div class="price-amount-row">
+                <span class="price-amount">${escapeHtml(pkg.priceMain)}</span>
+                <span class="price-unit">${escapeHtml(pkg.priceUnit || "")}</span>
+              </div>
+              ${tiersHtml ? `<div class="price-tiers">${tiersHtml}</div>` : ""}
+              <ul class="price-includes">${includesHtml}</ul>
+            </div>
+            <div class="price-card-actions">
+              <a href="${escapeHtml(cfg.booking.url)}" class="btn btn-gold" target="_blank" rel="noopener noreferrer">จองคิว ↗</a>
+              <a href="${escapeHtml(lineUrl)}" class="btn btn-glass" target="_blank" rel="noopener noreferrer">ถามราคา Line</a>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    // Location & booking notes
+    const notesEl = document.getElementById("pricingNotesList");
+    if (notesEl) {
+      const locItems = (pricing.locationRates || []).map(
+        (loc) => `<li><strong>📍 ${escapeHtml(loc.area)}</strong>${escapeHtml(loc.detail)}</li>`
+      );
+      const noteItems = (pricing.notes || []).map((n) => `<li>• ${escapeHtml(n)}</li>`);
+      notesEl.innerHTML = [...locItems, ...noteItems].join("");
+    }
+  }
+
   // Boot
   hydrateBrand();
   renderFilters();
   renderWorks();
   renderServices();
   renderContacts();
+  renderPricingPage();
   setupInteractions();
 })();
