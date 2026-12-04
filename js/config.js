@@ -171,7 +171,6 @@ window.PORTFOLIO_CONFIG = {
     { id: "all", label: "ทั้งหมด", en: "ALL WORKS" },
     { id: "photo", label: "ภาพนิ่ง (snaps_dash / thatlove)", en: "PHOTOGRAPHY" },
     { id: "video", label: "วิดีโอ (ง่าย ง่าย)", en: "NGAI NGAI VIDEO" },
-    { id: "design", label: "ดีไซน์", en: "DESIGN" },
     { id: "web", label: "เว็บ & ระบบ", en: "WEB & SYSTEMS" }
   ],
 
@@ -590,28 +589,7 @@ window.PORTFOLIO_CONFIG = {
       ctaLabel: "จองคิวถ่ายวิดีโอ"
     },
 
-    // --- ดีไซน์ & เว็บ/ระบบ ---
-    {
-      id: "dash-visual-design",
-      category: "design",
-      categoryLabel: "ดีไซน์",
-      title: "ดีไซน์",
-      subtitle: "Brand & Graphic Design",
-      year: "2026",
-      client: "SakkarinDash",
-      role: "Designer",
-      gearOrStack: "Visual Identity • Poster • Graphic",
-      layoutSpan: "col-5",
-      aspect: "aspect-landscape",
-      cover: "assets/images/design-brand.svg",
-      gallery: [
-        "assets/images/design-brand.svg"
-      ],
-      story: "ออกแบบกราฟิก โปสเตอร์ และภาพลักษณ์แบรนด์",
-      highlights: [],
-      ctaType: "contact",
-      ctaLabel: "ปรึกษางานออกแบบ"
-    },
+    // --- เว็บ & ระบบ ---
     {
       id: "snaps-dash-booking-system",
       category: "web",
@@ -622,7 +600,7 @@ window.PORTFOLIO_CONFIG = {
       client: "snaps_dash",
       role: "Web Builder",
       gearOrStack: "Web App • Vercel",
-      layoutSpan: "col-7",
+      layoutSpan: "col-12",
       aspect: "aspect-landscape",
       cover: "assets/images/web-system.svg",
       gallery: [
@@ -646,7 +624,7 @@ window.PORTFOLIO_CONFIG = {
       description:
         "งานภาพคู่ รับปริญญา พอร์ตเทรต งานแต่ง อีเวนต์ และวิดีโอ Reels/Highlight คุมโทนเนี๊ยบพร้อมทีมโปรดักชันรองรับงานสเกลใหญ่",
       items: [
-        "snaps_dash & thatlove_frame: ภาพคู่, รับปริญญา, พอร์ตเทรต, แคนดิด",
+        "snaps_dash & thatlove_frame: รับปริญญา, รับหมวก, รูปคู่, Candid, ครอบครัว",
         "ง่าย ง่าย (@ngai_stu): วิดีโอการแสดงสด, อีเวนต์, Reels ไวรัล & ไฮไลต์",
         "เช็กคิวว่างและล็อกวันถ่ายผ่านระบบปฏิทินออนไลน์ได้ทันที"
       ],
@@ -655,16 +633,16 @@ window.PORTFOLIO_CONFIG = {
     },
     {
       number: "02",
-      tag: "DESIGN & DIGITAL SYSTEMS",
-      title: "ออกแบบกราฟิก เว็บไซต์ & ระบบ",
+      tag: "WEB & DIGITAL SYSTEMS",
+      title: "เว็บไซต์ & ระบบออนไลน์",
       description:
-        "สร้างภาพลักษณ์แบรนด์และพัฒนาเว็บไซต์ที่ช่วยปิดการขายได้จริง รวมถึงระบบจองคิวและเครื่องมือสำหรับช่างภาพและธุรกิจบริการ",
+        "พัฒนาเว็บไซต์ที่ช่วยปิดการขายได้จริง รวมถึงระบบจองคิวและเครื่องมือสำหรับช่างภาพและธุรกิจบริการ",
       items: [
-        "Brand & Graphic: Key Visual, Poster, Social Media Kit",
         "Website: เว็บพอร์ตโฟลิโอ เว็บธุรกิจ และ Landing Page ปิดการขาย",
-        "Custom System: ระบบปฏิทินจองคิวและเว็บแอปแก้ปัญหาหน้างานจริง"
+        "Custom System: ระบบปฏิทินจองคิวและเว็บแอปแก้ปัญหาหน้างานจริง",
+        "โหลดไว ใช้งานลื่นทั้งบนมือถือและคอมพิวเตอร์ ต้นทุนดูแลต่ำ"
       ],
-      ctaLabel: "คุยโปรเจกต์ดีไซน์ / เว็บ",
+      ctaLabel: "คุยโปรเจกต์เว็บ / ระบบ",
       ctaTarget: "contact"
     }
   ]
