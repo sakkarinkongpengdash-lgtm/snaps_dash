@@ -22,34 +22,49 @@ window.PORTFOLIO_CONFIG = {
     heroTitleLine2: "ในโอกาสสำคัญของคุณ",
     heroSubtitle:
       "สวัสดีครับผมชื่อ แด็ส ถ่ายภาพ วิดีโอ ตัดต่อ ออกแบบ และพัฒนาระบบ ครบจบที่นี่เลย",
-    heroImage: "assets/images/real/thatlove-backlit.png",
-    // ภาพหน้าปกสไลด์อัตโนมัติ (เพิ่ม/ลด/สลับลำดับได้ตรงนี้)
-    heroSlideIntervalMs: 5000,
+    heroImage: "assets/images/real/snaps-train-window.png",
+    // ภาพหน้าปกสไลด์อัตโนมัติ (เปิดด้วยรูปคู่บนรถไฟ + วนครบทุกแนวงาน)
+    heroSlideIntervalMs: 4500,
     heroSlides: [
       {
-        src: "assets/images/real/thatlove-backlit.png",
-        position: "center 22%",
-        caption: "thatlove_frame • Backlit Cinema"
-      },
-      {
-        src: "assets/images/real/thatlove-red-arch.png",
-        position: "center center",
-        caption: "thatlove_frame • Midnight Paifang"
-      },
-      {
         src: "assets/images/real/snaps-train-window.png",
-        position: "center 26%",
-        caption: "snaps_dash • Train Window Story"
-      },
-      {
-        src: "assets/images/real/thatlove-sunset.png",
-        position: "center 56%",
-        caption: "thatlove_frame • Golden Hour Sunset"
+        position: "center 24%",
+        caption: "รูปคู่ • snaps_dash"
       },
       {
         src: "assets/images/real/snaps-grad-steps.png",
         position: "center 26%",
-        caption: "snaps_dash • Graduation Editorial"
+        caption: "รับปริญญา • snaps_dash"
+      },
+      {
+        src: "assets/images/real/family-vet-3.png",
+        position: "center 20%",
+        caption: "ครอบครัว • snaps_dash"
+      },
+      {
+        src: "assets/images/real/snaps-bcn-songkhla.png",
+        position: "center 18%",
+        caption: "รับหมวก • snaps_dash"
+      },
+      {
+        src: "assets/images/real/snaps-grad-candid.png",
+        position: "center 20%",
+        caption: "Candid • snaps_dash"
+      },
+      {
+        src: "assets/images/real/snaps-corridor-portrait.png",
+        position: "center 18%",
+        caption: "นอกรอบรับกาวน์ • snaps_dash"
+      },
+      {
+        src: "assets/images/real/snaps-solo-bokeh.png",
+        position: "center 18%",
+        caption: "Portfolio • snaps_dash"
+      },
+      {
+        src: "assets/images/real/thatlove-backlit.png",
+        position: "center 20%",
+        caption: "รูปคู่ • thatlove_frame"
       }
     ],
     aboutTitle: "มุมมองของคนถือกล้อง ผสานวิธีคิดของคนสร้างระบบ",

@@ -374,6 +374,7 @@ body.menu-open .floating-dock {
 .hero-slides {
   position: absolute;
   inset: 0;
+  z-index: 0;
 }
 
 .hero-slide {
@@ -471,6 +472,7 @@ body.menu-open .floating-dock {
 .hero-scrim {
   position: absolute;
   inset: 0;
+  z-index: 2;
   background:
     linear-gradient(180deg, rgba(8, 8, 10, 0.52) 0%, rgba(8, 8, 10, 0.2) 38%, rgba(8, 8, 10, 0.96) 100%),
     linear-gradient(90deg, rgba(8, 8, 10, 0.9) 0%, rgba(8, 8, 10, 0.52) 52%, rgba(8, 8, 10, 0.14) 100%);
@@ -2172,12 +2174,13 @@ body.menu-open .floating-dock {
     justify-content: space-between;
   }
   .hero-slide-caption {
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-    opacity: 0.68;
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    opacity: 0.78;
+    white-space: nowrap;
   }
   .hero-slide-bar {
-    width: 22px;
+    width: 14px;
   }
 
   /* =========================================================================
