@@ -18,7 +18,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261204g" />
+  <link rel="stylesheet" href="css/styles.css?v=20261204h" />
 </head>
 <body>
   <!-- Subtle Cinema Film Grain Overlay -->
@@ -33,8 +33,8 @@
       </a>
 
       <nav class="nav-links" aria-label="เมนูหลัก">
+        <a href="#calculator">คำนวณราคา</a>
         <a href="#works">ผลงาน</a>
-        <a href="pricing.html">เรทราคา</a>
         <a href="#about">เกี่ยวกับผม</a>
         <a href="#contact">ช่องทางติดต่อ</a>
       </nav>
@@ -66,8 +66,9 @@
   <!-- Mobile Full-Screen Navigation Drawer (Outside header for Safari fixed-backdrop compatibility) -->
   <div class="mobile-nav" id="mobileNav" aria-hidden="true">
     <div class="container mobile-nav-inner">
+      <a href="#calculator" class="mobile-nav-link">คำนวณราคาเบื้องต้น</a>
       <a href="#works" class="mobile-nav-link">ผลงานทั้งหมด</a>
-      <a href="pricing.html" class="mobile-nav-link">เรทราคา &amp; แพ็กเกจ</a>
+      <a href="pricing.html" class="mobile-nav-link">ตารางเรทราคาทั้งหมด</a>
       <a href="#about" class="mobile-nav-link">เกี่ยวกับผม</a>
       <a href="#contact" class="mobile-nav-link">ช่องทางติดต่อ</a>
       <a
@@ -138,8 +139,8 @@
             <span class="arrow" aria-hidden="true">↓</span>
           </a>
 
-          <a href="pricing.html" class="btn btn-ghost btn-lg">
-            <span>ดูเรทราคา</span>
+          <a href="#calculator" class="btn btn-ghost btn-lg">
+            <span>คำนวณราคา</span>
           </a>
         </div>
 
@@ -154,6 +155,76 @@
           <button type="button" class="discipline-chip" data-jump-cat="web">
             <span class="mono">03</span> เว็บ &amp; ระบบ
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP PRICE CALCULATOR SECTION -->
+    <section class="section home-calc-section" id="calculator">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-eyebrow mono">PRICE CALCULATOR</p>
+            <h2 class="section-title">คำนวณราคาเบื้องต้น</h2>
+          </div>
+          <p class="section-desc">
+            กดเลือกประเภทงาน ระยะเวลา และสถานที่เพื่อดูราคาคร่าว ๆ ได้ทันที หรือ <a href="pricing.html" style="color: var(--gold-bright); text-decoration: underline;">ดูแพ็กเกจทั้งหมด →</a>
+          </p>
+        </div>
+
+        <div class="calc-card reveal" id="priceCalculator">
+          <div class="calc-left">
+            <div class="calc-step">
+              <div class="calc-step-label"><span class="mono">01</span> เลือกประเภทงาน</div>
+              <div class="calc-options" id="calcJobOptions"></div>
+            </div>
+
+            <div class="calc-step">
+              <div class="calc-step-label"><span class="mono">02</span> เลือกระยะเวลา / แพ็กเกจ</div>
+              <div class="calc-options" id="calcDurationOptions"></div>
+            </div>
+
+            <div class="calc-step">
+              <div class="calc-step-label"><span class="mono">03</span> เลือกพื้นที่ / สถานที่</div>
+              <div class="calc-options" id="calcLocationOptions"></div>
+            </div>
+
+            <div class="calc-step calc-split-row" id="calcSplitRow">
+              <div class="calc-step-label" style="margin-bottom: 0;">
+                <span class="mono">04</span> หารกับเพื่อนกี่คน? <span class="calc-hint">(คำนวณราคาต่อคนให้)</span>
+              </div>
+              <div class="calc-stepper">
+                <button type="button" id="splitMinus" aria-label="ลดจำนวนคน">−</button>
+                <span id="splitCount" class="mono">1</span>
+                <button type="button" id="splitPlus" aria-label="เพิ่มจำนวนคน">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <p class="calc-summary-eyebrow mono">ESTIMATED PRICE</p>
+            <div class="calc-summary-job" id="calcSummaryJob">รับหมวกพยาบาล</div>
+            <div class="calc-summary-meta" id="calcSummaryMeta">ครึ่งวัน (4 ชม.) • ม.วลัยลักษณ์ / ท่าศาลา</div>
+
+            <div class="calc-price-box">
+              <div class="calc-total-price" id="calcTotalPrice">฿4,500</div>
+              <div class="calc-per-person" id="calcPerPerson"></div>
+              <div class="calc-location-note" id="calcLocationNote"></div>
+            </div>
+
+            <p class="calc-disclaimer">
+              * ราคาประเมินเบื้องต้น อาจมีค่าเดินทางเพิ่มเติม ลองทักหาช่างภาพเพื่อพูดคุยรายละเอียดก่อนได้ครับ
+            </p>
+
+            <div class="calc-actions">
+              <a href="#" class="btn btn-gold btn-full booking-link" target="_blank" rel="noopener noreferrer">
+                <span>เช็กคิว &amp; จองคิวงานนี้ ↗</span>
+              </a>
+              <button type="button" class="btn btn-glass btn-full" id="calcCopySummary">
+                <span>คัดลอกสรุปส่ง Line</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -337,7 +408,7 @@
   <!-- Toast Feedback for Copy Actions -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=20261204g"></script>
-  <script src="js/app.js?v=20261204g"></script>
+  <script src="js/config.js?v=20261204h"></script>
+  <script src="js/app.js?v=20261204h"></script>
 </body>
 </html>

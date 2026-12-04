@@ -1130,6 +1130,7 @@
 
   // Boot
   hydrateBrand();
+  initPriceCalculator();
   renderFilters();
   renderWorks();
   renderServices();
