@@ -879,13 +879,156 @@
   }
 
   // =========================================================================
-  // 7. PRICING PAGE RENDERER (pricing.html)
+  // 7. PRICING PAGE & INTERACTIVE CALCULATOR (pricing.html)
   // =========================================================================
   let activePricingCat = "all";
+  let calcJobId = null;
+  let calcDurationId = null;
+  let calcLocationId = null;
+  let calcSplitCount = 1;
+  let calcInitialized = false;
+
+  function initPriceCalculator() {
+    const calcRoot = document.getElementById("priceCalculator");
+    const calcCfg = cfg.pricing?.calculator;
+    if (!calcRoot || !calcCfg || !calcCfg.jobs?.length) return;
+
+    if (!calcInitialized) {
+      calcJobId = calcCfg.defaultJobId || calcCfg.jobs[0].id;
+      const initialJob = calcCfg.jobs.find((j) => j.id === calcJobId) || calcCfg.jobs[0];
+      calcDurationId = initialJob.durations[0].id;
+      calcLocationId = calcCfg.locations[0].id;
+      calcSplitCount = 1;
+      calcInitialized = true;
+
+      const minusBtn = document.getElementById("splitMinus");
+      const plusBtn = document.getElementById("splitPlus");
+      const copyBtn = document.getElementById("calcCopySummary");
+
+      if (minusBtn) {
+        minusBtn.addEventListener("click", () => {
+          if (calcSplitCount > 1) {
+            calcSplitCount--;
+            renderPriceCalculator();
+          }
+        });
+      }
+      if (plusBtn) {
+        plusBtn.addEventListener("click", () => {
+          if (calcSplitCount < 10) {
+            calcSplitCount++;
+            renderPriceCalculator();
+          }
+        });
+      }
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          const job = calcCfg.jobs.find((j) => j.id === calcJobId) || calcCfg.jobs[0];
+          const dur = job.durations.find((d) => d.id === calcDurationId) || job.durations[0];
+          const loc = calcCfg.locations.find((l) => l.id === calcLocationId) || calcCfg.locations[0];
+          const splitText =
+            job.allowSplit && calcSplitCount > 1
+              ? ` (หาร ${calcSplitCount} คน ตกคนละ ~${Math.round(dur.price / calcSplitCount).toLocaleString()} บาท)`
+              : "";
+          const summaryMsg = `สวัสดีครับ สนใจจองคิวงาน: ${job.label} — ${dur.label} พื้นที่: ${loc.label} ราคาประเมิน ${dur.display}${splitText} ขอสอบถามรายละเอียดเพิ่มเติมครับ`;
+          copyToClipboard(summaryMsg, "สรุปราคา");
+        });
+      }
+    }
+
+    renderPriceCalculator();
+  }
+
+  function renderPriceCalculator() {
+    const calcCfg = cfg.pricing?.calculator;
+    if (!calcCfg) return;
+
+    const job = calcCfg.jobs.find((j) => j.id === calcJobId) || calcCfg.jobs[0];
+    let dur = job.durations.find((d) => d.id === calcDurationId);
+    if (!dur) {
+      dur = job.durations[0];
+      calcDurationId = dur.id;
+    }
+    const loc = calcCfg.locations.find((l) => l.id === calcLocationId) || calcCfg.locations[0];
+
+    const jobWrap = document.getElementById("calcJobOptions");
+    if (jobWrap) {
+      jobWrap.innerHTML = calcCfg.jobs
+        .map(
+          (j) =>
+            `<button type="button" class="calc-pill ${j.id === job.id ? "active" : ""}" data-job="${escapeHtml(j.id)}">${escapeHtml(j.label)}</button>`
+        )
+        .join("");
+      jobWrap.querySelectorAll(".calc-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          calcJobId = btn.dataset.job;
+          const nextJob = calcCfg.jobs.find((j) => j.id === calcJobId);
+          calcDurationId = nextJob.durations[0].id;
+          if (!nextJob.allowSplit) calcSplitCount = 1;
+          renderPriceCalculator();
+        });
+      });
+    }
+
+    const durWrap = document.getElementById("calcDurationOptions");
+    if (durWrap) {
+      durWrap.innerHTML = job.durations
+        .map(
+          (d) =>
+            `<button type="button" class="calc-pill ${d.id === dur.id ? "active" : ""}" data-dur="${escapeHtml(d.id)}">${escapeHtml(d.label)}</button>`
+        )
+        .join("");
+      durWrap.querySelectorAll(".calc-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          calcDurationId = btn.dataset.dur;
+          renderPriceCalculator();
+        });
+      });
+    }
+
+    const locWrap = document.getElementById("calcLocationOptions");
+    if (locWrap) {
+      locWrap.innerHTML = calcCfg.locations
+        .map(
+          (l) =>
+            `<button type="button" class="calc-pill ${l.id === loc.id ? "active" : ""}" data-loc="${escapeHtml(l.id)}">${escapeHtml(l.label)}</button>`
+        )
+        .join("");
+      locWrap.querySelectorAll(".calc-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          calcLocationId = btn.dataset.loc;
+          renderPriceCalculator();
+        });
+      });
+    }
+
+    const splitRow = document.getElementById("calcSplitRow");
+    if (splitRow) {
+      splitRow.classList.toggle("hidden", !job.allowSplit);
+    }
+    setText("splitCount", String(calcSplitCount));
+
+    setText("calcSummaryJob", job.label);
+    setText("calcSummaryMeta", `${dur.label} • ${loc.label}`);
+    setText("calcTotalPrice", dur.display);
+    setText("calcLocationNote", `📍 ${loc.note}`);
+
+    const perPersonEl = document.getElementById("calcPerPerson");
+    if (perPersonEl) {
+      if (job.allowSplit && calcSplitCount > 1 && dur.price) {
+        const each = Math.round(dur.price / calcSplitCount);
+        perPersonEl.textContent = `หารกัน ${calcSplitCount} คน = ตกคนละ ฿${each.toLocaleString()} / คน`;
+      } else {
+        perPersonEl.textContent = "";
+      }
+    }
+  }
 
   function renderPricingPage() {
     const grid = document.getElementById("pricingGrid");
     if (!grid || !cfg.pricing) return;
+
+    initPriceCalculator();
 
     const { pricing } = cfg;
     setText("pricingEyebrow", pricing.eyebrow);

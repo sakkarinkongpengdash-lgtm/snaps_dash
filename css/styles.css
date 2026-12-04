@@ -2627,3 +2627,217 @@ body.menu-open .floating-dock {
     padding: 22px 18px;
   }
 }
+
+/* ============================================================================
+   INTERACTIVE PRICE CALCULATOR (pricing.html)
+   ============================================================================ */
+.calc-card {
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: 24px;
+  padding: 28px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #13141b 0%, #0d0e13 100%);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+  margin-bottom: 34px;
+}
+
+.calc-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.calc-step-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.calc-step-label .mono {
+  font-size: 0.72rem;
+  color: var(--gold);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--gold-soft);
+}
+
+.calc-hint {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+.calc-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.calc-pill {
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  transition: all 0.2s var(--ease);
+}
+
+.calc-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.calc-pill.active {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  border-color: transparent;
+  color: #09090b;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(212, 175, 106, 0.22);
+}
+
+.calc-split-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+}
+
+.calc-split-row.hidden {
+  display: none;
+}
+
+.calc-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.calc-stepper button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.calc-stepper button:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.calc-stepper span {
+  min-width: 24px;
+  text-align: center;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.calc-summary {
+  padding: 24px;
+  border-radius: 18px;
+  background: rgba(8, 8, 10, 0.72);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.calc-summary-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+}
+
+.calc-summary-job {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.calc-summary-meta {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.calc-price-box {
+  padding: 18px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(212, 175, 106, 0.14) 0%, rgba(212, 175, 106, 0.04) 100%);
+  border: 1px solid var(--border-gold);
+}
+
+.calc-total-price {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1.1;
+}
+
+.calc-per-person {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #52e894;
+}
+
+.calc-per-person:empty {
+  display: none;
+}
+
+.calc-location-note {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.calc-disclaimer {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.calc-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 960px) {
+  .calc-card {
+    grid-template-columns: 1fr;
+    padding: 20px 18px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 720px) {
+  .calc-pill {
+    padding: 8px 13px;
+    font-size: 0.82rem;
+  }
+  .calc-summary {
+    padding: 18px;
+  }
+}

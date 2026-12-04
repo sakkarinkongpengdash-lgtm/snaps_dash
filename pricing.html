@@ -17,7 +17,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261204e" />
+  <link rel="stylesheet" href="css/styles.css?v=20261204f" />
 </head>
 <body>
   <div class="film-grain" aria-hidden="true"></div>
@@ -88,6 +88,62 @@
         <p class="section-eyebrow mono" id="pricingEyebrow">RATE CARD &amp; PACKAGES</p>
         <h1 class="pricing-page-title" id="pricingTitle">เรทราคา &amp; แพ็กเกจ</h1>
         <p class="pricing-page-subtitle" id="pricingSubtitle"></p>
+
+        <!-- Interactive Price Calculator -->
+        <div class="calc-card" id="priceCalculator">
+          <div class="calc-left">
+            <div class="calc-step">
+              <div class="calc-step-label"><span class="mono">01</span> เลือกประเภทงาน</div>
+              <div class="calc-options" id="calcJobOptions"></div>
+            </div>
+
+            <div class="calc-step">
+              <div class="calc-step-label"><span class="mono">02</span> เลือกระยะเวลา / แพ็กเกจ</div>
+              <div class="calc-options" id="calcDurationOptions"></div>
+            </div>
+
+            <div class="calc-step">
+              <div class="calc-step-label"><span class="mono">03</span> เลือกพื้นที่ / สถานที่</div>
+              <div class="calc-options" id="calcLocationOptions"></div>
+            </div>
+
+            <div class="calc-step calc-split-row" id="calcSplitRow">
+              <div class="calc-step-label" style="margin-bottom: 0;">
+                <span class="mono">04</span> หารกับเพื่อนกี่คน? <span class="calc-hint">(คำนวณราคาต่อคนให้)</span>
+              </div>
+              <div class="calc-stepper">
+                <button type="button" id="splitMinus" aria-label="ลดจำนวนคน">−</button>
+                <span id="splitCount" class="mono">1</span>
+                <button type="button" id="splitPlus" aria-label="เพิ่มจำนวนคน">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <p class="calc-summary-eyebrow mono">ESTIMATED PRICE</p>
+            <div class="calc-summary-job" id="calcSummaryJob">รับหมวกพยาบาล</div>
+            <div class="calc-summary-meta" id="calcSummaryMeta">ครึ่งวัน (4 ชม.) • ม.วลัยลักษณ์ / ท่าศาลา</div>
+
+            <div class="calc-price-box">
+              <div class="calc-total-price" id="calcTotalPrice">฿4,500</div>
+              <div class="calc-per-person" id="calcPerPerson"></div>
+              <div class="calc-location-note" id="calcLocationNote"></div>
+            </div>
+
+            <p class="calc-disclaimer">
+              * ราคาประเมินเบื้องต้น อาจปรับเปลี่ยนตามรายละเอียดและสถานที่ ทักมาคุยรายละเอียดก่อนได้ครับ
+            </p>
+
+            <div class="calc-actions">
+              <a href="#" class="btn btn-gold btn-full booking-link" target="_blank" rel="noopener noreferrer">
+                <span>เช็กคิว &amp; จองคิวงานนี้ ↗</span>
+              </a>
+              <button type="button" class="btn btn-glass btn-full" id="calcCopySummary">
+                <span>คัดลอกสรุปส่ง Line</span>
+              </button>
+            </div>
+          </div>
+        </div>
 
         <!-- Pricing Category Filter -->
         <div class="filter-bar pricing-filter-bar" id="pricingFilterBar" role="tablist" aria-label="เลือกหมวดเรทราคา"></div>
@@ -176,7 +232,9 @@
     </a>
   </div>
 
-  <script src="js/config.js?v=20261204e"></script>
-  <script src="js/app.js?v=20261204e"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js?v=20261204f"></script>
+  <script src="js/app.js?v=20261204f"></script>
 </body>
 </html>
