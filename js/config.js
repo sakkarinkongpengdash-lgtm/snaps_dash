@@ -9,6 +9,13 @@
  * - ระบบจองคิวออนไลน์: https://snaps-dash.vercel.app/calendar
  */
 
+function albumRange(folder, count) {
+  return Array.from(
+    { length: count },
+    (_, i) => `assets/images/albums/${folder}/${String(i + 1).padStart(2, "0")}.jpg`
+  );
+}
+
 window.PORTFOLIO_CONFIG = {
   // 1. ข้อมูลแบรนด์และโปรไฟล์หลัก
   brand: {
@@ -74,7 +81,7 @@ window.PORTFOLIO_CONFIG = {
     ],
     stats: [
       { value: "91K+", label: "ยอดไลก์ไวรัลสูงสุด", detail: "Reel อัมราภิไพร์ • ง่าย ง่าย (@ngai_stu)" },
-      { value: "49+", label: "ภาพและคลิปในอัลบั้ม", detail: "รับปริญญา • รับหมวก • รูปคู่ • ครอบครัว" },
+      { value: "130+", label: "ภาพและคลิปเต็มอัลบั้ม", detail: "รับปริญญา • รับหมวก • รูปคู่ • ครอบครัว" },
       { value: "LIVE", label: "ระบบจองคิวออนไลน์", detail: "เช็กคิวว่างได้ทันที 24 ชม." }
     ]
   },
@@ -188,7 +195,7 @@ window.PORTFOLIO_CONFIG = {
 
   // 5. รายการผลงานจริงทั้งหมด (คลิกเข้าอัลบั้มเพื่อเลื่อนดูได้ทุกรูป — 37 ภาพจริง + 4 คลิป Autoplay)
   projects: [
-    // --- รูปคู่ (4 อัลบั้ม • 13 ภาพจริง) ---
+    // --- รูปคู่ (4 อัลบั้มเต็ม • 54 ภาพจริง 100%) ---
     {
       id: "snaps-train-story",
       category: "photo",
@@ -200,12 +207,8 @@ window.PORTFOLIO_CONFIG = {
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 25%",
-      cover: "assets/images/real/snaps-train-window.png",
-      gallery: [
-        "assets/images/real/snaps-train-window.png",
-        "assets/images/real/couple-train-2.png",
-        "assets/images/real/snaps-silhouette.png"
-      ],
+      cover: "assets/images/albums/train/01.jpg",
+      gallery: albumRange("train", 11),
       externalUrl: "https://www.instagram.com/snaps_dash/p/DbnM7d8kf_o/",
       externalLabel: "ดูโพสต์บน IG",
       ctaType: "booking",
@@ -222,14 +225,10 @@ window.PORTFOLIO_CONFIG = {
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 20%",
-      cover: "assets/images/real/thatlove-backlit.png",
-      gallery: [
-        "assets/images/real/thatlove-backlit.png",
-        "assets/images/real/thatlove-sunset.png",
-        "assets/images/real/thatlove-wu-flowers.png"
-      ],
-      externalUrl: "https://www.instagram.com/thatlove_frame/",
-      externalLabel: "ดูเพิ่ม @thatlove_frame",
+      cover: "assets/images/albums/backlit/01.jpg",
+      gallery: albumRange("backlit", 20),
+      externalUrl: "https://www.instagram.com/snaps_dash/p/DelaZ6nkepM/",
+      externalLabel: "ดูโพสต์บน IG",
       ctaType: "booking",
       ctaLabel: "จองคิวถ่ายรูปคู่"
     },
@@ -244,14 +243,8 @@ window.PORTFOLIO_CONFIG = {
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center center",
-      cover: "assets/images/real/thatlove-red-arch.png",
-      gallery: [
-        "assets/images/real/thatlove-red-arch.png",
-        "assets/images/real/couple-night-2.png",
-        "assets/images/real/couple-night-3.png",
-        "assets/images/real/thatlove-night-red.png",
-        "assets/images/real/snaps-night-couple.png"
-      ],
+      cover: "assets/images/albums/paifang/01.jpg",
+      gallery: albumRange("paifang", 13),
       externalUrl: "https://www.instagram.com/snaps_dash/p/DdyQvNkGTCP/",
       externalLabel: "ดูโพสต์บน IG",
       ctaType: "booking",
@@ -268,21 +261,15 @@ window.PORTFOLIO_CONFIG = {
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 22%",
-      cover: "assets/images/real/snaps-colonial-couple.png",
-      gallery: [
-        "assets/images/real/snaps-colonial-couple.png",
-        "assets/images/real/thatlove-golden-hug.png",
-        "assets/images/real/thatlove-grass-couple.png",
-        "assets/images/real/thatlove-wu-flowers.png",
-        "assets/images/real/snaps-silhouette.png"
-      ],
+      cover: "assets/images/albums/colonial/01.jpg",
+      gallery: albumRange("colonial", 10),
       externalUrl: "https://www.instagram.com/snaps_dash/p/DZDCNtdGfw3/",
       externalLabel: "ดูโพสต์บน IG",
       ctaType: "booking",
       ctaLabel: "จองคิวถ่ายรูปคู่"
     },
 
-    // --- รับปริญญา (2 อัลบั้ม • 7 ภาพจริง) ---
+    // --- รับปริญญา (2 อัลบั้มเต็ม • 32 ภาพจริง 100%) ---
     {
       id: "snaps-grad-steps",
       category: "photo",
@@ -294,15 +281,8 @@ window.PORTFOLIO_CONFIG = {
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 28%",
-      cover: "assets/images/real/snaps-grad-steps.png",
-      gallery: [
-        "assets/images/real/snaps-grad-steps.png",
-        "assets/images/real/grad-steps-2.png",
-        "assets/images/real/grad-steps-3.png",
-        "assets/images/real/grad-steps-4.png",
-        "assets/images/real/grad-motion-2.png",
-        "assets/images/real/grad-motion-3.png"
-      ],
+      cover: "assets/images/albums/grad-steps/01.jpg",
+      gallery: albumRange("grad-steps", 17),
       externalUrl: "https://www.instagram.com/snaps_dash/p/DgFDU0TkUAU/",
       externalLabel: "ดูโพสต์บน IG",
       ctaType: "booking",
@@ -319,21 +299,15 @@ window.PORTFOLIO_CONFIG = {
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 22%",
-      cover: "assets/images/real/snaps-grad-motion.png",
-      gallery: [
-        "assets/images/real/snaps-grad-motion.png",
-        "assets/images/real/grad-motion-2.png",
-        "assets/images/real/grad-motion-3.png",
-        "assets/images/real/snaps-grad-steps.png",
-        "assets/images/real/grad-steps-4.png"
-      ],
+      cover: "assets/images/albums/grad-motion/01.jpg",
+      gallery: albumRange("grad-motion", 15),
       externalUrl: "https://www.instagram.com/snaps_dash/p/DfrJF-emXb3/",
       externalLabel: "ดูโพสต์บน IG",
       ctaType: "booking",
       ctaLabel: "จองคิวรับปริญญา"
     },
 
-    // --- รับหมวก (1 อัลบั้ม • 5 ภาพจริง) ---
+    // --- รับหมวก (1 อัลบั้มเต็ม • 15 ภาพจริง 100%) ---
     {
       id: "snaps-bcn-songkhla",
       category: "photo",
@@ -345,21 +319,15 @@ window.PORTFOLIO_CONFIG = {
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 18%",
-      cover: "assets/images/real/snaps-bcn-songkhla.png",
-      gallery: [
-        "assets/images/real/snaps-bcn-songkhla.png",
-        "assets/images/real/cap-bcn-2.png",
-        "assets/images/real/cap-bcn-3.png",
-        "assets/images/real/snaps-grad-bouquet.png",
-        "assets/images/real/thatlove-grass-couple.png"
-      ],
+      cover: "assets/images/albums/cap-bcn/01.jpg",
+      gallery: albumRange("cap-bcn", 15),
       externalUrl: "https://www.instagram.com/snaps_dash/p/DcqG8SsESj_/",
       externalLabel: "ดูโพสต์บน IG",
       ctaType: "booking",
       ctaLabel: "จองคิวถ่ายรับหมวก"
     },
 
-    // --- Candid (2 อัลบั้ม • 6 ภาพจริง) ---
+    // --- Candid (2 อัลบั้ม) ---
     {
       id: "snaps-grad-candid",
       category: "photo",
@@ -401,7 +369,7 @@ window.PORTFOLIO_CONFIG = {
         "assets/images/real/candid-laugh-3.png",
         "assets/images/real/candid-plaza-2.png",
         "assets/images/real/candid-stairs-4.png",
-        "assets/images/real/snaps-train-window.png"
+        "assets/images/albums/train/01.jpg"
       ],
       externalUrl: "https://www.instagram.com/snaps_dash/p/Dfy1hPmCcl7/",
       externalLabel: "ดูโพสต์บน IG",
@@ -409,7 +377,7 @@ window.PORTFOLIO_CONFIG = {
       ctaLabel: "จองคิวถ่าย Candid"
     },
 
-    // --- นอกรอบรับกาวน์ (1 อัลบั้ม • 4 ภาพจริง) ---
+    // --- นอกรอบรับกาวน์ (1 อัลบั้มเต็ม • 15 ภาพจริง 100%) ---
     {
       id: "snaps-corridor-portrait",
       category: "photo",
@@ -421,20 +389,15 @@ window.PORTFOLIO_CONFIG = {
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 18%",
-      cover: "assets/images/real/snaps-corridor-portrait.png",
-      gallery: [
-        "assets/images/real/snaps-corridor-portrait.png",
-        "assets/images/real/gown-hall-2.png",
-        "assets/images/real/gown-side-3.png",
-        "assets/images/real/gown-lake-2.png"
-      ],
+      cover: "assets/images/albums/gown/01.jpg",
+      gallery: albumRange("gown", 15),
       externalUrl: "https://www.instagram.com/snaps_dash/p/Df0-cq6Gd5A/",
       externalLabel: "ดูโพสต์บน IG",
       ctaType: "booking",
       ctaLabel: "จองคิวนอกรอบรับกาวน์"
     },
 
-    // --- Portfolio (1 อัลบั้ม • 6 ภาพจริง) ---
+    // --- Portfolio (1 อัลบั้มเต็ม • 7 ภาพจริง 100%) ---
     {
       id: "snaps-solo-bokeh",
       category: "photo",
@@ -446,15 +409,8 @@ window.PORTFOLIO_CONFIG = {
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 18%",
-      cover: "assets/images/real/snaps-solo-bokeh.png",
-      gallery: [
-        "assets/images/real/snaps-solo-bokeh.png",
-        "assets/images/real/portfolio-bokeh-2.png",
-        "assets/images/real/portfolio-bokeh-3.png",
-        "assets/images/real/portfolio-green-4.png",
-        "assets/images/real/portfolio-wall-5.png",
-        "assets/images/real/portfolio-shoulder-6.png"
-      ],
+      cover: "assets/images/albums/portfolio/01.jpg",
+      gallery: albumRange("portfolio", 7),
       externalUrl: "https://www.instagram.com/snaps_dash/p/DOVSGjAEQ_O/",
       externalLabel: "ดูโพสต์บน IG",
       ctaType: "booking",
