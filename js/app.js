@@ -249,10 +249,10 @@
       cfg.workTypes.find((t) => t.id === (linkedJob ? linkedJob.type : params.get("type")) && jobsOf(t.id).length) ||
       cfg.workTypes.find((t) => jobsOf(t.id).length);
     const jobs = jobsOf(type.id);
-    // ประเภทที่มีงานเดียว เปิดงานนั้นให้เลย ไม่ต้องกดซ้ำ
-    const job = linkedJob || (jobs.length === 1 ? jobs[0] : null);
+    // หน้าประเภทแสดงแค่รูปปกของแต่ละงาน กดเข้าไปจึงเห็นเต็มอัลบั้ม (ยกเว้นเว็บ เปิดให้เลย)
+    const job = linkedJob || (type.id === "web" ? jobs[0] : null);
     const pkg = cfg.pricing.packages.find((p) => p.id === type.pricingId);
-    const showBack = job && jobs.length > 1;
+    const showBack = job && type.id !== "web";
     const heading = showBack ? job.title : type.label;
 
     document.title = `${heading}${showBack ? ` — ${type.label}` : ""} | SakkarinDash (snaps_dash)`;
@@ -306,7 +306,7 @@
 
     if (!job) {
       body.className = "works-grid";
-      body.innerHTML = jobs.map((j) => jobCard(j, "col-6")).join("");
+      body.innerHTML = jobs.map((j) => jobCard(j, jobs.length > 2 ? "col-4" : "col-6")).join("");
       return;
     }
 

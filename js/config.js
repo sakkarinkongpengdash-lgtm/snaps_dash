@@ -178,8 +178,7 @@ window.PORTFOLIO_CONFIG = {
   // ประเภทที่ยังไม่มีงานจะถูกซ่อนอัตโนมัติ และขึ้นเองเมื่อเพิ่มงาน
   // pricingId = แพ็กเกจในหมวด pricing.packages ที่ใช้แสดงราคาในหน้านั้น
   workTypes: [
-    { id: "graduation", label: "รับปริญญา", en: "GRADUATION", pricingId: "pkg-graduation", cover: "assets/images/albums/grad-motion/03.jpg", position: "center 30%", intro: "ภาพรับปริญญา ครบทุกภาพในอัลบั้ม" },
-    { id: "grad-extra", label: "นอกรอบรับปริญญา", en: "GRADUATION PORTRAIT", pricingId: "pkg-graduation", cover: "assets/images/albums/grad-steps/06.jpg", position: "center 30%", intro: "ถ่ายนอกรอบก่อนหรือหลังวันจริง เลือกสถานที่ได้" },
+    { id: "graduation", label: "รับปริญญา & นอกรอบ", en: "GRADUATION", pricingId: "pkg-graduation", cover: "assets/images/albums/grad-steps/06.jpg", position: "center 30%", intro: "งานรับปริญญาและนอกรอบ แยกเป็นงาน ๆ กดที่รูปเพื่อดูเต็มอัลบั้ม" },
     { id: "cap", label: "รับหมวกพยาบาล", en: "NURSING CAP", pricingId: "pkg-cap", cover: "assets/images/albums/cap-bcn/03.jpg", position: "center 18%", intro: "วันรับหมวกพยาบาล ทั้งภาพเดี่ยว ภาพกับครอบครัว และโมเมนต์กับเพื่อน" },
     { id: "gown", label: "รับกาวน์", en: "WHITE GOWN", pricingId: "pkg-gown", cover: "assets/images/albums/gown/02.jpg", position: "center 20%", intro: "ภาพรับกาวน์ ทั้งเดี่ยว กลุ่มเพื่อน และครอบครัว" },
     { id: "couple", label: "รูปคู่", en: "COUPLE", pricingId: "pkg-portfolio", cover: "assets/images/albums/train/01.jpg", position: "center 30%", intro: "ภาพคู่จาก snaps_dash และ thatlove_frame แต่ละคู่ แต่ละโทน" },
@@ -288,7 +287,7 @@ window.PORTFOLIO_CONFIG = {
     {
       id: "snaps-grad-steps",
       category: "photo",
-      type: "grad-extra",
+      type: "graduation",
       categoryLabel: "นอกรอบรับปริญญา",
       title: "นอกรอบรับปริญญา มจร.",
       subtitle: "snaps_dash",
@@ -306,7 +305,7 @@ window.PORTFOLIO_CONFIG = {
     {
       id: "snaps-grad-motion",
       category: "photo",
-      type: "grad-extra",
+      type: "graduation",
       categoryLabel: "นอกรอบรับปริญญา",
       title: "นอกรอบรับปริญญา ม.วลัยลักษณ์",
       subtitle: "snaps_dash",
