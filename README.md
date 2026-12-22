@@ -14,7 +14,7 @@
 1. วางรูปใน `assets/images/albums/<ชื่อโฟลเดอร์>/` ตั้งชื่อ `01.jpg`, `02.jpg`, ...
 2. เพิ่ม 1 รายการใน `projects` (js/config.js) ใส่ `type` ให้ตรงกับ id ใน `workTypes`, `title` เป็นชื่องาน และ `gallery: albumRange("<ชื่อโฟลเดอร์>", จำนวนรูป)`
 
-ลิงก์สั้นส่งลูกค้า: `/graduation` `/cap` `/gown` `/couple` `/portfolio` `/family` `/video` `/web`
+ลิงก์สั้นส่งลูกค้า: `/graduation` `/grad-extra` `/cap` `/gown` `/couple` `/profile` `/portfolio` `/family` `/video` `/web`
 
 ## วิธีนำเว็บขึ้นออนไลน์ฟรี (0 บาท)
 - **Cloudflare Pages** หรือ **Netlify Drop**: ลากโฟลเดอร์ `das-portfolio` ทั้งโฟลเดอร์ไปวาง ใช้งานออนไลน์ได้ทันทีภายใน 30 วินาที

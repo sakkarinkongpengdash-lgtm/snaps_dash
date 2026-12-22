@@ -232,7 +232,7 @@
           position: t.position,
           title: t.label,
           meta: typeMeta(t.id),
-          span: t.id === "web" ? "col-4 type-card-web" : "col-4",
+          span: t.id === "web" ? "col-12 type-card-web" : "col-4",
           aspect: "aspect-portrait"
         })
       )

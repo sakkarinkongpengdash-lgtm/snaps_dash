@@ -40,6 +40,16 @@
       "source": "/web",
       "destination": "/work?type=web",
       "permanent": false
+    },
+    {
+      "source": "/grad-extra",
+      "destination": "/work?type=grad-extra",
+      "permanent": false
+    },
+    {
+      "source": "/profile",
+      "destination": "/work?type=profile",
+      "permanent": false
     }
   ]
 }
