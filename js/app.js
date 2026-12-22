@@ -270,13 +270,13 @@
         <nav class="work-type-nav" aria-label="ประเภทงาน">${nav}</nav>
         <header class="work-head">
           <div>
-            <a href="${showBack ? typeUrl(type.id) : "index.html#works"}" class="back-home-link">← ${showBack ? `งาน${escapeHtml(type.label)}ทั้งหมด` : "ผลงานทุกประเภท"}</a>
+            <a href="${showBack ? typeUrl(type.id) : "index.html#works"}" class="back-home-link">← ${showBack ? `${escapeHtml(type.label)} ทั้งหมด` : "ผลงานทุกประเภท"}</a>
             <h1 class="pricing-page-title">${escapeHtml(heading)}</h1>
             <p class="work-meta">${job ? `${escapeHtml(job.subtitle)} • ${escapeHtml(job.year)} • ${jobMeta(job)}` : typeMeta(type.id)}</p>
             ${showBack ? "" : `<p class="section-desc">${escapeHtml(type.intro)}</p>`}
           </div>
           <div class="work-head-side">
-            ${pkg ? `<a href="pricing.html" class="work-price"><span>ราคา${escapeHtml(type.label)}</span><strong>${escapeHtml(pkg.priceMain)}</strong></a>` : ""}
+            ${pkg ? `<a href="pricing.html" class="work-price"><span>ราคา ${escapeHtml(type.label)}</span><strong>${escapeHtml(pkg.priceMain)}</strong></a>` : ""}
             <div class="work-head-actions">
               ${
                 type.id === "web"
@@ -325,7 +325,7 @@
       </div>
       ${
         others.length
-          ? `<h2 class="work-more-title">งาน${escapeHtml(type.label)}อื่น ๆ</h2>
+          ? `<h2 class="work-more-title">${escapeHtml(type.label)} งานอื่น ๆ</h2>
              <div class="works-grid">${others.map((j) => jobCard(j, "col-4")).join("")}</div>`
           : ""
       }`;
