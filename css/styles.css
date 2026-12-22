@@ -2868,3 +2868,156 @@ body.menu-open .floating-dock {
     font-size: 0.74rem;
   }
 }
+
+/* ============================================================================
+   WORK TYPE CARDS & WORK PAGE (work.html)
+   ============================================================================ */
+.type-card-label {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  padding: 64px 20px 18px;
+  background: linear-gradient(180deg, transparent, rgba(8, 8, 10, 0.88));
+}
+.type-card-label h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.type-card-label span {
+  font-size: 0.84rem;
+  color: rgba(244, 242, 237, 0.78);
+}
+a.work-card:focus-visible,
+.photo-tile:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+.work-main {
+  min-height: 80vh;
+  padding: calc(var(--header-h) + 28px) 0 110px;
+}
+.work-type-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+.work-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+.work-meta {
+  margin: 6px 0;
+  color: var(--gold-bright);
+  font-size: 0.92rem;
+}
+.work-head-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+.work-price {
+  text-align: right;
+}
+.work-price span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.work-price strong {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.work-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.photo-wall {
+  columns: 3;
+  column-gap: 14px;
+}
+.photo-wall-small {
+  columns: 2;
+  max-width: 860px;
+}
+.photo-wall.photo-wall-single {
+  columns: 1;
+  max-width: 760px;
+}
+.photo-tile {
+  display: block;
+  width: 100%;
+  margin-bottom: 14px;
+  break-inside: avoid;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.photo-tile img {
+  width: 100%;
+  height: auto;
+  transition: opacity 0.25s var(--ease);
+}
+.photo-tile:hover img {
+  opacity: 0.86;
+}
+.work-more-title {
+  margin: 64px 0 22px;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+@media (max-width: 820px) {
+  .work-type-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -16px 28px;
+    padding: 0 16px;
+    scrollbar-width: none;
+  }
+  .work-type-nav .subfilter-pill {
+    flex: none;
+    padding: 10px 15px;
+  }
+  .work-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+  .work-head-side {
+    align-items: flex-start;
+  }
+  .work-price {
+    text-align: left;
+  }
+  .photo-wall {
+    columns: 2;
+    column-gap: 8px;
+  }
+  .photo-tile {
+    margin-bottom: 8px;
+  }
+  .type-card-label {
+    padding: 48px 13px 12px;
+  }
+  .type-card-label h3 {
+    font-size: 1.02rem;
+  }
+  .type-card-label span {
+    font-size: 0.76rem;
+  }
+}
+@media (max-width: 1024px) {
+  .work-card.type-card-web {
+    grid-column: 1 / -1;
+  }
+  .work-card.type-card-web .work-media {
+    aspect-ratio: 16 / 9;
+  }
+}

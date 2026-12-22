@@ -10,6 +10,12 @@
    - แก้ลิงก์จริงในหมวด `contacts` (Line OA, IG, TikTok, Facebook, โทรศัพท์, อีเมล)
    - นำไฟล์รูปผลงานจริงไปวางใน `assets/images/` แล้วแก้ชื่อไฟล์/ข้อความในหมวด `projects`
 
+## เพิ่มงานใหม่ (หน้า work.html)
+1. วางรูปใน `assets/images/albums/<ชื่อโฟลเดอร์>/` ตั้งชื่อ `01.jpg`, `02.jpg`, ...
+2. เพิ่ม 1 รายการใน `projects` (js/config.js) ใส่ `type` ให้ตรงกับ id ใน `workTypes`, `title` เป็นชื่องาน และ `gallery: albumRange("<ชื่อโฟลเดอร์>", จำนวนรูป)`
+
+ลิงก์สั้นส่งลูกค้า: `/graduation` `/cap` `/gown` `/couple` `/candid` `/portfolio` `/family` `/video` `/web`
+
 ## วิธีนำเว็บขึ้นออนไลน์ฟรี (0 บาท)
 - **Cloudflare Pages** หรือ **Netlify Drop**: ลากโฟลเดอร์ `das-portfolio` ทั้งโฟลเดอร์ไปวาง ใช้งานออนไลน์ได้ทันทีภายใน 30 วินาที
 - รองรับการผูกโดเมนส่วนตัว (เช่น `dasstudio.com`) ได้ฟรีพร้อม HTTPS

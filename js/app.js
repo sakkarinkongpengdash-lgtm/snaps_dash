@@ -7,8 +7,6 @@
   const cfg = window.PORTFOLIO_CONFIG;
   if (!cfg) return;
 
-  let activeCategory = "all";
-  let activeSubCategory = "all";
   let currentProject = null;
   let currentImageIdx = 0;
   let toastTimer = null;
@@ -189,245 +187,209 @@
   }
 
   // =========================================================================
-  // 2. PORTFOLIO CATEGORY FILTERS & GRID
+  // 2. WORKS: TYPE CARDS (หน้าแรก) → TYPE PAGE → JOB PAGE (work.html)
   // =========================================================================
-  function renderFilters() {
-    const bar = document.getElementById("filterBar");
-    if (!bar) return;
+  const jobsOf = (typeId) => cfg.projects.filter((p) => p.type === typeId);
+  const typeUrl = (typeId) => `work.html?type=${encodeURIComponent(typeId)}`;
+  const jobUrl = (job) => `${typeUrl(job.type)}&job=${encodeURIComponent(job.id)}`;
+  const photosOf = (job) => (job.gallery?.length ? job.gallery : [job.cover]);
 
-    bar.innerHTML = cfg.categories
-      .map((cat) => {
-        const count =
-          cat.id === "all"
-            ? cfg.projects.length
-            : cfg.projects.filter((p) => p.category === cat.id).length;
-        const isActive = cat.id === activeCategory;
-        return `
-          <button
-            type="button"
-            class="filter-tab ${isActive ? "active" : ""}"
-            role="tab"
-            aria-selected="${isActive}"
-            data-category="${cat.id}"
-          >
-            <span>${escapeHtml(cat.label)}</span>
-            <span class="filter-count">${count}</span>
-          </button>
-        `;
-      })
-      .join("");
-
-    bar.querySelectorAll(".filter-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCategory = btn.dataset.category;
-        activeSubCategory = "all";
-        renderFilters();
-        renderSubFilters();
-        renderWorks();
-      });
-    });
-
-    renderSubFilters();
+  function jobMeta(job) {
+    if (job.category === "photo") return `${photosOf(job).length} ภาพ`;
+    return job.category === "video" ? "วิดีโอ" : "เว็บ";
   }
 
-  function renderSubFilters() {
-    const subBar = document.getElementById("subFilterBar");
-    if (!subBar) return;
-
-    const photoSubs = cfg.photoSubCategories || [];
-    const shouldShow = (activeCategory === "all" || activeCategory === "photo") && photoSubs.length > 0;
-
-    if (!shouldShow) {
-      subBar.classList.add("hidden");
-      subBar.innerHTML = "";
-      return;
-    }
-
-    subBar.classList.remove("hidden");
-    const photoProjects = cfg.projects.filter((p) => p.category === "photo");
-
-    const pillsHtml = photoSubs
-      .map((sub) => {
-        const count =
-          sub.id === "all"
-            ? photoProjects.length
-            : photoProjects.filter((p) => p.subCategory === sub.id).length;
-        const isActive =
-          sub.id === "all"
-            ? activeCategory === "photo" && activeSubCategory === "all"
-            : activeCategory === "photo" && activeSubCategory === sub.id;
-        return `
-          <button
-            type="button"
-            class="subfilter-pill ${isActive ? "active" : ""}"
-            role="tab"
-            aria-selected="${isActive}"
-            data-sub="${escapeHtml(sub.id)}"
-          >
-            <span>${escapeHtml(sub.label)}</span>
-            ${count > 0 ? `<span class="subfilter-count">${count}</span>` : ""}
-          </button>
-        `;
-      })
-      .join("");
-
-    subBar.innerHTML = `<span class="subfilter-label mono">หมวดรูปภาพ:</span>${pillsHtml}`;
-
-    subBar.querySelectorAll(".subfilter-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        activeCategory = "photo";
-        activeSubCategory = pill.dataset.sub;
-        renderFilters();
-        renderWorks();
-      });
-    });
+  function typeMeta(typeId) {
+    const jobs = jobsOf(typeId);
+    const photos = jobs.reduce((n, j) => n + (j.category === "photo" ? photosOf(j).length : 0), 0);
+    if (photos) return `${jobs.length} งาน • ${photos} ภาพ`;
+    return typeId === "video" ? `${jobs.length} คลิป` : `${jobs.length} งาน`;
   }
 
-  function renderWorks() {
-    const grid = document.getElementById("worksGrid");
-    if (!grid) return;
-
-    let filtered = cfg.projects;
-    if (activeCategory !== "all") {
-      filtered = filtered.filter((p) => p.category === activeCategory);
-    }
-    if (activeCategory === "photo" && activeSubCategory !== "all") {
-      filtered = filtered.filter((p) => p.subCategory === activeSubCategory);
-    }
-
-    if (!filtered.length) {
-      const subObj = (cfg.photoSubCategories || []).find((s) => s.id === activeSubCategory);
-      const catName = subObj ? subObj.label : "หมวดนี้";
-      const line = cfg.contacts.find((c) => c.id === "line");
-      grid.innerHTML = `
-        <div class="empty-category-card">
-          <h3>เปิดรับคิวถ่ายภาพแนว “${escapeHtml(catName)}”</h3>
-          <p>กำลังอัปเดตภาพตัวอย่างเพิ่มเติมบนหน้าเว็บ สามารถทักขอดูตัวอย่างงานหรือเช็กคิวว่างได้ทันทีครับ</p>
-          <div class="empty-category-actions">
-            <a href="${escapeHtml(cfg.booking.url)}" class="btn btn-gold btn-sm" target="_blank" rel="noopener noreferrer">เช็กคิวว่าง / จองคิว ↗</a>
-            ${line ? `<a href="${escapeHtml(line.url)}" class="btn btn-glass btn-sm" target="_blank" rel="noopener noreferrer">ทัก Line ขอดูตัวอย่าง</a>` : ""}
+  function linkCard({ href, cover, position, title, meta, span, aspect }) {
+    return `
+      <a href="${escapeHtml(href)}" class="work-card ${span} ${aspect}">
+        <div class="work-media">
+          <img src="${escapeHtml(cover)}" alt="" loading="lazy" style="object-position: ${escapeHtml(position || "center")}" />
+          <div class="work-media-overlay"></div>
+          <div class="type-card-label">
+            <h3>${escapeHtml(title)}</h3>
+            <span>${escapeHtml(meta)}</span>
           </div>
         </div>
-      `;
+      </a>`;
+  }
+
+  function renderWorkTypes() {
+    const grid = document.getElementById("workTypesGrid");
+    if (!grid) return;
+    grid.innerHTML = cfg.workTypes
+      .filter((t) => jobsOf(t.id).length)
+      .map((t) =>
+        linkCard({
+          href: typeUrl(t.id),
+          cover: t.cover,
+          position: t.position,
+          title: t.label,
+          meta: typeMeta(t.id),
+          span: t.id === "web" ? "col-4 type-card-web" : "col-4",
+          aspect: "aspect-portrait"
+        })
+      )
+      .join("");
+  }
+
+  function renderWorkPage() {
+    const root = document.getElementById("workPage");
+    if (!root) return;
+
+    const params = new URLSearchParams(location.search);
+    const linkedJob = cfg.projects.find((p) => p.id === params.get("job"));
+    const type =
+      cfg.workTypes.find((t) => t.id === (linkedJob ? linkedJob.type : params.get("type"))) ||
+      cfg.workTypes[0];
+    const jobs = jobsOf(type.id);
+    // ประเภทที่มีงานเดียว เปิดงานนั้นให้เลย ไม่ต้องกดซ้ำ
+    const job = linkedJob || (jobs.length === 1 ? jobs[0] : null);
+    const pkg = cfg.pricing.packages.find((p) => p.id === type.pricingId);
+    const showBack = job && jobs.length > 1;
+    const heading = showBack ? job.title : type.label;
+
+    document.title = `${heading}${showBack ? ` — ${type.label}` : ""} | SakkarinDash (snaps_dash)`;
+
+    const nav = cfg.workTypes
+      .filter((t) => jobsOf(t.id).length)
+      .map(
+        (t) =>
+          `<a href="${typeUrl(t.id)}" class="subfilter-pill ${t.id === type.id ? "active" : ""}" ${t.id === type.id ? 'aria-current="page"' : ""}>${escapeHtml(t.label)}</a>`
+      )
+      .join("");
+
+    root.innerHTML = `
+      <div class="container">
+        <nav class="work-type-nav" aria-label="ประเภทงาน">${nav}</nav>
+        <header class="work-head">
+          <div>
+            <a href="${showBack ? typeUrl(type.id) : "index.html#works"}" class="back-home-link">← ${showBack ? `งาน${escapeHtml(type.label)}ทั้งหมด` : "ผลงานทุกประเภท"}</a>
+            <h1 class="pricing-page-title">${escapeHtml(heading)}</h1>
+            <p class="work-meta">${job ? `${escapeHtml(job.subtitle)} • ${escapeHtml(job.year)} • ${jobMeta(job)}` : typeMeta(type.id)}</p>
+            ${showBack ? "" : `<p class="section-desc">${escapeHtml(type.intro)}</p>`}
+          </div>
+          <div class="work-head-side">
+            ${pkg ? `<a href="pricing.html" class="work-price"><span>ราคา${escapeHtml(type.label)}</span><strong>${escapeHtml(pkg.priceMain)}</strong></a>` : ""}
+            <div class="work-head-actions">
+              ${
+                type.id === "web"
+                  ? `<a href="index.html#contact" class="btn btn-gold btn-sm">สนใจทำเว็บ / ระบบ</a>`
+                  : `<a href="${escapeHtml(cfg.booking.url)}" class="btn btn-gold btn-sm" target="_blank" rel="noopener noreferrer">เช็กคิวว่าง ↗</a>`
+              }
+              ${job?.externalUrl ? `<a href="${escapeHtml(job.externalUrl)}" class="btn btn-glass btn-sm" target="_blank" rel="noopener noreferrer">${escapeHtml(job.externalLabel)} ↗</a>` : ""}
+              ${job?.liveUrl ? `<a href="${escapeHtml(job.liveUrl)}" class="btn btn-glass btn-sm" target="_blank" rel="noopener noreferrer">${escapeHtml(job.liveLabel)} ↗</a>` : ""}
+            </div>
+          </div>
+        </header>
+        <div id="workBody"></div>
+      </div>`;
+
+    const activePill = root.querySelector(".subfilter-pill.active");
+    const pillBar = activePill.parentElement;
+    pillBar.scrollLeft = activePill.offsetLeft - pillBar.offsetLeft - 16;
+
+    const body = document.getElementById("workBody");
+
+    if (type.id === "video") {
+      body.className = "works-grid";
+      renderVideoCards(body, jobs);
+      if (linkedJob) openProjectModal(linkedJob);
       return;
     }
 
-    grid.innerHTML = filtered
-      .map((project, idx) => {
-        // In 'all' view preserve editorial rhythm; in filtered view use clean balanced columns
-        let spanClass = project.layoutSpan || "col-4";
-        if (activeCategory !== "all") {
-          if (filtered.length === 1) spanClass = "col-6";
-          else if (filtered.length === 2) spanClass = "col-6";
-          else if (filtered.length === 4 && activeCategory === "video") spanClass = "col-3";
-          else if (filtered.length === 4 && activeCategory === "photo" && activeSubCategory !== "all") spanClass = "col-6";
-          else spanClass = "col-4";
-        }
+    if (!job) {
+      body.className = "works-grid";
+      body.innerHTML = jobs.map((j) => jobCard(j, "col-6")).join("");
+      return;
+    }
 
-        const aspectClass =
-          activeCategory !== "all" && filtered.length === 1 && project.category !== "photo" && project.category !== "video"
-            ? "aspect-landscape"
-            : project.aspect || "aspect-landscape";
+    const photos = photosOf(job);
+    const others = jobs.filter((j) => j !== job);
+    body.innerHTML = `
+      <div class="photo-wall ${photos.length === 1 ? "photo-wall-single" : photos.length === 2 ? "photo-wall-small" : ""}">
+        ${photos
+          .map(
+            (src, i) => `
+          <button type="button" class="photo-tile" data-idx="${i}" aria-label="ขยายภาพที่ ${i + 1} จาก ${photos.length}">
+            <img src="${escapeHtml(src)}" alt="${escapeHtml(`${job.categoryLabel} ${job.title} ภาพที่ ${i + 1}`)}" ${i > 5 ? 'loading="lazy"' : ""} />
+          </button>`
+          )
+          .join("")}
+      </div>
+      ${
+        others.length
+          ? `<h2 class="work-more-title">งาน${escapeHtml(type.label)}อื่น ๆ</h2>
+             <div class="works-grid">${others.map((j) => jobCard(j, "col-4")).join("")}</div>`
+          : ""
+      }`;
+    body.querySelectorAll(".photo-tile").forEach((tile) => {
+      tile.addEventListener("click", () => openProjectModal(job, Number(tile.dataset.idx)));
+    });
+  }
 
-        const imgPosStyle = project.objectPosition
-          ? `style="object-position: ${escapeHtml(project.objectPosition)}"`
-          : "";
+  function jobCard(job, span) {
+    return linkCard({
+      href: jobUrl(job),
+      cover: job.cover,
+      position: job.objectPosition,
+      title: job.title,
+      meta: `${jobMeta(job)} • ${job.subtitle}`,
+      span,
+      aspect: "aspect-portrait"
+    });
+  }
 
-        const playBadge =
-          project.category === "video"
-            ? `<div class="video-play-indicator" aria-hidden="true">
-                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
-               </div>`
-            : "";
-
-        const galleryCount =
-          project.gallery && project.gallery.length > 1
-            ? `<span class="work-gallery-count">${project.gallery.length} ภาพ</span>`
-            : "";
-
-        const videoLayer = project.videoSrc
-          ? `<video
-               class="work-video"
-               src="${escapeHtml(project.videoSrc)}"
-               poster="${escapeHtml(project.cover)}"
-               muted
-               loop
-               playsinline
-               autoplay
-               preload="metadata"
-               ${imgPosStyle}
-             ></video>
-             <button
-               type="button"
-               class="video-sound-btn"
-               aria-label="เปิดหรือปิดเสียงวิดีโอ"
-               title="เปิด/ปิดเสียง"
-             >🔇</button>`
-          : "";
-
+  function renderVideoCards(grid, jobs) {
+    grid.innerHTML = jobs
+      .map((job) => {
+        const pos = `style="object-position: ${escapeHtml(job.objectPosition || "center")}"`;
         return `
-          <article
-            class="work-card ${spanClass} ${aspectClass}"
-            data-project-id="${escapeHtml(project.id)}"
-            tabindex="0"
-            role="button"
-            aria-label="${escapeHtml(project.categoryLabel)}"
-            style="animation-delay: ${idx * 45}ms"
-          >
+          <article class="work-card col-3 aspect-reel" data-project-id="${escapeHtml(job.id)}" tabindex="0" role="button" aria-label="เล่นวิดีโอ ${escapeHtml(job.title)}">
             <div class="work-media">
-              <img src="${escapeHtml(project.cover)}" alt="${escapeHtml(project.categoryLabel)}" loading="lazy" ${imgPosStyle} />
-              ${videoLayer}
+              <img src="${escapeHtml(job.cover)}" alt="" loading="lazy" ${pos} />
+              <video class="work-video" src="${escapeHtml(job.videoSrc)}" poster="${escapeHtml(job.cover)}" muted loop playsinline autoplay preload="metadata" ${pos}></video>
+              <button type="button" class="video-sound-btn" aria-label="เปิดหรือปิดเสียงวิดีโอ" title="เปิด/ปิดเสียง">🔇</button>
               <div class="work-media-overlay"></div>
-              ${galleryCount}
-              <span class="work-bottom-tag">${escapeHtml(project.categoryLabel)}</span>
-              ${playBadge}
+              <span class="work-bottom-tag">${escapeHtml(job.title)}</span>
             </div>
-          </article>
-        `;
+          </article>`;
       })
       .join("");
 
     grid.querySelectorAll(".work-card").forEach((card) => {
-      const openHandler = () => {
-        const proj = cfg.projects.find((p) => p.id === card.dataset.projectId);
-        if (proj) openProjectModal(proj);
-      };
+      const open = () => openProjectModal(cfg.projects.find((p) => p.id === card.dataset.projectId));
       card.addEventListener("click", (e) => {
-        if (e.target.closest(".video-sound-btn")) return;
-        openHandler();
+        if (!e.target.closest(".video-sound-btn")) open();
       });
       card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
+        if (e.target === card && (e.key === "Enter" || e.key === " ")) {
           e.preventDefault();
-          openHandler();
+          open();
         }
       });
 
-      // Setup native HTML5 autoplay video with graceful fallback if MP4 not added yet
       const video = card.querySelector(".work-video");
       const soundBtn = card.querySelector(".video-sound-btn");
-      if (video) {
-        const markVideoReady = () => {
-          card.classList.add("video-ready");
-          video.play().catch(() => {});
-        };
-        if (video.readyState >= 2) markVideoReady();
-        video.addEventListener("loadeddata", markVideoReady);
-        video.addEventListener("canplay", markVideoReady);
-        video.addEventListener("playing", () => card.classList.add("video-ready"));
-        video.addEventListener("error", () => {
-          video.remove();
-          if (soundBtn) soundBtn.remove();
-        });
-        if (soundBtn) {
-          soundBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            video.muted = !video.muted;
-            soundBtn.textContent = video.muted ? "🔇" : "🔊";
-            if (!video.muted) video.play().catch(() => {});
-          });
-        }
-      }
+      const ready = () => card.classList.add("video-ready");
+      if (video.readyState >= 2) ready();
+      video.addEventListener("loadeddata", ready);
+      video.addEventListener("playing", ready);
+      video.addEventListener("error", () => {
+        video.remove();
+        soundBtn.remove();
+      });
+      soundBtn.addEventListener("click", () => {
+        video.muted = !video.muted;
+        soundBtn.textContent = video.muted ? "🔇" : "🔊";
+        if (!video.muted) video.play().catch(() => {});
+      });
     });
 
     setupVideoViewportAutoplay(grid);
@@ -562,12 +524,13 @@
   const galleryPrev = document.getElementById("galleryPrev");
   const galleryNext = document.getElementById("galleryNext");
 
-  function openProjectModal(project) {
+  function openProjectModal(project, startIdx = 0) {
+    if (!modal) return;
     currentProject = project;
-    currentImageIdx = 0;
+    currentImageIdx = startIdx;
 
     setText("modalCategory", project.categoryLabel);
-    setText("modalTitle", project.subtitle || project.title);
+    setText("modalTitle", project.title);
     setText("modalSubtitle", project.story || "");
 
     // Context-aware CTA buttons inside album footer
@@ -583,7 +546,7 @@
         `);
       } else {
         buttons.push(`
-          <a href="#contact" class="btn btn-gold btn-sm modal-jump-contact">
+          <a href="index.html#contact" class="btn btn-gold btn-sm">
             <span>${escapeHtml(project.ctaLabel || "ติดต่อสอบถามโปรเจกต์")}</span>
             <span aria-hidden="true">↓</span>
           </a>
@@ -609,9 +572,6 @@
       }
 
       actionsEl.innerHTML = buttons.join("");
-      actionsEl.querySelectorAll(".modal-jump-contact").forEach((el) => {
-        el.addEventListener("click", () => closeProjectModal());
-      });
     }
 
     renderModalMedia();
@@ -619,6 +579,8 @@
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    // ให้ปุ่มย้อนกลับของมือถือปิดภาพก่อน แทนที่จะออกจากหน้า
+    history.pushState({ lightbox: true }, "");
   }
 
   function renderModalMedia() {
@@ -733,6 +695,15 @@
   }
 
   function closeProjectModal() {
+    if (history.state?.lightbox) history.back();
+    else hideProjectModal();
+  }
+
+  window.addEventListener("popstate", () => {
+    if (currentProject) hideProjectModal();
+  });
+
+  function hideProjectModal() {
     modal.classList.remove("open");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -795,18 +766,6 @@
         link.addEventListener("click", () => setMenuOpen(false));
       });
     }
-
-    // Hero Discipline Quick-Jump Chips -> switch category & smooth scroll to Works
-    document.querySelectorAll("[data-jump-cat]").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        activeCategory = chip.dataset.jumpCat;
-        activeSubCategory = "all";
-        renderFilters();
-        renderWorks();
-        const worksEl = document.getElementById("works");
-        if (worksEl) worksEl.scrollIntoView({ behavior: "smooth" });
-      });
-    });
 
     // Scroll Reveal Observer
     const reveals = document.querySelectorAll(".reveal");
@@ -1131,8 +1090,8 @@
   // Boot
   hydrateBrand();
   initPriceCalculator();
-  renderFilters();
-  renderWorks();
+  renderWorkTypes();
+  renderWorkPage();
   renderServices();
   renderContacts();
   renderPricingPage();

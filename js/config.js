@@ -173,35 +173,30 @@ window.PORTFOLIO_CONFIG = {
     }
   ],
 
-  // 4. หมวดหมู่หลัก
-  categories: [
-    { id: "all", label: "ทั้งหมด", en: "ALL WORKS" },
-    { id: "photo", label: "ภาพนิ่ง (snaps_dash / thatlove)", en: "PHOTOGRAPHY" },
-    { id: "video", label: "วิดีโอ (ง่าย ง่าย)", en: "NGAI NGAI VIDEO" },
-    { id: "web", label: "เว็บ & ระบบ", en: "WEB & SYSTEMS" }
+  // 4. ประเภทงาน (การ์ดหน้าแรก + หน้า work.html?type=<id>) — เรียงตามลำดับที่แสดง
+  // เพิ่มงานใหม่: เพิ่มรายการใน projects ด้านล่าง แล้วใส่ type ให้ตรงกับ id ตรงนี้
+  // pricingId = แพ็กเกจในหมวด pricing.packages ที่ใช้แสดงราคาในหน้านั้น
+  workTypes: [
+    { id: "graduation", label: "รับปริญญา", en: "GRADUATION", pricingId: "pkg-graduation", cover: "assets/images/albums/grad-steps/06.jpg", position: "center 30%", intro: "ภาพรับปริญญาทั้งวันจริงและนอกรอบ เลือกดูทีละงานได้ครบทุกภาพ" },
+    { id: "cap", label: "รับหมวก", en: "NURSING CAP", pricingId: "pkg-cap", cover: "assets/images/albums/cap-bcn/03.jpg", position: "center 18%", intro: "วันรับหมวกพยาบาล ทั้งภาพเดี่ยว ภาพกับครอบครัว และโมเมนต์กับเพื่อน" },
+    { id: "gown", label: "นอกรอบรับกาวน์", en: "WHITE GOWN", pricingId: "pkg-gown", cover: "assets/images/albums/gown/02.jpg", position: "center 20%", intro: "ภาพนอกรอบชุดกาวน์ โทนสว่างสะอาดตา" },
+    { id: "couple", label: "รูปคู่", en: "COUPLE", pricingId: "pkg-portfolio", cover: "assets/images/albums/train/01.jpg", position: "center 30%", intro: "ภาพคู่จาก snaps_dash และ thatlove_frame แต่ละคู่ แต่ละโทน" },
+    { id: "candid", label: "Candid", en: "CANDID", pricingId: "pkg-portfolio", cover: "assets/images/albums/candid-day/01.jpg", position: "center 20%", intro: "โมเมนต์จริงที่ไม่ต้องมองกล้อง" },
+    { id: "portfolio", label: "Portfolio", en: "PORTRAIT", pricingId: "pkg-portfolio", cover: "assets/images/albums/portfolio/01.jpg", position: "center 18%", intro: "ภาพเดี่ยวสำหรับทำพอร์ตหรือเก็บไว้เป็นความทรงจำ" },
+    { id: "family", label: "ครอบครัว", en: "FAMILY", pricingId: "pkg-portfolio", cover: "assets/images/albums/family-home/01.jpg", position: "center 20%", intro: "ภาพครอบครัวในวันสำคัญ" },
+    { id: "video", label: "วิดีโอ (ง่าย ง่าย)", en: "VIDEO", pricingId: "pkg-video", cover: "assets/images/real/ngai-amarapiprai.png", position: "center top", intro: "งานวิดีโอจากทีม ง่าย ง่าย (@ngai_stu)" },
+    { id: "web", label: "เว็บ & ระบบ", en: "WEB & SYSTEMS", pricingId: "pkg-web", cover: "assets/images/web-system.svg", position: "center", intro: "เว็บไซต์และระบบที่ใช้งานจริง" }
   ],
 
-  // 4.1 หมวดหมู่ย่อยสำหรับภาพนิ่ง (แสดงอัตโนมัติในหน้าผลงาน)
-  photoSubCategories: [
-    { id: "all", label: "ทั้งหมด" },
-    { id: "graduation", label: "รับปริญญา" },
-    { id: "cap", label: "รับหมวก" },
-    { id: "couple", label: "รูปคู่" },
-    { id: "candid", label: "Candid" },
-    { id: "gown", label: "นอกรอบรับกาวน์" },
-    { id: "portfolio", label: "Portfolio" },
-    { id: "family", label: "ครอบครัว" }
-  ],
-
-  // 5. รายการผลงานจริงทั้งหมด (คลิกเข้าอัลบั้มเพื่อเลื่อนดูได้ทุกรูป — 37 ภาพจริง + 4 คลิป Autoplay)
+  // 5. รายการผลงานทั้งหมด (1 รายการ = 1 งาน) — title คือชื่องานที่แสดงบนเว็บ แก้ได้เลย
   projects: [
     // --- รูปคู่ (4 อัลบั้มเต็ม • 54 ภาพจริง 100%) ---
     {
       id: "snaps-train-story",
       category: "photo",
-      subCategory: "couple",
+      type: "couple",
       categoryLabel: "รูปคู่",
-      title: "รูปคู่",
+      title: "รถไฟ & ชานชาลา",
       subtitle: "snaps_dash",
       year: "2026",
       layoutSpan: "col-4",
@@ -217,9 +212,9 @@ window.PORTFOLIO_CONFIG = {
     {
       id: "thatlove-story-wu",
       category: "photo",
-      subCategory: "couple",
+      type: "couple",
       categoryLabel: "รูปคู่",
-      title: "รูปคู่",
+      title: "ริมน้ำ & แสงย้อน",
       subtitle: "thatlove_frame",
       year: "2026",
       layoutSpan: "col-4",
@@ -235,9 +230,9 @@ window.PORTFOLIO_CONFIG = {
     {
       id: "thatlove-midnight-paifang",
       category: "photo",
-      subCategory: "couple",
+      type: "couple",
       categoryLabel: "รูปคู่",
-      title: "รูปคู่",
+      title: "กลางคืนในเมือง",
       subtitle: "thatlove_frame",
       year: "2026",
       layoutSpan: "col-4",
@@ -253,9 +248,9 @@ window.PORTFOLIO_CONFIG = {
     {
       id: "snaps-colonial-meadow",
       category: "photo",
-      subCategory: "couple",
+      type: "couple",
       categoryLabel: "รูปคู่",
-      title: "รูปคู่",
+      title: "ชุดนักเรียน & สนามหญ้า",
       subtitle: "snaps_dash",
       year: "2026",
       layoutSpan: "col-4",
@@ -273,9 +268,9 @@ window.PORTFOLIO_CONFIG = {
     {
       id: "snaps-grad-steps",
       category: "photo",
-      subCategory: "graduation",
+      type: "graduation",
       categoryLabel: "รับปริญญา",
-      title: "รับปริญญา",
+      title: "บ้านไม้ & บันไดเก่า",
       subtitle: "snaps_dash",
       year: "2026",
       layoutSpan: "col-4",
@@ -291,9 +286,9 @@ window.PORTFOLIO_CONFIG = {
     {
       id: "snaps-grad-motion",
       category: "photo",
-      subCategory: "graduation",
+      type: "graduation",
       categoryLabel: "รับปริญญา",
-      title: "รับปริญญา",
+      title: "สวน & บันไดโค้ง",
       subtitle: "snaps_dash",
       year: "2026",
       layoutSpan: "col-4",
@@ -311,9 +306,9 @@ window.PORTFOLIO_CONFIG = {
     {
       id: "snaps-bcn-songkhla",
       category: "photo",
-      subCategory: "cap",
+      type: "cap",
       categoryLabel: "รับหมวก",
-      title: "รับหมวก",
+      title: "วันรับหมวกพยาบาล",
       subtitle: "snaps_dash",
       year: "2026",
       layoutSpan: "col-4",
@@ -327,63 +322,34 @@ window.PORTFOLIO_CONFIG = {
       ctaLabel: "จองคิวถ่ายรับหมวก"
     },
 
-    // --- Candid (2 อัลบั้ม) ---
+    // --- Candid ---
     {
       id: "snaps-grad-candid",
       category: "photo",
-      subCategory: "candid",
+      type: "candid",
       categoryLabel: "Candid",
-      title: "Candid",
+      title: "วันแสดงความยินดี",
       subtitle: "snaps_dash",
       year: "2026",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 20%",
-      cover: "assets/images/real/snaps-grad-candid.png",
-      gallery: [
-        "assets/images/real/snaps-grad-candid.png",
-        "assets/images/real/candid-plaza-2.png",
-        "assets/images/real/candid-laugh-3.png",
-        "assets/images/real/candid-stairs-4.png",
-        "assets/images/real/snaps-grad-bouquet.png"
-      ],
+      cover: "assets/images/albums/candid-day/01.jpg",
+      gallery: albumRange("candid-day", 5),
       externalUrl: "https://www.instagram.com/snaps_dash/p/DgAkTJpGNJE/",
       externalLabel: "ดูโพสต์บน IG",
       ctaType: "booking",
       ctaLabel: "จองคิวถ่าย Candid"
     },
-    {
-      id: "snaps-escalator-home",
-      category: "photo",
-      subCategory: "candid",
-      categoryLabel: "Candid",
-      title: "Candid",
-      subtitle: "snaps_dash",
-      year: "2026",
-      layoutSpan: "col-4",
-      aspect: "aspect-portrait",
-      objectPosition: "center 25%",
-      cover: "assets/images/real/snaps-escalator-home.png",
-      gallery: [
-        "assets/images/real/snaps-escalator-home.png",
-        "assets/images/real/candid-laugh-3.png",
-        "assets/images/real/candid-plaza-2.png",
-        "assets/images/real/candid-stairs-4.png",
-        "assets/images/albums/train/01.jpg"
-      ],
-      externalUrl: "https://www.instagram.com/snaps_dash/p/Dfy1hPmCcl7/",
-      externalLabel: "ดูโพสต์บน IG",
-      ctaType: "booking",
-      ctaLabel: "จองคิวถ่าย Candid"
-    },
+
 
     // --- นอกรอบรับกาวน์ (1 อัลบั้มเต็ม • 15 ภาพจริง 100%) ---
     {
       id: "snaps-corridor-portrait",
       category: "photo",
-      subCategory: "gown",
+      type: "gown",
       categoryLabel: "นอกรอบรับกาวน์",
-      title: "นอกรอบรับกาวน์",
+      title: "เสาทอง & ทางเดินขาว",
       subtitle: "snaps_dash",
       year: "2026",
       layoutSpan: "col-4",
@@ -401,9 +367,9 @@ window.PORTFOLIO_CONFIG = {
     {
       id: "snaps-solo-bokeh",
       category: "photo",
-      subCategory: "portfolio",
+      type: "portfolio",
       categoryLabel: "Portfolio",
-      title: "Portfolio",
+      title: "พอร์ตเทรตแสงธรรมชาติ",
       subtitle: "snaps_dash",
       year: "2025",
       layoutSpan: "col-4",
@@ -417,26 +383,38 @@ window.PORTFOLIO_CONFIG = {
       ctaLabel: "จองคิวถ่าย Portfolio"
     },
 
-    // --- ครอบครัว (1 อัลบั้ม • 5 ภาพจริงสุดอบอุ่น!) ---
+    // --- ครอบครัว (แยกตามครอบครัว) ---
     {
-      id: "snaps-family-moments",
+      id: "snaps-family-home",
       category: "photo",
-      subCategory: "family",
+      type: "family",
       categoryLabel: "ครอบครัว",
-      title: "ครอบครัว",
+      title: "ครอบครัวพร้อมหน้า",
       subtitle: "snaps_dash",
       year: "2026",
       layoutSpan: "col-4",
       aspect: "aspect-portrait",
       objectPosition: "center 20%",
-      cover: "assets/images/real/family-vet-3.png",
-      gallery: [
-        "assets/images/real/family-vet-3.png",
-        "assets/images/real/family-hug-1.png",
-        "assets/images/real/family-shoes-2.png",
-        "assets/images/real/family-parents-4.png",
-        "assets/images/real/family-home-5.png"
-      ],
+      cover: "assets/images/albums/family-home/01.jpg",
+      gallery: albumRange("family-home", 4),
+      externalUrl: "https://www.instagram.com/snaps_dash/p/Dfy1hPmCcl7/",
+      externalLabel: "ดูโพสต์บน IG",
+      ctaType: "booking",
+      ctaLabel: "จองคิวถ่ายครอบครัว"
+    },
+    {
+      id: "snaps-family-hug",
+      category: "photo",
+      type: "family",
+      categoryLabel: "ครอบครัว",
+      title: "อ้อมกอดวันสำคัญ",
+      subtitle: "snaps_dash",
+      year: "2026",
+      layoutSpan: "col-4",
+      aspect: "aspect-portrait",
+      objectPosition: "center 20%",
+      cover: "assets/images/albums/family-hug/01.jpg",
+      gallery: albumRange("family-hug", 2),
       externalUrl: "https://www.instagram.com/snaps_dash/p/DgAkTJpGNJE/",
       externalLabel: "ดูโพสต์บน IG",
       ctaType: "booking",
@@ -447,6 +425,7 @@ window.PORTFOLIO_CONFIG = {
     {
       id: "ngai-amarapiprai",
       category: "video",
+      type: "video",
       categoryLabel: "ง่าย ง่าย",
       title: "อัมราภิไพร์",
       subtitle: "ง่าย ง่าย (@ngai_stu)",
@@ -472,6 +451,7 @@ window.PORTFOLIO_CONFIG = {
     {
       id: "ngai-kritsana",
       category: "video",
+      type: "video",
       categoryLabel: "ง่าย ง่าย",
       title: "กฤษณสมุทรบดินทร์",
       subtitle: "ง่าย ง่าย (@ngai_stu)",
@@ -497,6 +477,7 @@ window.PORTFOLIO_CONFIG = {
     {
       id: "ngai-sinrak",
       category: "video",
+      type: "video",
       categoryLabel: "ง่าย ง่าย",
       title: "ง่าย ง่าย",
       subtitle: "ง่าย ง่าย (@ngai_stu)",
@@ -522,6 +503,7 @@ window.PORTFOLIO_CONFIG = {
     {
       id: "ngai-suriyan",
       category: "video",
+      type: "video",
       categoryLabel: "ง่าย ง่าย",
       title: "สุริยันพรมแสงอัคนี",
       subtitle: "ง่าย ง่าย (@ngai_stu)",
@@ -549,6 +531,7 @@ window.PORTFOLIO_CONFIG = {
     {
       id: "snaps-dash-booking-system",
       category: "web",
+      type: "web",
       categoryLabel: "เว็บ & ระบบ",
       title: "ระบบจองคิว snaps_dash",
       subtitle: "snaps-dash.vercel.app/calendar",

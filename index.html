@@ -18,7 +18,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261204i" />
+  <link rel="stylesheet" href="css/styles.css?v=20261222a" />
 </head>
 <body>
   <!-- Subtle Cinema Film Grain Overlay -->
@@ -148,15 +148,15 @@
 
         <!-- Discipline Quick Strip -->
         <div class="hero-disciplines reveal" id="heroDisciplines">
-          <button type="button" class="discipline-chip" data-jump-cat="photo">
+          <a href="#works" class="discipline-chip">
             <span class="mono">01</span> snaps_dash &amp; thatlove
-          </button>
-          <button type="button" class="discipline-chip" data-jump-cat="video">
+          </a>
+          <a href="work.html?type=video" class="discipline-chip">
             <span class="mono">02</span> ง่าย ง่าย (วิดีโอ)
-          </button>
-          <button type="button" class="discipline-chip" data-jump-cat="web">
+          </a>
+          <a href="work.html?type=web" class="discipline-chip">
             <span class="mono">03</span> เว็บ &amp; ระบบ
-          </button>
+          </a>
         </div>
       </div>
     </section>
@@ -167,21 +167,14 @@
         <div class="section-head reveal">
           <div>
             <p class="section-eyebrow mono">SELECTED WORKS</p>
-            <h2 class="section-title">ผลงานแยกตามหมวดหมู่</h2>
+            <h2 class="section-title">เลือกดูตามประเภทงาน</h2>
           </div>
           <p class="section-desc">
-            เลือกหมวดที่สนใจ กดเข้าอัลบั้มเพื่อเลื่อนดูภาพทั้งหมดได้ทันที
+            กดเข้าแต่ละประเภทเพื่อดูงานทีละงานแบบเต็มอัลบั้ม
           </p>
         </div>
 
-        <!-- Category Filter Tabs -->
-        <div class="filters-stack reveal">
-          <div class="filter-bar" id="filterBar" role="tablist" aria-label="กรองหมวดหมู่หลัก"></div>
-          <div class="subfilter-bar" id="subFilterBar" role="tablist" aria-label="กรองหมวดหมู่ย่อยภาพนิ่ง"></div>
-        </div>
-
-        <!-- Portfolio Editorial Grid -->
-        <div class="works-grid" id="worksGrid" aria-live="polite"></div>
+        <div class="works-grid" id="workTypesGrid"></div>
       </div>
     </section>
 
@@ -305,42 +298,10 @@
     </a>
   </div>
 
-  <!-- Interactive Album Lightbox Modal -->
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
-    <div class="modal-shell album-modal-shell">
-      <div class="album-modal-header">
-        <div class="album-modal-heading">
-          <span class="album-cat-badge" id="modalCategory"></span>
-          <h3 class="album-modal-title" id="modalTitle"></h3>
-          <span class="album-counter mono" id="modalCounter"></span>
-        </div>
-        <button type="button" class="modal-close album-close-btn" id="modalClose" aria-label="ปิดหน้าต่าง">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="album-stage-wrap">
-        <button type="button" class="album-arrow album-arrow-prev" id="galleryPrev" aria-label="ภาพก่อนหน้า">‹</button>
-        <div class="modal-media-frame album-media-frame" id="modalMediaFrame"></div>
-        <button type="button" class="album-arrow album-arrow-next" id="galleryNext" aria-label="ภาพถัดไป">›</button>
-      </div>
-
-      <!-- Thumbnail Filmstrip for Multi-Photo Albums -->
-      <div class="album-filmstrip" id="albumFilmstrip" aria-label="เลือกภาพในอัลบั้ม"></div>
-
-      <div class="album-modal-footer">
-        <div class="modal-actions" id="modalActions"></div>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Feedback for Copy Actions -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=20261204i"></script>
-  <script src="js/app.js?v=20261204i"></script>
+  <script src="js/config.js?v=20261222a"></script>
+  <script src="js/app.js?v=20261222a"></script>
 </body>
 </html>
