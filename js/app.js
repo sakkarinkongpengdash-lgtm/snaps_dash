@@ -232,7 +232,7 @@
           position: t.position,
           title: t.label,
           meta: typeMeta(t.id),
-          span: t.id === "web" ? "col-12 type-card-web" : "col-4",
+          span: t.id === "web" ? "col-4 type-card-web" : "col-4",
           aspect: "aspect-portrait"
         })
       )
@@ -246,8 +246,8 @@
     const params = new URLSearchParams(location.search);
     const linkedJob = cfg.projects.find((p) => p.id === params.get("job"));
     const type =
-      cfg.workTypes.find((t) => t.id === (linkedJob ? linkedJob.type : params.get("type"))) ||
-      cfg.workTypes[0];
+      cfg.workTypes.find((t) => t.id === (linkedJob ? linkedJob.type : params.get("type")) && jobsOf(t.id).length) ||
+      cfg.workTypes.find((t) => jobsOf(t.id).length);
     const jobs = jobsOf(type.id);
     // ประเภทที่มีงานเดียว เปิดงานนั้นให้เลย ไม่ต้องกดซ้ำ
     const job = linkedJob || (jobs.length === 1 ? jobs[0] : null);

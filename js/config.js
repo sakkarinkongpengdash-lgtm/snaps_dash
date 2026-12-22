@@ -175,6 +175,7 @@ window.PORTFOLIO_CONFIG = {
 
   // 4. ประเภทงาน (การ์ดหน้าแรก + หน้า work.html?type=<id>) — เรียงตามลำดับที่แสดง
   // เพิ่มงานใหม่: เพิ่มรายการใน projects ด้านล่าง แล้วใส่ type ให้ตรงกับ id ตรงนี้
+  // ประเภทที่ยังไม่มีงานจะถูกซ่อนอัตโนมัติ และขึ้นเองเมื่อเพิ่มงาน
   // pricingId = แพ็กเกจในหมวด pricing.packages ที่ใช้แสดงราคาในหน้านั้น
   workTypes: [
     { id: "graduation", label: "รับปริญญา", en: "GRADUATION", pricingId: "pkg-graduation", cover: "assets/images/albums/grad-motion/03.jpg", position: "center 30%", intro: "ภาพรับปริญญา ครบทุกภาพในอัลบั้ม" },
@@ -305,9 +306,9 @@ window.PORTFOLIO_CONFIG = {
     {
       id: "snaps-grad-motion",
       category: "photo",
-      type: "graduation",
-      categoryLabel: "รับปริญญา",
-      title: "รับปริญญา",
+      type: "grad-extra",
+      categoryLabel: "นอกรอบรับปริญญา",
+      title: "นอกรอบรับปริญญา ม.วลัยลักษณ์",
       subtitle: "snaps_dash",
       year: "2026",
       layoutSpan: "col-4",
@@ -318,7 +319,7 @@ window.PORTFOLIO_CONFIG = {
       externalUrl: "https://www.instagram.com/snaps_dash/p/DfrJF-emXb3/",
       externalLabel: "ดูโพสต์บน IG",
       ctaType: "booking",
-      ctaLabel: "จองคิวรับปริญญา"
+      ctaLabel: "จองคิวนอกรอบรับปริญญา"
     },
 
     // --- รับหมวก ---

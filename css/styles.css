@@ -3013,14 +3013,11 @@ a.work-card:focus-visible,
     font-size: 0.76rem;
   }
 }
-.work-card.type-card-web .work-media {
-  aspect-ratio: 16 / 5;
-}
 @media (max-width: 1024px) {
   .work-card.type-card-web {
-    grid-column: span 1;
+    grid-column: 1 / -1;
   }
   .work-card.type-card-web .work-media {
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 16 / 9;
   }
 }
