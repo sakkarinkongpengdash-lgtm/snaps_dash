@@ -3,47 +3,47 @@
   "redirects": [
     {
       "source": "/graduation",
-      "destination": "/work?type=graduation",
+      "destination": "/?type=graduation",
       "permanent": false
     },
     {
       "source": "/cap",
-      "destination": "/work?type=cap",
+      "destination": "/?type=cap",
       "permanent": false
     },
     {
       "source": "/gown",
-      "destination": "/work?type=gown",
+      "destination": "/?type=gown",
       "permanent": false
     },
     {
       "source": "/couple",
-      "destination": "/work?type=couple",
-      "permanent": false
-    },
-    {
-      "source": "/portfolio",
-      "destination": "/work?type=portfolio",
-      "permanent": false
-    },
-    {
-      "source": "/family",
-      "destination": "/work?type=family",
-      "permanent": false
-    },
-    {
-      "source": "/video",
-      "destination": "/work?type=video",
-      "permanent": false
-    },
-    {
-      "source": "/web",
-      "destination": "/work?type=web",
+      "destination": "/?type=couple",
       "permanent": false
     },
     {
       "source": "/profile",
-      "destination": "/work?type=profile",
+      "destination": "/?type=profile",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/?type=portfolio",
+      "permanent": false
+    },
+    {
+      "source": "/family",
+      "destination": "/?type=family",
+      "permanent": false
+    },
+    {
+      "source": "/video",
+      "destination": "/?type=video",
+      "permanent": false
+    },
+    {
+      "source": "/web",
+      "destination": "/",
       "permanent": false
     }
   ]
