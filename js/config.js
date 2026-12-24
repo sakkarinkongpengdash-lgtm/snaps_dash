@@ -51,14 +51,14 @@ window.SITE = {
   //  from = แสดงคำว่า "เริ่มต้น", to = ราคาสูงสุดของช่วง
   prices: [
     {
-      id: "cap", photo: "cap-bcn/04", label: "รับหมวกพยาบาล",
+      id: "cap", label: "รับหมวกพยาบาล",
       options: [
         { label: "ครึ่งวัน (4 ชั่วโมง)", price: 4500 },
         { label: "ครึ่งวัน (4–6 ชั่วโมง)", price: 4500, to: 6000 }
       ]
     },
     {
-      id: "grad-day", photo: "grad-motion/01", label: "รับปริญญา วันจริง",
+      id: "grad-day", label: "รับปริญญา วันจริง",
       options: [
         { label: "3 ชั่วโมง", price: 4500 },
         { label: "ครึ่งวัน (4 ชั่วโมง)", price: 5000, from: true },
@@ -66,7 +66,7 @@ window.SITE = {
       ]
     },
     {
-      id: "grad-extra", photo: "grad-steps/06", label: "รับปริญญา นอกรอบ",
+      id: "grad-extra", label: "รับปริญญา นอกรอบ",
       options: [
         { label: "1 ชั่วโมง", price: 1500 },
         { label: "2 ชั่วโมง", price: 3000 },
@@ -75,7 +75,7 @@ window.SITE = {
       ]
     },
     {
-      id: "gown", photo: "portrait-wu/01", label: "รับกาวน์ / รับเสื้อ",
+      id: "gown", label: "รับกาวน์ / รับเสื้อ",
       options: [
         { label: "นอกรอบ 1 ชั่วโมง", price: 1500 },
         { label: "นอกรอบ 2 ชั่วโมง", price: 3000 },
@@ -83,7 +83,7 @@ window.SITE = {
       ]
     },
     {
-      id: "portfolio", photo: "uniform-freshy/01", label: "พอร์ตโฟลิโอ / โปรไฟล์",
+      id: "portfolio", label: "พอร์ตโฟลิโอ / โปรไฟล์",
       options: [
         { label: "1 ชั่วโมง", price: 1500 },
         { label: "2 ชั่วโมง", price: 2800 },
@@ -91,7 +91,7 @@ window.SITE = {
       ]
     },
     {
-      id: "couple-family", photo: "colonial/01", label: "รูปคู่ / ครอบครัว",
+      id: "couple-family", label: "รูปคู่ / ครอบครัว",
       options: [
         { label: "1 ชั่วโมง", price: 1500 },
         { label: "2 ชั่วโมง", price: 2800 },
@@ -99,7 +99,7 @@ window.SITE = {
       ]
     },
     {
-      id: "video", photo: "../video/ngai-amarapiprai", label: "วิดีโอ",
+      id: "video", label: "วิดีโอ",
       options: [
         { label: "คลิปสั้น", price: 1500, from: true },
         { label: "อีเวนต์ / ไฮไลต์พร้อมทีม", price: 4500, from: true }

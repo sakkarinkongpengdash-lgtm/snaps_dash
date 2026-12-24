@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>snaps_dash | แด็ส ศักรินทร์ คงเพ็ง ช่างภาพนครศรีธรรมราช</title>
   <meta name="description" content="แด็ส (ศักรินทร์ คงเพ็ง) ช่างภาพนครศรีธรรมราช รับถ่ายรับปริญญา รับหมวกพยาบาล รับกาวน์ รูปคู่ Profile และครอบครัว ดูผลงาน ราคา และเช็กคิวว่างได้ในเว็บ" />
-  <meta name="theme-color" content="#fcf9f4" />
+  <meta name="theme-color" content="#ffffff" />
   <meta property="og:title" content="snaps_dash | แด็ส ศักรินทร์ คงเพ็ง ช่างภาพนครศรีธรรมราช" />
   <meta property="og:description" content="แด็ส (ศักรินทร์ คงเพ็ง) ช่างภาพนครศรีธรรมราช รับถ่ายรับปริญญา รับหมวกพยาบาล รับกาวน์ รูปคู่ Profile และครอบครัว ดูผลงาน ราคา และเช็กคิวว่างได้ในเว็บ" />
   <meta property="og:image" content="https://snapsdash.vercel.app/assets/images/albums/train/01.jpg" />
   <meta property="og:type" content="website" />
   <link rel="preload" href="assets/fonts/plex-looped-thai-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/styles.css?v=20261224c" />
+  <link rel="stylesheet" href="css/styles.css?v=20261224e" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "ศักรินทร์ คงเพ็ง", "alternateName": ["แด็ส", "Sakkarin Dash", "snaps_dash"], "jobTitle": "ช่างภาพ", "url": "https://snapsdash.vercel.app/", "sameAs": ["https://www.instagram.com/snaps_dash/", "https://www.instagram.com/thatlove_frame/", "https://www.instagram.com/ngai_stu/"]}</script>
 </head>
 <body>
@@ -29,6 +29,7 @@
   </header>
 
   <main>
+    <section class="hero">
     <div class="hero-photos">
       <img src="assets/images/albums/colonial/01.jpg" alt="คู่รักในชุดนักเรียนยืนจับมือกัน" />
       <img class="lead" src="assets/images/albums/train/01.jpg" alt="คู่รักนั่งพิงกันริมหน้าต่างรถไฟ" fetchpriority="high" />
@@ -44,9 +45,10 @@
         </div>
       </div>
     </div>
+    </section>
 
-    <section class="wrap">
-      <h2>อยากถ่ายงานอะไร</h2>
+    <section>
+      <h2 class="wrap bar-title">อยากถ่ายงานอะไร</h2>
       <div class="tiles" id="types"></div>
     </section>
 
@@ -54,17 +56,17 @@
       <div class="wrap">
         <h2>จองง่าย ๆ 3 ขั้น</h2>
         <ol>
-          <li><div><h3>เช็กวันว่าง</h3><p>เปิด<a class="back" style="padding:0" data-booking target="_blank" rel="noopener">ปฏิทินคิว</a> ดูว่าวันที่อยากถ่ายว่างไหม</p></div></li>
-          <li><div><h3>ทักมาคุยกัน</h3><p>บอกงาน วัน และสถานที่ ทาง LINE หรือโทรมาก็ได้</p></div></li>
+          <li><div><h3>เช็กวันว่าง</h3><p>เปิด<a class="link" data-booking target="_blank" rel="noopener">ปฏิทินคิว</a> ดูว่าวันที่อยากถ่ายว่างไหม</p></div></li>
+          <li><div><h3>ทักมาคุยกัน</h3><p>บอกงาน วัน และสถานที่ ทาง LINE หรือ<span class="nb">โทรมาก็ได้</span></p></div></li>
           <li><div><h3>ถ่ายแล้วรับรูป</h3><p>ช่วยบอกท่าให้ แต่งสีให้ทุกภาพ แล้วส่ง<span class="nb">ไฟล์คมชัด</span>ให้</p></div></li>
         </ol>
       </div>
     </section>
 
-    <section class="wrap about">
+    <section class="about">
       <img src="assets/images/albums/family-home/01.jpg" alt="ครอบครัวกอดกันในวันรับกาวน์" loading="lazy" />
-      <div>
-        <h2>ไม่ว่ากี่ปีผ่านไป ลูกค้ากลับมาดูรูปแล้วยังยิ้มได้</h2>
+      <div class="about-text">
+        <h2><span class="nb">ไม่ว่ากี่ปีผ่านไป</span> <span class="nb">กลับมาดูรูปแล้วยังยิ้มได้</span></h2>
         <p>สวัสดีครับ ผมชื่อแด็ส ศักรินทร์ คงเพ็ง ผมตั้งใจถ่ายทุกงานด้วยความคิดนี้ เน้นเก็บช่วงเวลาจริงของวัน และช่วยไกด์ท่าให้แบบเป็นกันเอง</p>
         <p>อยู่แถว ม.วลัยลักษณ์ นครศรีธรรมราช รับงานทั่วไทย</p>
       </div>
@@ -72,6 +74,7 @@
 
     <section class="wrap contact" id="contact">
       <h2>ติดต่อ</h2>
+      <div>
       <div class="btns">
         <a class="btn btn-main" data-line target="_blank" rel="noopener">ทัก LINE</a>
         <a class="btn" href="tel:0918211054">โทร 091-821-1054</a>
@@ -82,13 +85,14 @@
         <li><a href="https://www.instagram.com/thatlove_frame/" target="_blank" rel="noopener">Instagram รูปคู่: thatlove_frame</a></li>
         <li><a href="https://www.instagram.com/ngai_stu/" target="_blank" rel="noopener">Instagram วิดีโอ: ngai_stu</a></li>
       </ul>
+      </div>
     </section>
   </main>
 
   <footer class="foot">
     <div class="wrap">
       <p>snaps_dash โดย แด็ส ศักรินทร์ คงเพ็ง</p>
-      <p>เว็บนี้แด็สทำเอง สนใจให้ทำเว็บ <a class="nb" data-line target="_blank" rel="noopener">ทัก LINE</a></p>
+      <p>เว็บนี้แด็สทำเอง สนใจให้ทำเว็บ <a class="nb link" data-line target="_blank" rel="noopener">ทัก LINE</a></p>
     </div>
   </footer>
 
@@ -97,7 +101,7 @@
     <a class="btn" data-booking target="_blank" rel="noopener">เช็กวันว่าง</a>
   </div>
 
-  <script src="js/config.js?v=20261224c"></script>
-  <script src="js/app.js?v=20261224c"></script>
+  <script src="js/config.js?v=20261224e"></script>
+  <script src="js/app.js?v=20261224e"></script>
 </body>
 </html>

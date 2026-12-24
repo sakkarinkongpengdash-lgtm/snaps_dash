@@ -23,9 +23,9 @@
   function tile(href, photo, focus, title, note, video) {
     const img = el("img", { alt: "", loading: "lazy", src: photo });
     img.style.objectPosition = focus;
-    const pic = el("div", { className: "pic" }, img);
-    if (video) pic.append(el("span", { className: "play" }));
-    return el("a", { className: "tile", href }, pic, el("h3", {}, title), el("p", {}, note));
+    const a = el("a", { className: "tile", href }, img, el("div", {}, el("h3", {}, title), el("p", {}, note)));
+    if (video) a.append(el("span", { className: "play" }));
+    return a;
   }
   const albumTile = (a) => tile(`work.html?job=${a.id}`, coverOf(a), a.focus, a.title, a.video ? "วิดีโอ" : `${a.photos} ภาพ`, a.video);
 
@@ -45,21 +45,33 @@
   if ($("prices")) prices();
   if ($("workPage")) {
     const album = S.albums.find((a) => a.id === params.get("job"));
-    album ? albumPage(album) : listPage(S.types.find((t) => t.id === params.get("type")));
+    const type = S.types.find((t) => t.id === params.get("type"));
+    if (album) albumPage(album);
+    else if (type && albumsOf(type.id).length === 1) location.replace(`work.html?job=${albumsOf(type.id)[0].id}`);
+    else listPage(type);
   }
 
   /* ---------- รวมผลงาน ---------- */
   function listPage(type) {
-    $("title").textContent = type ? type.label : "ผลงานทั้งหมด";
-    document.title = `${$("title").textContent} | snaps_dash ช่างภาพนครศรีธรรมราช`;
-    $("meta").textContent = "กดที่รูปเพื่อดูทั้งอัลบั้ม";
-    $("back").href = type ? "work.html" : "index.html";
-    $("back").textContent = type ? "ดูผลงานทั้งหมด" : "กลับหน้าแรก";
-    $("content").append(
-      ...(type ? [type] : S.types).map((t) =>
-        el("section", { className: "group" }, ...(type ? [] : [el("h2", {}, t.label)]), el("div", { className: "tiles" }, ...albumsOf(t.id).map(albumTile)))
-      )
+    const name = type ? type.label : "ผลงานทั้งหมด";
+    document.title = `${name} | snaps_dash ช่างภาพนครศรีธรรมราช`;
+    $("kinds").hidden = false;
+    $("kinds").append(
+      ...[{ label: "ทั้งหมด" }, ...S.types].map((t) => {
+        const a = el("a", { href: t.id ? `work.html?type=${t.id}` : "work.html" }, t.label);
+        if (t.id === (type && type.id)) a.setAttribute("aria-current", "page");
+        return a;
+      })
     );
+    const now = $("kinds").querySelector("[aria-current]");
+    $("kinds").scrollLeft = now.offsetLeft - 60;
+
+    // จัดจำนวนคอลัมน์ตามจำนวนงาน ให้แถวเต็มพอดีไม่มีช่องโหว่
+    const list = type ? albumsOf(type.id) : S.albums;
+    const n = list.length;
+    const grid = el("div", { className: `tiles${n % 2 ? " odd" : ""}${type ? "" : " all"}${n === 2 ? " two" : ""}` }, ...list.map(albumTile));
+    if (type) grid.style.setProperty("--cols", n > 5 ? 4 : n);
+    $("content").append(el("h1", { className: "sr" }, name), grid);
     if (type) ask(type);
   }
 
@@ -71,12 +83,13 @@
   /* ---------- อัลบั้ม ---------- */
   function albumPage(a) {
     const type = S.types.find((t) => t.id === a.type);
+    $("albumHead").hidden = false;
     const same = albumsOf(a.type).filter((x) => x !== a);
     document.title = `${a.title} | snaps_dash ช่างภาพนครศรีธรรมราช`;
     $("title").textContent = a.title;
     $("meta").textContent = a.video ? "กดเล่นเพื่อดูวิดีโอ" : `${a.photos} ภาพ กดที่รูปเพื่อดูเต็มจอ`;
     $("back").href = same.length ? `work.html?type=${type.id}` : "work.html";
-    $("back").textContent = same.length ? `กลับไปงาน${type.label}` : "ดูผลงานทั้งหมด";
+    $("back").textContent = same.length ? `‹ งาน${type.label}ทั้งหมด` : "‹ ผลงานทั้งหมด";
     if (a.video) {
       $("content").append(el("video", { className: "clip", src: a.video, poster: coverOf(a), controls: true, playsInline: true, preload: "none" }));
     } else {
@@ -163,7 +176,7 @@
         el(
           "section",
           { className: "price" },
-          el("div", { className: "price-name" }, el("img", { alt: "", loading: "lazy", src: `assets/images/albums/${j.photo}.jpg` }), el("h2", {}, j.label)),
+          el("h2", {}, j.label),
           el(
             "table",
             {},

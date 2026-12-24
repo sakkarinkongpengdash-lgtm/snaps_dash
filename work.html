@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>ผลงาน | snaps_dash ช่างภาพนครศรีธรรมราช</title>
   <meta name="description" content="อัลบั้มผลงานถ่ายภาพของ snaps_dash แยกเป็นงาน ๆ" />
-  <meta name="theme-color" content="#fcf9f4" />
+  <meta name="theme-color" content="#ffffff" />
   <meta property="og:title" content="ผลงาน | snaps_dash ช่างภาพนครศรีธรรมราช" />
   <meta property="og:description" content="อัลบั้มผลงานถ่ายภาพของ snaps_dash แยกเป็นงาน ๆ" />
   <meta property="og:image" content="https://snapsdash.vercel.app/assets/images/albums/train/01.jpg" />
   <meta property="og:type" content="website" />
   <link rel="preload" href="assets/fonts/plex-looped-thai-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/styles.css?v=20261224c" />
+  <link rel="stylesheet" href="css/styles.css?v=20261224e" />
 </head>
 <body>
   <header class="head">
@@ -27,15 +27,16 @@
     </div>
   </header>
 
-  <main class="wrap" id="workPage">
-    <a class="back" id="back" href="index.html"></a>
-    <div class="page-head">
+  <main id="workPage">
+    <nav class="kinds" id="kinds" aria-label="ประเภทงาน" hidden></nav>
+    <div class="wrap page-head" id="albumHead" hidden>
+      <a class="back link" id="back" href="work.html"></a>
       <h1 id="title"></h1>
       <p class="soft" id="meta"></p>
     </div>
     <div id="content"></div>
 
-    <section class="ask" id="ask" hidden>
+    <section class="wrap ask" id="ask" hidden>
       <h2>อยากได้งานแบบนี้</h2>
       <p id="askPrice"></p>
       <div class="btns">
@@ -44,8 +45,8 @@
       </div>
     </section>
 
-    <section class="more" id="more" hidden>
-      <h2>ดูงานอื่นต่อ</h2>
+    <section id="more" hidden>
+      <h2 class="wrap bar-title">ดูงานอื่นต่อ</h2>
       <div class="tiles" id="moreTiles"></div>
     </section>
   </main>
@@ -53,19 +54,19 @@
   <dialog class="viewer" id="viewer" aria-label="ดูภาพเต็มจอ">
     <header>
       <span id="count" aria-live="polite"></span>
-      <button class="btn" type="button" id="close">ปิด</button>
+      <button type="button" id="close">ปิด</button>
     </header>
     <div class="strip" id="strip"></div>
     <footer>
       <button class="btn" type="button" id="prev">ก่อนหน้า</button>
-      <button class="btn" type="button" id="next">ถัดไป</button>
+      <button class="btn btn-main" type="button" id="next">ถัดไป</button>
     </footer>
   </dialog>
 
   <footer class="foot">
     <div class="wrap">
       <p>snaps_dash โดย แด็ส ศักรินทร์ คงเพ็ง</p>
-      <p>เว็บนี้แด็สทำเอง สนใจให้ทำเว็บ <a class="nb" data-line target="_blank" rel="noopener">ทัก LINE</a></p>
+      <p>เว็บนี้แด็สทำเอง สนใจให้ทำเว็บ <a class="nb link" data-line target="_blank" rel="noopener">ทัก LINE</a></p>
     </div>
   </footer>
 
@@ -74,8 +75,8 @@
     <a class="btn" data-booking target="_blank" rel="noopener">เช็กวันว่าง</a>
   </div>
 
-  <script src="js/config.js?v=20261224c"></script>
-  <script src="js/sizes.js?v=20261224c"></script>
-  <script src="js/app.js?v=20261224c"></script>
+  <script src="js/config.js?v=20261224e"></script>
+  <script src="js/sizes.js?v=20261224e"></script>
+  <script src="js/app.js?v=20261224e"></script>
 </body>
 </html>
