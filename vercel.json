@@ -45,6 +45,11 @@
       "source": "/web",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "destination": "/a",
+      "permanent": false
     }
   ]
 }
