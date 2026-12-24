@@ -3,42 +3,42 @@
   "redirects": [
     {
       "source": "/graduation",
-      "destination": "/?type=graduation",
+      "destination": "/work?type=graduation",
       "permanent": false
     },
     {
       "source": "/cap",
-      "destination": "/?type=cap",
+      "destination": "/work?type=cap",
       "permanent": false
     },
     {
       "source": "/gown",
-      "destination": "/?type=gown",
+      "destination": "/work?type=gown",
       "permanent": false
     },
     {
       "source": "/couple",
-      "destination": "/?type=couple",
+      "destination": "/work?type=couple",
       "permanent": false
     },
     {
       "source": "/profile",
-      "destination": "/?type=profile",
+      "destination": "/work?type=profile",
       "permanent": false
     },
     {
       "source": "/portfolio",
-      "destination": "/?type=portfolio",
+      "destination": "/work?type=portfolio",
       "permanent": false
     },
     {
       "source": "/family",
-      "destination": "/?type=family",
+      "destination": "/work?type=family",
       "permanent": false
     },
     {
       "source": "/video",
-      "destination": "/?type=video",
+      "destination": "/work?type=video",
       "permanent": false
     },
     {

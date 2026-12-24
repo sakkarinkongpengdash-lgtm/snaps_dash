@@ -5,87 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>ราคาถ่ายภาพ | snaps_dash ช่างภาพนครศรีธรรมราช</title>
   <meta name="description" content="ราคาถ่ายรับปริญญา รับหมวกพยาบาล รับกาวน์ รูปคู่ Portfolio ครอบครัว และวิดีโอ คำนวณราคาได้ทันที" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#fcf9f4" />
   <meta property="og:title" content="ราคาถ่ายภาพ | snaps_dash ช่างภาพนครศรีธรรมราช" />
   <meta property="og:description" content="ราคาถ่ายรับปริญญา รับหมวกพยาบาล รับกาวน์ รูปคู่ Portfolio ครอบครัว และวิดีโอ คำนวณราคาได้ทันที" />
   <meta property="og:image" content="https://snapsdash.vercel.app/assets/images/albums/train/01.jpg" />
   <meta property="og:type" content="website" />
-  <link rel="preload" href="assets/fonts/anuphan-thai.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/plex-looped-thai-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/styles.css?v=20261224a" />
+  <link rel="stylesheet" href="css/styles.css?v=20261224c" />
 </head>
 <body>
   <header class="head">
     <div class="wrap">
       <a class="brand" href="index.html">snaps_dash</a>
       <nav aria-label="เมนูหลัก">
-        <a href="index.html#works">ผลงาน</a>
+        <a href="work.html">ผลงาน</a>
         <a href="pricing.html" aria-current="page">ราคา</a>
         <a href="index.html#contact">ติดต่อ</a>
       </nav>
-      <a class="btn btn-main" data-booking target="_blank" rel="noopener">เช็กคิวว่าง</a>
+      <a class="btn btn-main" data-line target="_blank" rel="noopener">ทัก LINE</a>
     </div>
   </header>
 
-  <main class="price-page">
-    <div class="wrap">
+  <main class="wrap">
+    <div class="page-head" style="padding-top:28px">
       <h1>ราคา</h1>
-      <p>เลือกงานกับเวลา แล้วดูราคาประเมินได้เลย</p>
-
-      <div class="calc" id="calc">
-        <div>
-          <fieldset><legend>ถ่ายงานอะไร</legend><div class="choices" id="jobs"></div></fieldset>
-          <fieldset><legend>นานแค่ไหน</legend><div class="choices" id="times"></div></fieldset>
-          <fieldset><legend>ที่ไหน</legend><div class="choices" id="places"></div></fieldset>
-          <fieldset id="split">
-            <legend>หารกับเพื่อนกี่คน</legend>
-            <div class="people">
-              <button type="button" id="less" aria-label="ลดจำนวนคน">−</button>
-              <output id="people">1 คน</output>
-              <button type="button" id="more" aria-label="เพิ่มจำนวนคน">+</button>
-            </div>
-          </fieldset>
-        </div>
-        <div class="sum">
-          <p id="sumWhat"></p>
-          <p class="sum-price" id="sumPrice" aria-live="polite"></p>
-          <p class="sum-each" id="sumEach"></p>
-          <small>เป็นราคาประเมิน อาจมีค่าเดินทางเพิ่มตามสถานที่ ทักมาถามก่อนได้ครับ</small>
-          <a class="btn btn-main" data-booking target="_blank" rel="noopener">เช็กคิวว่าง</a>
-          <button class="btn" type="button" id="copy">คัดลอกสรุปไปส่งใน LINE</button>
-          <p class="copied" id="copied" role="status"></p>
-        </div>
-      </div>
-
-      <section class="includes">
-        <h2>ทุกงานถ่ายภาพได้อะไรบ้าง</h2>
-        <ul>
-          <li>ช่วยไกด์ท่าโพส และเก็บโมเมนต์จริงระหว่างวัน</li>
-          <li>แต่งสีคุมโทนทุกภาพ</li>
-          <li>ส่งไฟล์ความละเอียดสูง</li>
-        </ul>
-      </section>
-
-      <section class="table">
-        <h2>ราคาทั้งหมด</h2>
-        <table><tbody id="rates"></tbody></table>
-      </section>
+      <p class="soft">ราคาอาจเปลี่ยนตามรายละเอียดงาน ทักมาถามก่อนได้ครับ</p>
     </div>
+    <div id="prices"></div>
+    <section class="notes">
+      <h2>ควรรู้ก่อนจอง</h2>
+      <ul>
+        <li>งานถ่ายภาพทุกงาน แต่งสีให้ทุกภาพ และส่งไฟล์ความละเอียดสูง</li>
+        <li>งานนอกรอบ รูปคู่ และพอร์ตโฟลิโอ หารกับเพื่อนได้</li>
+        <li>อาจมีค่าเดินทางเพิ่มตามสถานที่</li>
+      </ul>
+    </section>
   </main>
 
   <footer class="foot">
     <div class="wrap">
-      <p>snaps_dash โดย แด็ส (ศักรินทร์ คงเพ็ง)</p>
-      <p>เว็บนี้และระบบจองคิวแด็สทำเอง สนใจให้ทำเว็บ <a class="keep" data-line target="_blank" rel="noopener">ทัก LINE</a></p>
+      <p>snaps_dash โดย แด็ส ศักรินทร์ คงเพ็ง</p>
+      <p>เว็บนี้แด็สทำเอง สนใจให้ทำเว็บ <a class="nb" data-line target="_blank" rel="noopener">ทัก LINE</a></p>
     </div>
   </footer>
 
   <div class="bar">
-    <b id="barPrice"></b>
-    <a class="btn btn-main" data-booking target="_blank" rel="noopener">เช็กคิวว่าง</a>
+    <a class="btn btn-main" data-line target="_blank" rel="noopener">ทัก LINE</a>
+    <a class="btn" data-booking target="_blank" rel="noopener">เช็กวันว่าง</a>
   </div>
 
-  <script src="js/config.js?v=20261224a"></script>
-  <script src="js/app.js?v=20261224a"></script>
+  <script src="js/config.js?v=20261224c"></script>
+  <script src="js/app.js?v=20261224c"></script>
 </body>
 </html>
