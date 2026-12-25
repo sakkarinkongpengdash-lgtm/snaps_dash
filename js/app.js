@@ -19,13 +19,16 @@
     return node;
   }
 
+  // หน้าของแต่ละประเภทและแต่ละงานสร้างไว้แล้วด้วย tools/build.mjs
+  const jobUrl = (a) => `/job/${a.id}`;
+  const typeUrl = (t) => `/${t.id}`;
   const framesOf = (a) => (a.video ? [a.cover] : a.frames.map((n) => src(a.folder, n)));
   const from = (t) => `เริ่มต้น ${baht(t.from)} บาท`;
 
   // ฉากหนึ่งฉาก: คอมเห็น 3 เฟรมเรียงกัน มือถือตัดสลับทีละเฟรมเหมือนตัดต่อหนัง
-  function fillFrames(box, list, name) {
+  function fillFrames(box, list, name, first = false) {
     box.classList.toggle("few", list.length < 3);
-    box.append(...list.map((s, i) => el("img", { src: s, alt: i ? "" : name, loading: "lazy" })));
+    box.append(...list.map((s, i) => el("img", { loading: first ? "eager" : "lazy", src: s, alt: i ? "" : name })));
     const lead = list.length === 3 ? 1 : 0;
     box.children[lead].classList.add("on");
     if (list.length > 1) cutter.observe(box);
@@ -48,7 +51,7 @@
     fillFrames(box, list, `ตัวอย่างงาน ${name}`);
     return el("a", { className: "scene", href }, box, el("div", { className: "sub" }, el("h2", {}, name), el("p", {}, note), el("span", { className: "go" }, action)));
   }
-  const albumScene = (a) => scene(`work.html?job=${a.id}`, framesOf(a), a.title, a.video ? "วิดีโอ" : `${a.photos} ภาพ`, a.video ? "ดูคลิป" : "ดูทั้งอัลบั้ม");
+  const albumScene = (a) => scene(jobUrl(a), framesOf(a), a.title, a.video ? "วิดีโอ" : `${a.photos} ภาพ`, a.video ? "ดูคลิป" : "ดูทั้งอัลบั้ม");
 
   document.querySelectorAll("[data-booking]").forEach((a) => (a.href = S.booking));
   document.querySelectorAll("[data-line]").forEach((a) => (a.href = S.line));
@@ -62,11 +65,11 @@
   /* ---------- หน้าแรก ---------- */
   function home() {
     const pic = (f) => `assets/images/albums/${f}.jpg`;
-    fillFrames(document.querySelector("#opening .frames"), S.opening.map(pic), "คู่รักนั่งพิงกันริมหน้าต่างรถไฟ");
+    fillFrames(document.querySelector("#opening .frames"), S.opening.map(pic), "คู่รักนั่งพิงกันริมหน้าต่างรถไฟ", true);
     S.types.forEach((t) => {
       // ประเภทที่มีงานเดียว กดแล้วเข้าอัลบั้มเลย
       const list = albumsOf(t.id);
-      const href = list.length === 1 ? `work.html?job=${list[0].id}` : `work.html?type=${t.id}`;
+      const href = list.length === 1 ? jobUrl(list[0]) : typeUrl(t);
       $("works").append(el("a", { href }, t.label));
       const s = scene(href, t.frames.map(pic), t.label, from(t), "ดูผลงาน");
       if (t.id === "video") s.classList.add("stage");
@@ -81,17 +84,18 @@
 
   /* ---------- หน้าผลงาน ---------- */
   function work() {
-    const album = S.albums.find((a) => a.id === params.get("job"));
-    const type = S.types.find((t) => t.id === (album ? album.type : (params.get("type") || "").replace("portfolio", "profile")));
+    const page = document.body.dataset;
+    const album = S.albums.find((a) => a.id === (page.job || params.get("job")));
+    const type = S.types.find((t) => t.id === (album ? album.type : (page.type || params.get("type") || "").replace("portfolio", "profile")));
     const list = type ? albumsOf(type.id) : [];
     if (!type) return location.replace("index.html#works");
-    if (!album && list.length === 1) return location.replace(`work.html?job=${list[0].id}`);
+    if (!album && list.length === 1) return location.replace(jobUrl(list[0]));
 
     const name = album ? album.title : type.label;
     document.title = `${name} | snaps_dash ช่างภาพนครศรีธรรมราช`;
     $("title").textContent = name;
     const up = album && list.length > 1;
-    $("back").href = up ? `work.html?type=${type.id}` : "index.html#works";
+    $("back").href = up ? typeUrl(type) : "index.html#works";
     $("back").textContent = up ? `กลับไปงาน${type.label}` : "กลับไปเลือกงาน";
     $("askPrice").textContent = `งาน${type.label} ${from(type)}`;
 

@@ -2,43 +2,44 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/graduation",
-      "destination": "/work?type=graduation",
+      "source": "/work",
+      "has": [
+        {
+          "type": "query",
+          "key": "job",
+          "value": "(?<job>[a-z0-9-]+)"
+        }
+      ],
+      "destination": "/job/:job",
       "permanent": false
     },
     {
-      "source": "/cap",
-      "destination": "/work?type=cap",
+      "source": "/work",
+      "has": [
+        {
+          "type": "query",
+          "key": "type",
+          "value": "portfolio"
+        }
+      ],
+      "destination": "/profile",
       "permanent": false
     },
     {
-      "source": "/gown",
-      "destination": "/work?type=gown",
-      "permanent": false
-    },
-    {
-      "source": "/couple",
-      "destination": "/work?type=couple",
-      "permanent": false
-    },
-    {
-      "source": "/profile",
-      "destination": "/work?type=profile",
-      "permanent": false
-    },
-    {
-      "source": "/family",
-      "destination": "/work?type=family",
-      "permanent": false
-    },
-    {
-      "source": "/video",
-      "destination": "/work?type=video",
+      "source": "/work",
+      "has": [
+        {
+          "type": "query",
+          "key": "type",
+          "value": "(?<type>[a-z]+)"
+        }
+      ],
+      "destination": "/:type",
       "permanent": false
     },
     {
       "source": "/portfolio",
-      "destination": "/work?type=profile",
+      "destination": "/profile",
       "permanent": false
     },
     {
@@ -50,6 +51,17 @@
       "source": "/web",
       "destination": "/",
       "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     }
   ]
 }
