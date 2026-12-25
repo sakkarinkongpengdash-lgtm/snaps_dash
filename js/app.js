@@ -5,7 +5,6 @@
   const params = new URLSearchParams(location.search);
   const albumsOf = (type) => S.albums.filter((a) => a.type === type);
   const src = (folder, n) => `assets/images/albums/${folder}/${String(n).padStart(2, "0")}.jpg`;
-  const coverOf = (a) => a.cover || src(a.folder, a.coverPhoto || 1);
   const baht = (n) => n.toLocaleString("en-US");
   const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
 
@@ -20,46 +19,63 @@
     return node;
   }
 
-  function card(href, photo, focus, title, note) {
-    const img = el("img", { alt: "", loading: "lazy", src: photo });
-    img.style.objectPosition = focus;
-    return el("a", { className: "card", href }, img, el("div", {}, el("h3", {}, title), el("p", {}, note)));
-  }
-  const clip = (a) => el("a", { className: "clip", href: `work.html?job=${a.id}` }, el("div", { className: "clip-pic" }, el("img", { alt: "", loading: "lazy", src: a.cover }), el("span", {}, "ดูคลิป")), el("h3", {}, a.title));
+  const framesOf = (a) => (a.video ? [a.cover] : a.frames.map((n) => src(a.folder, n)));
   const from = (t) => `เริ่มต้น ${baht(t.from)} บาท`;
+
+  // ฉากหนึ่งฉาก: คอมเห็น 3 เฟรมเรียงกัน มือถือตัดสลับทีละเฟรมเหมือนตัดต่อหนัง
+  function fillFrames(box, list, name) {
+    box.classList.toggle("few", list.length < 3);
+    box.append(...list.map((s, i) => el("img", { src: s, alt: i ? "" : name, loading: "lazy" })));
+    const lead = list.length === 3 ? 1 : 0;
+    box.children[lead].classList.add("on");
+    if (list.length > 1) cutter.observe(box);
+  }
+  const showing = new Set();
+  const cutter = new IntersectionObserver((seen) => seen.forEach((s) => showing[s.isIntersecting ? "add" : "delete"](s.target)), { threshold: 0.6 });
+  if (smooth === "smooth") {
+    setInterval(() => {
+      showing.forEach((box) => {
+        const now = box.querySelector(".on");
+        const next = now.nextElementSibling || box.firstElementChild;
+        if (!next.complete) return;
+        now.classList.remove("on");
+        next.classList.add("on");
+      });
+    }, 2400);
+  }
+  function scene(href, list, name, note, action) {
+    const box = el("div", { className: "frames" });
+    fillFrames(box, list, `ตัวอย่างงาน ${name}`);
+    return el("a", { className: "scene", href }, box, el("div", { className: "sub" }, el("h2", {}, name), el("p", {}, note), el("span", { className: "go" }, action)));
+  }
+  const albumScene = (a) => scene(`work.html?job=${a.id}`, framesOf(a), a.title, a.video ? "วิดีโอ" : `${a.photos} ภาพ`, a.video ? "ดูคลิป" : "ดูทั้งอัลบั้ม");
 
   document.querySelectorAll("[data-booking]").forEach((a) => (a.href = S.booking));
   document.querySelectorAll("[data-line]").forEach((a) => (a.href = S.line));
 
-  if ($("types")) home();
+  // ตัวเลือกโทนสีสำหรับพรีวิว: ?look=earth หรือ ?look=cinema
+  if (params.get("look")) document.cookie = `look=${params.get("look")}; path=/`;
+
+  if ($("scenes")) home();
   if ($("workPage")) work();
 
   /* ---------- หน้าแรก ---------- */
   function home() {
-    $("types").append(
-      ...S.types
-        .filter((t) => t.photo)
-        .map((t) => {
-          // ประเภทที่มีงานเดียว กดแล้วเข้าอัลบั้มเลย
-          const list = albumsOf(t.id);
-          const href = list.length === 1 ? `work.html?job=${list[0].id}` : `work.html?type=${t.id}`;
-          return card(href, `assets/images/albums/${t.photo}.jpg`, t.focus, t.label, from(t));
-        })
-    );
-    $("clips").append(...albumsOf("video").map(clip));
+    const pic = (f) => `assets/images/albums/${f}.jpg`;
+    fillFrames(document.querySelector("#opening .frames"), S.opening.map(pic), "คู่รักนั่งพิงกันริมหน้าต่างรถไฟ");
+    S.types.forEach((t) => {
+      // ประเภทที่มีงานเดียว กดแล้วเข้าอัลบั้มเลย
+      const list = albumsOf(t.id);
+      const href = list.length === 1 ? `work.html?job=${list[0].id}` : `work.html?type=${t.id}`;
+      $("works").append(el("a", { href }, t.label));
+      const s = scene(href, t.frames.map(pic), t.label, from(t), "ดูผลงาน");
+      if (t.id === "video") s.classList.add("stage");
+      $("scenes").append(s);
+    });
 
     const range = (o) => `${o.from ? "เริ่มต้น " : ""}${baht(o.price)}${o.to ? `–${baht(o.to)}` : ""} บาท`;
-    $("rates").append(
-      ...S.prices.map((j) =>
-        el(
-          "details",
-          {},
-          el("summary", {}, el("b", {}, j.label), el("span", {}, `เริ่มต้น ${baht(j.options[0].price)}`)),
-          el("table", {}, el("tbody", {}, ...j.options.map((o) => el("tr", {}, el("th", { scope: "row" }, o.label), el("td", {}, range(o))))))
-        )
-      )
-    );
-    // รายการเพิ่งถูกใส่เข้ามา เลื่อนไปยังหัวข้อที่ลิงก์ระบุอีกครั้ง
+    $("rates").append(...S.prices.flatMap((j) => [el("h3", {}, j.label), el("dl", {}, ...j.options.flatMap((o) => [el("dt", {}, o.label), el("dd", {}, range(o))]))]));
+    // ฉากเพิ่งถูกใส่เข้ามา เลื่อนไปยังหัวข้อที่ลิงก์ระบุอีกครั้ง
     if (location.hash) document.querySelector(location.hash)?.scrollIntoView({ behavior: "instant" });
   }
 
@@ -76,53 +92,55 @@
     $("title").textContent = name;
     const up = album && list.length > 1;
     $("back").href = up ? `work.html?type=${type.id}` : "index.html#works";
-    $("back").textContent = up ? `กลับไปงาน${type.label}` : "กลับไปเลือกผลงาน";
+    $("back").textContent = up ? `กลับไปงาน${type.label}` : "กลับไปเลือกงาน";
     $("askPrice").textContent = `งาน${type.label} ${from(type)}`;
 
-    if (!album && type.id === "video") {
-      $("meta").textContent = "กดที่รูปเพื่อดูคลิป";
-      const box = el("section", { className: "night" }, el("div", { className: "clips" }, ...list.map(clip)));
-      box.style.marginBottom = "var(--space)";
-      $("content").append(box);
-    } else if (!album) {
-      $("meta").textContent = "กดที่รูปเพื่อดูทั้งอัลบั้ม";
-      const shape = list.length === 2 ? " two" : list.length === 5 ? " lead" : "";
-      $("content").append(el("div", { className: `cards${shape}` }, ...list.map((a) => card(`work.html?job=${a.id}`, coverOf(a), a.focus, a.title, `${a.photos} ภาพ`))));
+    if (!album) {
+      $("meta").textContent = type.id === "video" ? `${list.length} คลิป` : `${list.length} อัลบั้ม`;
+      $("content").append(...list.map(albumScene));
     } else if (album.video) {
       $("meta").textContent = "กดเล่นเพื่อดูวิดีโอ";
       $("content").append(el("video", { className: "movie", src: album.video, poster: album.cover, controls: true, playsInline: true, preload: "none" }));
     } else {
       $("meta").textContent = `${album.photos} ภาพ กดที่รูปเพื่อดูเต็มจอ`;
-      wall(album);
+      reel(album);
     }
   }
 
-  function wall(a) {
-    const box = el("div", { className: "wall" });
+  function reel(a) {
+    const box = el("div", { className: "reel" });
     $("content").append(box);
-    const size = (i) => (SIZES[a.folder] && SIZES[a.folder][i]) || [3, 4];
+    const ratio = (i) => (([w, h]) => w / h)((SIZES[a.folder] && SIZES[a.folder][i]) || [3, 4]);
     const photos = Array.from({ length: a.photos }, (_, i) => {
-      const [w, h] = size(i);
-      const img = el("img", { alt: `${a.title} ภาพที่ ${i + 1}`, loading: i < 6 ? "eager" : "lazy", width: w, height: h, src: src(a.folder, i + 1) });
+      const [w, h] = (SIZES[a.folder] && SIZES[a.folder][i]) || [3, 4];
+      const img = el("img", { alt: `${a.title} ภาพที่ ${i + 1}`, loading: i < 4 ? "eager" : "lazy", width: w, height: h, src: src(a.folder, i + 1) });
       const b = el("button", { type: "button" }, img);
+      b.style.flex = `${ratio(i) * 100} 1 0`;
       b.addEventListener("click", () => open(i));
       return b;
     });
 
-    // วางรูปลงคอลัมน์ที่สั้นที่สุด ลำดับจะไล่จากบนลงล่าง
-    let cols = 0;
+    // แบ่งแถวให้สูงพอดีจอ ทุกแถวกว้างเต็มขอบ
+    let wide = null;
     function layout() {
-      const n = Math.min(innerWidth < 700 ? 2 : 3, a.photos);
-      if (n === cols) return;
-      cols = n;
-      const boxes = Array.from({ length: n }, () => el("div"));
-      const heights = boxes.map(() => 0);
-      photos.forEach((p, i) => {
-        const c = heights.indexOf(Math.min(...heights));
-        boxes[c].append(p);
-        heights[c] += size(i)[1] / size(i)[0];
+      const now = innerWidth >= 760;
+      if (now === wide) return;
+      wide = now;
+      const full = now ? 2.1 : 1.2;
+      const rows = [];
+      let row = [], sum = 0;
+      photos.forEach((_, i) => {
+        row.push(i);
+        sum += ratio(i);
+        // มือถือ: เปิดด้วยรูปเดี่ยวใหญ่ แล้วสลับคู่กับเดี่ยว
+        const solo = !now && row.length === 1 && rows.length % 3 === 0;
+        if (sum >= full || solo) (rows.push(row), (row = []), (sum = 0));
       });
-      box.replaceChildren(...boxes);
+      if (row.length) {
+        const last = rows[rows.length - 1];
+        row.length === 1 && now && last ? last.push(...row) : rows.push(row);
+      }
+      box.replaceChildren(...rows.map((r) => el("div", {}, ...r.map((i) => photos[i]))));
     }
     layout();
     addEventListener("resize", layout);

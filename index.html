@@ -5,87 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>snaps_dash | แด็ส ศักรินทร์ คงเพ็ง ช่างภาพนครศรีธรรมราช</title>
   <meta name="description" content="แด็ส (ศักรินทร์ คงเพ็ง) ช่างภาพนครศรีธรรมราช รับถ่ายรับปริญญา รับหมวกพยาบาล รับกาวน์ รูปคู่ โปรไฟล์ และครอบครัว ดูผลงาน ราคา และเช็กวันว่างได้ในเว็บ" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#0d0a08" />
   <meta property="og:title" content="snaps_dash | แด็ส ศักรินทร์ คงเพ็ง ช่างภาพนครศรีธรรมราช" />
   <meta property="og:description" content="แด็ส (ศักรินทร์ คงเพ็ง) ช่างภาพนครศรีธรรมราช รับถ่ายรับปริญญา รับหมวกพยาบาล รับกาวน์ รูปคู่ โปรไฟล์ และครอบครัว ดูผลงาน ราคา และเช็กวันว่างได้ในเว็บ" />
-  <meta property="og:image" content="https://snapsdash.vercel.app/assets/images/albums/cap-bcn/03.jpg" />
+  <meta property="og:image" content="https://snapsdash.vercel.app/assets/images/albums/train/01.jpg" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/styles.css?v=20261225a" />
+  <script>if ((location.search.match(/look=(\w+)/) || document.cookie.match(/look=(\w+)/) || [])[1] === "earth") document.documentElement.dataset.look = "earth";</script>
+  <link rel="stylesheet" href="css/styles.css?v=20261225d" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "ศักรินทร์ คงเพ็ง", "alternateName": ["แด็ส", "Sakkarin Dash", "snaps_dash"], "jobTitle": "ช่างภาพ", "url": "https://snapsdash.vercel.app/", "sameAs": ["https://www.instagram.com/snaps_dash/", "https://www.instagram.com/thatlove_frame/", "https://www.instagram.com/ngai_stu/"]}</script>
 </head>
 <body>
   <header class="head">
-    <div class="page">
-      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="snaps dash หน้าแรก" width="92" height="57" /></a>
-      <nav aria-label="เมนูหลัก">
-        <a href="index.html#works">ผลงาน</a>
-        <a href="index.html#prices">ราคา</a>
-        <a href="index.html#contact">ติดต่อ</a>
-      </nav>
-    </div>
+    <a class="brand" href="index.html" aria-label="snaps dash หน้าแรก"></a>
+    <nav aria-label="เมนูหลัก">
+      <a href="index.html#works">ผลงาน</a>
+      <a href="index.html#prices">ราคา</a>
+      <a class="line" data-line target="_blank" rel="noopener">ทัก LINE</a>
+    </nav>
   </header>
 
-  <main class="page">
-    <section class="pair hero">
-      <img src="assets/images/albums/cap-bcn/03.jpg" alt="พยาบาลจบใหม่ถือช่อดอกไม้ในวันรับหมวก" fetchpriority="high" />
-      <div class="panel">
-        <h1>ช่างภาพ<span class="nb">นครศรีธรรมราช</span></h1>
-        <p>ผมแด็ส รับถ่ายงานรับปริญญา รับหมวก <span class="nb">รับกาวน์</span> รูปคู่ และครอบครัว <span class="nb">ช่วยบอกท่าให้</span> <span class="nb">ไม่ต้องกลัวเกร็ง</span></p>
-        <div class="btns">
-          <a class="btn btn-main" data-line target="_blank" rel="noopener">ทัก LINE</a>
-          <a class="btn" data-booking target="_blank" rel="noopener">เช็กวันว่าง</a>
-        </div>
+  <main>
+    <section class="scene opening" id="opening">
+      <div class="frames"></div>
+      <div class="sub">
+        <h1><span class="nb">วันสำคัญของคุณ</span> <span class="nb">ถ่ายให้เหมือนหนัง</span></h1>
+        <p>แด็ส ช่างภาพนครศรีธรรมราช</p>
       </div>
     </section>
 
-    <section id="works">
-      <h2>เลือกดูผลงาน</h2>
-      <div class="cards" id="types"></div>
-    </section>
+    <nav class="index" id="works" aria-label="เลือกประเภทงาน"></nav>
+    <div id="scenes"></div>
 
-    <section class="night">
-      <h2>งานวิดีโอ</h2>
-      <p>ถ่ายและตัดต่อกับทีม ง่าย ง่าย</p>
-      <div class="clips" id="clips"></div>
-    </section>
-
-    <section id="prices">
+    <section class="credits" id="prices">
       <h2>ราคา</h2>
-      <p>กดที่ชื่องานเพื่อดูราคาตามเวลา</p>
-      <div class="rates" id="rates"></div>
-      <p class="note">ทุกงานถ่ายภาพ แต่งสีให้ทุกภาพและส่งไฟล์ความละเอียดสูง งานนอกรอบ รูปคู่ และพอร์ต หารกับเพื่อนได้ อาจมีค่าเดินทางเพิ่มตามสถานที่</p>
+      <div id="rates"></div>
+      <p class="note">แต่งสีทุกภาพ ส่งไฟล์ความละเอียดสูง งานนอกรอบ รูปคู่ และพอร์ตโฟลิโอหารกับเพื่อนได้ อาจมีค่าเดินทางเพิ่มตามสถานที่</p>
     </section>
 
-    <section class="pair contact" id="contact">
-      <img src="assets/images/albums/portrait-wu/19.jpg" alt="นักศึกษายิ้มในวันรับกาวน์" loading="lazy" />
-      <div class="panel">
-        <h2>สนใจ<span class="nb">ทักมาคุยกันได้เลย</span></h2>
-        <p>บอกงาน วันที่ และสถานที่ เดี๋ยวแด็สตอบเรื่องคิวกับราคาให้</p>
-        <div class="btns">
-          <a class="btn btn-main" data-line target="_blank" rel="noopener">ทัก LINE</a>
-          <a class="btn" href="tel:0918211054">โทร 091-821-1054</a>
-        </div>
-        <p class="social">
-          <a href="https://www.facebook.com/share/18qZ3PvUCH/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
-          <a href="https://www.instagram.com/snaps_dash/" target="_blank" rel="noopener">IG ผลงาน</a>
-          <a href="https://www.instagram.com/thatlove_frame/" target="_blank" rel="noopener">IG รูปคู่</a>
-          <a href="https://www.instagram.com/ngai_stu/" target="_blank" rel="noopener">IG วิดีโอ</a>
-        </p>
+    <section class="credits" id="contact">
+      <h2>จองคิว</h2>
+      <p>บอกงาน วันที่ และสถานที่ แล้วผมจะเช็กคิวให้</p>
+      <div class="btns">
+        <a class="btn btn-main" data-line target="_blank" rel="noopener">ทัก LINE</a>
+        <a class="btn" data-booking target="_blank" rel="noopener">เช็กวันว่าง</a>
       </div>
+      <dl>
+        <dt>ถ่ายภาพ</dt><dd>แด็ส ศักรินทร์ คงเพ็ง</dd>
+        <dt>วิดีโอ</dt><dd>ทีม ง่าย ง่าย</dd>
+        <dt>โทร</dt><dd><a href="tel:0918211054">091-821-1054</a></dd>
+        <dt>Instagram</dt><dd><a href="https://www.instagram.com/snaps_dash/" target="_blank" rel="noopener">snaps_dash</a><br /><a href="https://www.instagram.com/thatlove_frame/" target="_blank" rel="noopener">thatlove_frame</a><br /><a href="https://www.instagram.com/ngai_stu/" target="_blank" rel="noopener">ngai_stu</a></dd>
+        <dt>Facebook</dt><dd><a href="https://www.facebook.com/share/18qZ3PvUCH/?mibextid=wwXIfr" target="_blank" rel="noopener">เปิดหน้า Facebook</a></dd>
+        <dt>สถานที่</dt><dd>นครศรีธรรมราช และทั่วไทย</dd>
+      </dl>
     </section>
   </main>
 
-  <footer class="page foot">
-    <p>snaps_dash โดย แด็ส ศักรินทร์ คงเพ็ง <span class="nb">เว็บนี้แด็สทำเอง</span></p>
-  </footer>
-
-  <div class="bar">
-    <a class="btn btn-main" data-line target="_blank" rel="noopener">ทัก LINE</a>
-    <a class="btn" data-booking target="_blank" rel="noopener">เช็กวันว่าง</a>
-  </div>
-
-  <script src="js/config.js?v=20261225a"></script>
-  <script src="js/app.js?v=20261225a"></script>
+  <script src="js/config.js?v=20261225d"></script>
+  <script src="js/app.js?v=20261225d"></script>
 </body>
 </html>
