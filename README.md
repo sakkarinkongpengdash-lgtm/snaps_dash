@@ -1,21 +1,17 @@
-# DAS STUDIO — Portfolio & Contact Website
+# snapsdash.vercel.app
 
-เว็บแสดงผลงานและช่องทางการติดต่อสไตล์ **Dark Cinema Studio** (ต้นทุน 0 บาท ไม่ต้อง Build อัปโหลดขึ้นโฮสต์ฟรีได้ทันที)
+เว็บพอร์ตของ snaps_dash (แด็ส ศักรินทร์ คงเพ็ง) เป็น HTML/CSS/JS ล้วน ไม่ต้อง build
 
-## แก้ไขข้อมูลใน 2 นาที (แก้ไฟล์เดียวทั้งเว็บ)
-เปิดไฟล์ `js/config.js` แล้วแก้ไข 3 จุดหลัก:
-1. **ข้อมูลแบรนด์ & แนะนำตัว:** หมวด `brand`
-2. **ลิงก์ระบบจองคิวที่มีอยู่แล้ว:** แก้ `booking.url` จุดเดียว ปุ่มจองคิวทุกปุ่มบนเว็บจะอัปเดตอัตโนมัติ
-3. **ช่องทางติดต่อ & ผลงาน:**
-   - แก้ลิงก์จริงในหมวด `contacts` (Line OA, IG, TikTok, Facebook, โทรศัพท์, อีเมล)
-   - นำไฟล์รูปผลงานจริงไปวางใน `assets/images/` แล้วแก้ชื่อไฟล์/ข้อความในหมวด `projects`
+| หน้า | ไฟล์ |
+|---|---|
+| หน้าแรก เลือกประเภทงาน วิดีโอ ราคา ติดต่อ | `index.html` |
+| ผลงานตามประเภท `/<type>`, อัลบั้ม `/job/<id>` | สร้างจาก `work.html` ด้วย `node tools/build.mjs` ห้ามแก้ไฟล์ที่ได้ตรง ๆ |
+| ให้ Google อ่าน | `sitemap.xml` (สร้างพร้อมกัน), `robots.txt` |
 
-## เพิ่มงานใหม่ (หน้า work.html)
-1. วางรูปใน `assets/images/albums/<ชื่อโฟลเดอร์>/` ตั้งชื่อ `01.jpg`, `02.jpg`, ...
-2. เพิ่ม 1 รายการใน `projects` (js/config.js) ใส่ `type` ให้ตรงกับ id ใน `workTypes`, `title` เป็นชื่องาน และ `gallery: albumRange("<ชื่อโฟลเดอร์>", จำนวนรูป)`
+ข้อมูลทั้งหมด (งาน รูป ราคา ลิงก์) อยู่ใน `js/config.js` วิธีเพิ่มงานเขียนไว้หัวไฟล์
 
-ลิงก์สั้นส่งลูกค้า: `/graduation` `/cap` `/gown` `/couple` `/profile` `/portfolio` `/family` `/video` `/web`
+ลิงก์เก่า `/work?type=...` และ `/work?job=...` ยังใช้ได้ (redirect ใน `vercel.json`)
 
-## วิธีนำเว็บขึ้นออนไลน์ฟรี (0 บาท)
-- **Cloudflare Pages** หรือ **Netlify Drop**: ลากโฟลเดอร์ `das-portfolio` ทั้งโฟลเดอร์ไปวาง ใช้งานออนไลน์ได้ทันทีภายใน 30 วินาที
-- รองรับการผูกโดเมนส่วนตัว (เช่น `dasstudio.com`) ได้ฟรีพร้อม HTTPS
+ลิงก์สั้นส่งลูกค้า: `/graduation` `/cap` `/gown` `/couple` `/profile` `/portfolio` `/family` `/video`
+
+push ขึ้น `main` แล้ว Vercel อัปเว็บจริงให้เอง
