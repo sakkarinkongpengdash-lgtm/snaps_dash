@@ -20,85 +20,81 @@
     return node;
   }
 
-  function tile(href, photo, focus, title, note, video) {
+  function card(href, photo, focus, title, note) {
     const img = el("img", { alt: "", loading: "lazy", src: photo });
     img.style.objectPosition = focus;
-    const a = el("a", { className: "tile", href }, img, el("div", {}, el("h3", {}, title), el("p", {}, note)));
-    if (video) a.append(el("span", { className: "play" }));
-    return a;
+    return el("a", { className: "card", href }, img, el("div", {}, el("h3", {}, title), el("p", {}, note)));
   }
-  const albumTile = (a) => tile(`work.html?job=${a.id}`, coverOf(a), a.focus, a.title, a.video ? "วิดีโอ" : `${a.photos} ภาพ`, a.video);
+  const clip = (a) => el("a", { className: "clip", href: `work.html?job=${a.id}` }, el("div", { className: "clip-pic" }, el("img", { alt: "", loading: "lazy", src: a.cover }), el("span", {}, "ดูคลิป")), el("h3", {}, a.title));
+  const from = (t) => `เริ่มต้น ${baht(t.from)} บาท`;
 
   document.querySelectorAll("[data-booking]").forEach((a) => (a.href = S.booking));
   document.querySelectorAll("[data-line]").forEach((a) => (a.href = S.line));
 
-  if ($("types")) {
+  if ($("types")) home();
+  if ($("workPage")) work();
+
+  /* ---------- หน้าแรก ---------- */
+  function home() {
     $("types").append(
-      ...S.types.map((t) => {
-        // ประเภทที่มีงานเดียว กดแล้วเข้าอัลบั้มเลย
-        const list = albumsOf(t.id);
-        const href = list.length === 1 ? `work.html?job=${list[0].id}` : `work.html?type=${t.id}`;
-        return tile(href, `assets/images/albums/${t.photo}.jpg`, t.focus, t.label, `เริ่มต้น ${baht(t.from)} บาท`);
-      })
+      ...S.types
+        .filter((t) => t.photo)
+        .map((t) => {
+          // ประเภทที่มีงานเดียว กดแล้วเข้าอัลบั้มเลย
+          const list = albumsOf(t.id);
+          const href = list.length === 1 ? `work.html?job=${list[0].id}` : `work.html?type=${t.id}`;
+          return card(href, `assets/images/albums/${t.photo}.jpg`, t.focus, t.label, from(t));
+        })
     );
+    $("clips").append(...albumsOf("video").map(clip));
+
+    const range = (o) => `${o.from ? "เริ่มต้น " : ""}${baht(o.price)}${o.to ? `–${baht(o.to)}` : ""} บาท`;
+    $("rates").append(
+      ...S.prices.map((j) =>
+        el(
+          "details",
+          {},
+          el("summary", {}, el("b", {}, j.label), el("span", {}, `เริ่มต้น ${baht(j.options[0].price)}`)),
+          el("table", {}, el("tbody", {}, ...j.options.map((o) => el("tr", {}, el("th", { scope: "row" }, o.label), el("td", {}, range(o))))))
+        )
+      )
+    );
+    // รายการเพิ่งถูกใส่เข้ามา เลื่อนไปยังหัวข้อที่ลิงก์ระบุอีกครั้ง
+    if (location.hash) document.querySelector(location.hash)?.scrollIntoView({ behavior: "instant" });
   }
-  if ($("prices")) prices();
-  if ($("workPage")) {
+
+  /* ---------- หน้าผลงาน ---------- */
+  function work() {
     const album = S.albums.find((a) => a.id === params.get("job"));
-    const type = S.types.find((t) => t.id === params.get("type"));
-    if (album) albumPage(album);
-    else if (type && albumsOf(type.id).length === 1) location.replace(`work.html?job=${albumsOf(type.id)[0].id}`);
-    else listPage(type);
-  }
+    const type = S.types.find((t) => t.id === (album ? album.type : (params.get("type") || "").replace("portfolio", "profile")));
+    const list = type ? albumsOf(type.id) : [];
+    if (!type) return location.replace("index.html#works");
+    if (!album && list.length === 1) return location.replace(`work.html?job=${list[0].id}`);
 
-  /* ---------- รวมผลงาน ---------- */
-  function listPage(type) {
-    const name = type ? type.label : "ผลงานทั้งหมด";
+    const name = album ? album.title : type.label;
     document.title = `${name} | snaps_dash ช่างภาพนครศรีธรรมราช`;
-    $("kinds").hidden = false;
-    $("kinds").append(
-      ...[{ label: "ทั้งหมด" }, ...S.types].map((t) => {
-        const a = el("a", { href: t.id ? `work.html?type=${t.id}` : "work.html" }, t.label);
-        if (t.id === (type && type.id)) a.setAttribute("aria-current", "page");
-        return a;
-      })
-    );
-    const now = $("kinds").querySelector("[aria-current]");
-    $("kinds").scrollLeft = now.offsetLeft - 60;
+    $("title").textContent = name;
+    const up = album && list.length > 1;
+    $("back").href = up ? `work.html?type=${type.id}` : "index.html#works";
+    $("back").textContent = up ? `กลับไปงาน${type.label}` : "กลับไปเลือกผลงาน";
+    $("askPrice").textContent = `งาน${type.label} ${from(type)}`;
 
-    // จัดจำนวนคอลัมน์ตามจำนวนงาน ให้แถวเต็มพอดีไม่มีช่องโหว่
-    const list = type ? albumsOf(type.id) : S.albums;
-    const n = list.length;
-    const grid = el("div", { className: `tiles${n % 2 ? " odd" : ""}${type ? "" : " all"}${n === 2 ? " two" : ""}` }, ...list.map(albumTile));
-    if (type) grid.style.setProperty("--cols", n > 5 ? 4 : n);
-    $("content").append(el("h1", { className: "sr" }, name), grid);
-    if (type) ask(type);
-  }
-
-  function ask(type) {
-    $("ask").hidden = false;
-    $("askPrice").textContent = `งาน${type.label} เริ่มต้น ${baht(type.from)} บาท`;
-  }
-
-  /* ---------- อัลบั้ม ---------- */
-  function albumPage(a) {
-    const type = S.types.find((t) => t.id === a.type);
-    $("albumHead").hidden = false;
-    const same = albumsOf(a.type).filter((x) => x !== a);
-    document.title = `${a.title} | snaps_dash ช่างภาพนครศรีธรรมราช`;
-    $("title").textContent = a.title;
-    $("meta").textContent = a.video ? "กดเล่นเพื่อดูวิดีโอ" : `${a.photos} ภาพ กดที่รูปเพื่อดูเต็มจอ`;
-    $("back").href = same.length ? `work.html?type=${type.id}` : "work.html";
-    $("back").textContent = same.length ? `‹ งาน${type.label}ทั้งหมด` : "‹ ผลงานทั้งหมด";
-    if (a.video) {
-      $("content").append(el("video", { className: "clip", src: a.video, poster: coverOf(a), controls: true, playsInline: true, preload: "none" }));
+    if (!album && type.id === "video") {
+      $("meta").textContent = "กดที่รูปเพื่อดูคลิป";
+      const box = el("section", { className: "night" }, el("div", { className: "clips" }, ...list.map(clip)));
+      box.style.marginBottom = "var(--space)";
+      $("content").append(box);
+    } else if (!album) {
+      $("meta").textContent = "กดที่รูปเพื่อดูทั้งอัลบั้ม";
+      const shape = list.length === 2 ? " two" : list.length === 5 ? " lead" : "";
+      $("content").append(el("div", { className: `cards${shape}` }, ...list.map((a) => card(`work.html?job=${a.id}`, coverOf(a), a.focus, a.title, `${a.photos} ภาพ`))));
+    } else if (album.video) {
+      $("meta").textContent = "กดเล่นเพื่อดูวิดีโอ";
+      $("content").append(el("video", { className: "movie", src: album.video, poster: album.cover, controls: true, playsInline: true, preload: "none" }));
     } else {
-      wall(a);
+      $("meta").textContent = `${album.photos} ภาพ กดที่รูปเพื่อดูเต็มจอ`;
+      wall(album);
     }
-    ask(type);
-    $("more").hidden = false;
-    const rest = S.albums.filter((x) => x.type !== a.type && !x.video);
-    $("moreTiles").append(...[...same, ...rest].slice(0, 4).map(albumTile));
   }
 
   function wall(a) {
@@ -167,27 +163,5 @@
         go(at() + step);
       }
     });
-  }
-
-  /* ---------- ราคา ---------- */
-  function prices() {
-    $("prices").append(
-      ...S.prices.map((j) =>
-        el(
-          "section",
-          { className: "price" },
-          el("h2", {}, j.label),
-          el(
-            "table",
-            {},
-            el(
-              "tbody",
-              {},
-              ...j.options.map((o) => el("tr", {}, el("th", { scope: "row" }, o.label), el("td", {}, `${o.from ? "เริ่มต้น " : ""}${baht(o.price)}${o.to ? `–${baht(o.to)}` : ""} บาท`)))
-            )
-          )
-        )
-      )
-    );
   }
 })();

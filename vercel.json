@@ -27,11 +27,6 @@
       "permanent": false
     },
     {
-      "source": "/portfolio",
-      "destination": "/work?type=portfolio",
-      "permanent": false
-    },
-    {
       "source": "/family",
       "destination": "/work?type=family",
       "permanent": false
@@ -42,13 +37,18 @@
       "permanent": false
     },
     {
-      "source": "/web",
-      "destination": "/",
+      "source": "/portfolio",
+      "destination": "/work?type=profile",
       "permanent": false
     },
     {
-      "source": "/",
-      "destination": "/a",
+      "source": "/pricing",
+      "destination": "/#prices",
+      "permanent": false
+    },
+    {
+      "source": "/web",
+      "destination": "/",
       "permanent": false
     }
   ]
