@@ -6,7 +6,7 @@
  * - ภาพถ่ายหลัก: snaps_dash (https://www.instagram.com/snaps_dash/)
  * - ภาพคู่ & Love Story: thatlove_frame (https://www.instagram.com/thatlove_frame/)
  * - วิดีโอ & โปรดักชัน: ง่าย ง่าย / ngai_stu (https://www.instagram.com/ngai_stu/)
- * - ระบบจองคิวออนไลน์: https://snaps-dash.vercel.app/calendar
+ * - ระบบจองคิวออนไลน์: https://book.snapsdash.com/calendar
  */
 
 function albumRange(folder, count) {
@@ -88,7 +88,7 @@ window.PORTFOLIO_CONFIG = {
 
   // 2. ลิงก์ระบบจองคิวจริงของ Dash (อัปเดตทุกปุ่มจองคิวทั้งเว็บอัตโนมัติ)
   booking: {
-    url: "https://snaps-dash.vercel.app/calendar",
+    url: "https://book.snapsdash.com/calendar",
     buttonLabel: "จองคิวงาน / เช็กคิวว่าง",
     shortLabel: "จองคิวงาน",
     bannerEyebrow: "BOOKING & AVAILABILITY",
@@ -622,7 +622,7 @@ window.PORTFOLIO_CONFIG = {
       type: "web",
       categoryLabel: "เว็บ & ระบบ",
       title: "ระบบจองคิว snaps_dash",
-      subtitle: "snaps-dash.vercel.app/calendar",
+      subtitle: "book.snapsdash.com/calendar",
       year: "2026",
       client: "snaps_dash",
       role: "Web Builder",
@@ -633,7 +633,7 @@ window.PORTFOLIO_CONFIG = {
       gallery: [
         "assets/images/web-system.svg"
       ],
-      liveUrl: "https://snaps-dash.vercel.app/calendar",
+      liveUrl: "https://book.snapsdash.com/calendar",
       liveLabel: "เปิดดูเว็บจริง",
       story: "ระบบปฏิทินเช็กคิวและจองคิวถ่ายภาพออนไลน์",
       highlights: [],
